@@ -54,48 +54,20 @@
 - **机场测评与机场测速**：节点记录标注测试时间；现有记录取自 2026 年，不是 2027 年实测。
 - **机场选择指南**：[七步选购框架](https://jichang007.blog/guides/how-to-choose/)与[常见问题](https://jichang007.blog/faq/)。
 
+## 写在最后：关于机场007
+
+做机场007的出发点很简单：挑选机场不应该只靠一张排行榜。价格、流量、线路、客户端限制和退款条款分散在各处，读者常常要付款之后才发现某个条件并不适合自己。我们希望把这些线索提前摆到桌面上。
+
+在这里，每个品牌是一份研究档案，每条节点记录是一份带时间标记的证据。读数是什么时段取得的、由站长还是品牌方提供、哪些资料之间存在出入，都尽量写明。资料没有提到的项目，就保持“未载明”，不靠猜测填满表格。
+
+面向 **机场推荐2027**，我们更看重“适不适合你”。每月用多少流量、在哪些设备上用、是否需要第三方客户端、能接受多长的付款周期，这些问题的答案因人而异。编辑推荐顺序可以当作浏览的起点，但最终的判断应当来自你自己的需求和实际验证。比较稳妥的做法是：先用最短周期在常用时段试几天，确认合适，再考虑长期套餐。
+
+机场007 也有明确的局限。现有测试记录取自 2026 年，覆盖的时段和品牌有限，节点延迟不等于下载速度，更不代表长期稳定。随着新的资料和实测到来，内容会继续补充和修订。如果你发现信息有误，欢迎告诉我们。
+
+**精准情报，理性选择，找到真正适合你的机场。** 这是机场007的口号，也是我们整理每一份档案时的标准。
+
 ## 联系与商业关系披露
 
 Telegram：[加入机场007](https://t.me/+psILNCId-WM3Nzg1) · 作者编辑：凯文
 
 站内各品牌的购买入口为推广链接，经其注册或下单，本站可能获得返利，但是不影响读者的购买价格。编辑推荐顺序由站方指定，可能受商业关系影响，不是独立实测排名。请遵守所在地法律法规。
-
----
-
-# 开发说明
-
-## 本地运行
-
-需要 Node.js ≥ 22.23.4。
-
-```powershell
-npm install
-```
-
-```powershell
-npm run dev
-```
-
-## 常用命令
-
-| 命令 | 作用 |
-| --- | --- |
-| `npm run build` | 构建到 `dist/` |
-| `npm run preview` | 预览构建产物 |
-| `npm run import:benchmarks` | 测试图片转 WebP 并记录尺寸 |
-| `npm run import:airports` | 品牌 MD → 结构化数据（会覆盖生成目录中的 JSON） |
-| `npm run docs:keywords` | 生成关键词映射文档 |
-| `npm run verify` | 内容检查、ESLint、Astro/TS 检查、单元测试、构建、SEO 审计 |
-| `npm run indexnow` | IndexNow 演练；加 `-- --submit` 才提交 |
-
-## 目录
-
-- `imports/` 原始资料（品牌 MD、测试图片、人工维护的 `overrides.json`）
-- `src/content/airports/`、`src/data/benchmarks/` **自动生成，请勿手改**
-- `src/content/{articles,intelligence,protocols,clients,guides}/` 手写内容
-- `src/data/keywords.ts` 关键词、Title、Description、H1 的唯一来源
-- `src/data/rankings/editorial.json` 编辑推荐顺序（由 `overrides.json` 的 rank 生成）
-
-## 索引开关
-
-默认全站 `noindex`、robots 全禁、不输出 Canonical 与 sitemap。只有同时设置 `SITE_URL` 与 `ALLOW_INDEXING=true` 才开放。见 `.env.example` 与 `docs/DEPLOYMENT-GUIDE.md`。
