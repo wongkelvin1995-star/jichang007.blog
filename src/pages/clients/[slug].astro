@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Text from '../../layouts/Text.astro';
+import { getAirports, getTexts } from '../../lib/data.ts';
+import { THIRD_PARTY_LABEL } from '../../lib/pricing.ts';
+import { CLIENT_PAGES } from '../../data/tools.ts';
+import { seoFor } from '../../data/keywords.ts';
+
+export async function getStaticPaths() {
+  const entries = await getTexts('clients');
+  return CLIENT_PAGES.flatMap((c) => { const entry = entries.find((e) => e.id === c.slug); return entry ? [{ params: { slug: c.slug }, props: { entry, client: c } }] : []; });
+}
+const { entry, client } = Astro.props;
+const { Content, headings } = await render(entry);
+const seo = seoFor(`/clients/${client.slug}/`);
+const airports = await getAirports();
+const named = airports.filter((a) => client.match.some((m) => a.namedClients.includes(m)));
+---
+<Text code={`CLIENT / ${client.slug}`} path={seo.url} crumbs={[{ href: '/clients/', label: '客户端' }, { href: seo.url, label: client.name }]} title={seo.title} description={seo.description} h1={seo.h1} data={entry.data} {headings}>
+  <Content />
+  <Fragment slot="after">
+    <section class="mt-10">
+      <h2 class="mb-4">资料点名支持 {client.name} 的品牌</h2>
+      {named.length ? (
+        <ul class="list-lines">{named.map((a) => <li><a class="font-bold underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a><span class="muted block">{THIRD_PARTY_LABEL[a.thirdParty]}：{a.thirdPartyText}{a.subscription && ` ｜ 订阅：${a.subscription}`}</span></li>)}</ul>
+      ) : <p class="notice">当前收录资料中没有品牌点名支持 {client.name}。本站不根据协议推测兼容性。</p>}
+      <p class="mt-4"><a class="font-bold underline" href="/clients/">查看全部品牌的客户端政策分组 →</a></p>
+    </section>
+  </Fragment>
+</Text>

@@ -1,0 +1,179 @@
+{
+  "id": "A007-18",
+  "slug": "u1s1",
+  "status": "published",
+  "nameZh": "U1S1（有一说一）",
+  "nameEn": "U1S1",
+  "alias": "有一说一",
+  "logo": null,
+  "founded": "2023 年",
+  "intro": "U1S1（有一说一）（U1S1）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS，周期套餐月付 ¥20 起（每月 120 GB）。",
+  "positioning": "大流量档位的专线机场，最低 ¥20/月含 120 GB，最高每月 1500 GB",
+  "highlight": "大流量（最高每月 1500 GB），每两个月额外增加 200 兆带宽（品牌说明）",
+  "audiences": [
+    "流量用得多的人",
+    "需要多出口地区的人",
+    "多台设备一起用的人"
+  ],
+  "affiliateUrl": "https://pkdj7.vipaff.cc/#/?code=YChFoeTg",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "英国",
+    "法国",
+    "德国",
+    "欧洲"
+  ],
+  "regionNodes": {},
+  "lineText": "BGP 三网智能优化 + IEPL 专线出口",
+  "lineTypes": [
+    "IEPL",
+    "BGP"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": true,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "普通人真够了包",
+      "kind": "cycle",
+      "trafficGB": 120,
+      "prices": {
+        "month": 20,
+        "quarter": 54,
+        "half": 102,
+        "year": 192
+      },
+      "note": null
+    },
+    {
+      "name": "你以为用不到包",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 40,
+        "quarter": 108,
+        "half": 204,
+        "year": 384
+      },
+      "note": null
+    },
+    {
+      "name": "瘾大就拉满包",
+      "kind": "cycle",
+      "trafficGB": 700,
+      "prices": {
+        "month": 100,
+        "quarter": 270,
+        "half": 510,
+        "year": 960
+      },
+      "note": null
+    },
+    {
+      "name": "我全都要包",
+      "kind": "cycle",
+      "trafficGB": 1500,
+      "prices": {
+        "month": 180,
+        "quarter": 486,
+        "half": 918,
+        "year": 1728
+      },
+      "note": null
+    },
+    {
+      "name": "就是好用包",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 96
+      },
+      "note": null
+    },
+    {
+      "name": "定制包",
+      "kind": "custom",
+      "trafficGB": null,
+      "prices": {
+        "month": 600
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [
+    "季付 9 折、半年付 85 折、年付 8 折"
+  ],
+  "trafficRules": [
+    "每自然月自动重置流量",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "路由器"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO",
+    "DAZN"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney"
+  ],
+  "unlockNotes": [],
+  "coupon": {
+    "code": "U1S1",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": "就是好用包",
+    "limit": null
+  },
+  "support": "工单",
+  "supportHours": null,
+  "refund": "需通过工单咨询",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "需要近期测试记录的用户",
+    "依赖第三方客户端的用户"
+  ],
+  "pros": [
+    "大流量档位完整",
+    "覆盖欧洲节点",
+    "支付宝、微信、USDT 均可"
+  ],
+  "cons": [
+    "测速记录时间较早",
+    "退款需工单咨询",
+    "官方不推荐第三方客户端"
+  ],
+  "take": "套餐命名直白、四档周期从 120 GB 到 1500 GB。品牌方 2026-04 测速使用 Shadowsocks，TLS 延迟读数整体高于其他品牌记录，测试时间也最早。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

@@ -1,0 +1,12 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import TrafficCalculator from '../../components/TrafficCalculator.tsx';
+---
+<Tool path="/tools/traffic-calculator/" code="T-05" h1="流量需求计算器" title="流量需求计算器：估算每月需要多少GB｜机场007" description="按网页社交、不同清晰度视频、视频会议和下载量估算每月流量需求，并给出含余量的套餐档位建议。">
+  <TrafficCalculator client:load />
+  <Fragment slot="notes">
+    <h2>估算说明</h2>
+    <p>各项按经验值粗略换算，实际消耗取决于平台编码、清晰度设置和后台应用。最可靠的方法是查看你现有客户端或设备统计的最近一个月用量。</p>
+    <p>注意套餐倍率：倍率节点会按倍数扣流量。场景分析见<a href="/articles/traffic-by-scenario/">不同使用场景需要多少流量</a>。</p>
+  </Fragment>
+</Tool>

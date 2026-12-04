@@ -1,0 +1,180 @@
+{
+  "id": "A007-19",
+  "slug": "lightspeed",
+  "status": "published",
+  "nameZh": "光速云",
+  "nameEn": "LightSpeed",
+  "alias": null,
+  "logo": null,
+  "founded": "2020 年",
+  "intro": "光速云（LightSpeed）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS，周期套餐月付 ¥23 起（每月 138 GB）。",
+  "positioning": "专线机场，月付套餐 IEPL、轻量版 IPLC，有美国原生家宽 IP 定制",
+  "highlight": "有美国原生家宽 IP 定制，不限设备、不限速，单节点最高 2.5 Gbps（品牌说明）",
+  "audiences": [
+    "看重每 GB 单价的人",
+    "需要多出口地区的人",
+    "需要固定 IP 的人"
+  ],
+  "affiliateUrl": "https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "月付套餐为 IEPL 专线，轻量版为 IPLC 专线",
+  "lineTypes": [
+    "IEPL",
+    "IPLC"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": true,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "极速版",
+      "kind": "cycle",
+      "trafficGB": 138,
+      "prices": {
+        "month": 23
+      },
+      "note": null
+    },
+    {
+      "name": "流光版",
+      "kind": "cycle",
+      "trafficGB": 220,
+      "prices": {
+        "month": 34
+      },
+      "note": null
+    },
+    {
+      "name": "量子版",
+      "kind": "cycle",
+      "trafficGB": 450,
+      "prices": {
+        "month": 68
+      },
+      "note": null
+    },
+    {
+      "name": "无界版",
+      "kind": "cycle",
+      "trafficGB": 900,
+      "prices": {
+        "month": 130
+      },
+      "note": null
+    },
+    {
+      "name": "轻量版",
+      "kind": "annual",
+      "trafficGB": 59,
+      "prices": {
+        "year": 99
+      },
+      "note": null
+    },
+    {
+      "name": "不限时套餐",
+      "kind": "data",
+      "trafficGB": 1000,
+      "prices": {
+        "once": 680
+      },
+      "note": null
+    },
+    {
+      "name": "定制套餐（美国原生家宽 IP，全 IPLC 专线接入）",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [],
+  "trafficRules": [
+    "每 30 天自动刷新流量",
+    "所有套餐不限速",
+    "单节点最高 2.5 Gbps（品牌说明）"
+  ],
+  "devices": "不限设备，多端同时在线",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Linux"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "YouTube",
+    "Netflix",
+    "Disney+",
+    "Hulu",
+    "HBO",
+    "TikTok"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "unlockNotes": [],
+  "coupon": {
+    "code": "AMM",
+    "discount": null,
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "工单、Telegram",
+  "supportHours": "7×24 小时运维支持",
+  "refund": "特殊商品不支持退款",
+  "trial": "无免费试用",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "想按季付或年付购买周期套餐的人（资料只列月付价）",
+    "要求下单前有测试记录的用户"
+  ],
+  "pros": [
+    "有美国原生家宽 IP 定制",
+    "支持系统含 Linux",
+    "支付宝、微信、USDT 均可"
+  ],
+  "cons": [
+    "周期套餐资料仅有月付价",
+    "特殊商品不支持退款",
+    "暂无实测记录"
+  ],
+  "take": "本批资料中成立时间最早（2020 年），提供美国原生家宽 IP 定制。周期套餐只列了月付价。",
+  "dataNotes": [
+    "优惠码 AMM 的折扣力度与适用范围资料未说明。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

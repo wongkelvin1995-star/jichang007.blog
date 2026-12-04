@@ -1,0 +1,16 @@
+---
+import type { Airport } from '../lib/types.ts';
+import { entryMonthly, entryAnnual, yuan } from '../lib/pricing.ts';
+interface Props { airport: Airport; label?: string; stat?: string; note?: string }
+const { airport: a, label, stat, note } = Astro.props;
+const m = entryMonthly(a); const y = entryAnnual(a);
+const figure = stat ?? (m ? `${yuan(m.prices.month!)}/月` : y ? `${yuan(y.prices.year!)}/年` : '—');
+const sub = note ?? (m ? `起 · ${m.name}${m.trafficGB ? ` ${m.trafficGB} GB/月` : ''}` : '');
+---
+<a class="tile" href={`/airports/${a.slug}/`}>
+  <span class="code">{label ?? a.id}</span>
+  <h3>{a.nameZh}{a.nameEn && a.nameEn !== a.nameZh && <span class="muted block font-normal">{a.nameEn}</span>}</h3>
+  <span class="figure !text-2xl">{figure}</span>
+  <span class="muted">{sub}</span>
+  <span class="push muted">{a.lineTypes.join(' / ') || '线路资料未列'} · {a.protocols.join(' / ')}</span>
+</a>

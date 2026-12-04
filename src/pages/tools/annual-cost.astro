@@ -1,0 +1,14 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import AnnualCost from '../../components/AnnualCost.tsx';
+import { getAirports } from '../../lib/data.ts';
+const airports = (await getAirports()).map((a) => ({ slug: a.slug, nameZh: a.nameZh, plans: a.plans, coupon: a.coupon }));
+---
+<Tool path="/tools/annual-cost/" code="T-09" h1="年度成本计算系统" title="年度成本计算器：按真实套餐比较首年花费｜机场007" description="按你的每月用量和年度预算，用各品牌真实套餐计算月付、季付、半年付、年付、长周期与一次性流量包的首年成本和每GB单价。">
+  <AnnualCost airports={airports} client:load />
+  <Fragment slot="notes">
+    <h2>计算规则</h2>
+    <ul><li>月付 ×12、季付 ×4、半年付 ×2；两年付与三年付按折合每年显示，实际需一次付清。</li><li>周期套餐要求每月流量不低于你填写的用量。</li><li>一次性流量包没有月度重置：按“全年用量 ÷ 包内流量”向上取整推算需要的个数，实际能否叠加购买以品牌规则为准。</li><li>优惠码默认不计入。勾选后只对资料写明折扣力度且范围可判断的品牌计算，并且只扣首笔订单。</li><li>每 GB 单价按套餐满额计算，用不完时实际单价更高。</li></ul>
+    <p>资料只给出近似比例的长周期价格（如飞V）不推算金额。方法讨论见<a href="/articles/coupon-real-cost/">优惠码与实际购买成本</a>。</p>
+  </Fragment>
+</Tool>

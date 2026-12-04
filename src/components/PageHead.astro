@@ -1,0 +1,11 @@
+---
+interface Props { code: string; title: string }
+const { code, title } = Astro.props;
+// 日期与时段整体换行，避免在连字符处断开
+const parts = title.split(/(\d{4}-\d{2}-\d{2}|\d{2}:\d{2}–\d{2}:\d{2})/);
+---
+<header class="wrap pt-6 pb-10">
+  <p class="code mb-3">FILE {code}</p>
+  <h1 class="max-w-4xl">{parts.map((p, i) => (i % 2 ? <span class="whitespace-nowrap">{p}</span> : p))}</h1>
+  <div class="lead mt-4"><slot /></div>
+</header>

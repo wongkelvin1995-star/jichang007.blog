@@ -1,0 +1,47 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import { SITE } from '../../lib/site.ts';
+---
+<Tool path="/tools/ip-check/" code="T-01" h1="IP 地址查询" title="IP地址查询：查看当前出口IP与地区｜机场007" description="查询浏览器当前访问本站所用的出口 IP 与归属国家或地区，用来确认代理是否生效。点击按钮后才发起请求。">
+  <div class="panel max-w-2xl" id="ip" data-api={SITE.ipApi}>
+    <button class="btn" type="button" id="run">查询我的出口 IP</button>
+    <p class="mt-4" id="status" role="status">尚未查询。</p>
+    <dl class="mt-3" id="result"></dl>
+  </div>
+  <Fragment slot="notes">
+    <h2>数据从哪里来</h2>
+    <p>默认读取本站部署环境（Cloudflare）的同源接口 <code>/cdn-cgi/trace</code>，返回访问请求的 IP、国家或地区代码和边缘节点代码。站长也可以配置自己的查询接口。在本地预览或不提供该接口的环境中，工具会提示不可用。</p>
+    <h3>如何判断代理是否生效</h3>
+    <ul><li>断开代理查询一次，连接代理后再查询一次，对比地区代码。</li><li>如果使用规则分流，访问本站可能走直连，这时请切换到全局模式再试。</li></ul>
+    <p>查询结果只显示在你的浏览器里，本站脚本不保存它。</p>
+  </Fragment>
+</Tool>
+<script>
+  const box = document.getElementById('ip')!;
+  const status = document.getElementById('status')!;
+  const result = document.getElementById('result')!;
+  const button = document.getElementById('run') as HTMLButtonElement;
+  button.addEventListener('click', async () => {
+    button.disabled = true; status.textContent = '查询中…'; result.replaceChildren();
+    try {
+      const api = box.dataset.api || '/cdn-cgi/trace';
+      const res = await fetch(api, { cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      const body = await res.text();
+      let data: Record<string, unknown>;
+      try { data = JSON.parse(body) as Record<string, unknown>; }
+      catch { data = Object.fromEntries(body.trim().split('\n').map((l) => l.split('=') as [string, string])); }
+      const rows: [string, unknown][] = [['IP 地址', data.ip], ['国家 / 地区', data.loc ?? data.country], ['边缘节点', data.colo]];
+      if (!data.ip) throw new Error('no ip');
+      for (const [k, v] of rows) {
+        if (!v) continue;
+        const dt = document.createElement('dt'); dt.className = 'code'; dt.textContent = k;
+        const dd = document.createElement('dd'); dd.className = 'mb-3 text-2xl font-bold break-all'; dd.textContent = String(v);
+        result.append(dt, dd);
+      }
+      status.textContent = '查询完成。';
+    } catch {
+      status.textContent = '当前环境无法查询：未提供 IP 查询接口或请求失败。本地预览环境属于正常现象。';
+    } finally { button.disabled = false; }
+  });
+</script>

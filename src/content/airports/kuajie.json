@@ -1,0 +1,164 @@
+{
+  "id": "A007-15",
+  "slug": "kuajie",
+  "status": "published",
+  "nameZh": "跨界云",
+  "nameEn": null,
+  "alias": "跨界",
+  "logo": null,
+  "founded": "2023 年",
+  "intro": "跨界云：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS、Trojan，周期套餐月付 ¥20 起（每月 120 GB）。",
+  "positioning": "大流量 IPLC 专线机场，顶档每月 1800 GB 月付 ¥130，入门 ¥20 含 120 GB",
+  "highlight": "每 GB 单价低，所有节点 1x 倍率、不限设备、不限速",
+  "audiences": [
+    "流量用得多的人",
+    "多设备用户",
+    "想先小额试用的人"
+  ],
+  "affiliateUrl": "https://vip02.kuajieaff.com/#/?code=RRYaGiux",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 15,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "IPLC 专线",
+  "lineTypes": [
+    "IPLC"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS",
+    "Trojan"
+  ],
+  "multiplier": "所有节点 1x 倍率",
+  "plans": [
+    {
+      "name": "轻云 Lite",
+      "kind": "cycle",
+      "trafficGB": 120,
+      "prices": {
+        "month": 20,
+        "quarter": 54,
+        "year": 192
+      },
+      "note": null
+    },
+    {
+      "name": "跃云 Leap",
+      "kind": "cycle",
+      "trafficGB": 330,
+      "prices": {
+        "month": 40,
+        "year": 384
+      },
+      "note": null
+    },
+    {
+      "name": "凌云 Soar",
+      "kind": "cycle",
+      "trafficGB": 830,
+      "prices": {
+        "month": 90,
+        "year": 864
+      },
+      "note": null
+    },
+    {
+      "name": "无界 Infinity",
+      "kind": "cycle",
+      "trafficGB": 1800,
+      "prices": {
+        "month": 130,
+        "year": 1248
+      },
+      "note": null
+    },
+    {
+      "name": "跨界年付版",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 96
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [],
+  "trafficRules": [
+    "从购买日起算每月流量",
+    "所有套餐不限速"
+  ],
+  "devices": "不限登录设备数",
+  "platforms": [
+    "Windows 10 及以上",
+    "macOS 10.15 及以上",
+    "iOS 12.0 及以上",
+    "Android 5.0 及以上"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "DAZN"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Gemini",
+    "Claude"
+  ],
+  "unlockNotes": [
+    "品牌方检测（2026-07-19 16:07，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+  ],
+  "coupon": {
+    "code": "kuajie",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": null,
+    "limit": "新用户专享"
+  },
+  "support": "在线客服",
+  "supportHours": null,
+  "refund": "可通过工单申请，以客服答复为准",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信"
+  ],
+  "paymentText": "支付宝、微信",
+  "notFor": [
+    "想按季付购买中高档位的用户（资料未列季付价）",
+    "只能用 USDT 付款的人"
+  ],
+  "pros": [
+    "大流量档流量单价低",
+    "协议含 VLESS、Trojan、Shadowsocks",
+    "品牌方解锁检测项目全部通过"
+  ],
+  "cons": [
+    "除入门档外资料未列季付价",
+    "付款方式资料仅列支付宝、微信",
+    "官方不推荐第三方客户端"
+  ],
+  "take": "顶档无界 1800 GB 月付 ¥130，是本批资料中大流量单价偏低的选择。部分档位没有季付价格。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

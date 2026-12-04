@@ -1,0 +1,231 @@
+{
+  "id": "A007-01",
+  "slug": "lingdongyun",
+  "status": "published",
+  "nameZh": "灵动云",
+  "nameEn": "LingDongYun / LingDong Cloud",
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年 7 月",
+  "intro": "灵动云（LingDongYun / LingDong Cloud）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks，周期套餐月付 ¥20 起（每月 100 GB）。",
+  "positioning": "主打 IEPL / IPLC 专线，全节点 1x 倍率、不限设备，月付 ¥20 起",
+  "highlight": null,
+  "audiences": [
+    "AI 人工智能爱好者",
+    "海外流媒体用户",
+    "机场新手与普通用户",
+    "跨境电商与远程办公人员",
+    "学生与科研学习用户",
+    "注重性价比的用户",
+    "多设备网络用户",
+    "第三方客户端进阶用户"
+  ],
+  "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=kvkETGFJ",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 10,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线",
+  "lineTypes": [
+    "IEPL",
+    "IPLC",
+    "BGP"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks"
+  ],
+  "multiplier": "全节点统一 1x 倍率",
+  "plans": [
+    {
+      "name": "拂风",
+      "kind": "cycle",
+      "trafficGB": 100,
+      "prices": {
+        "month": 20,
+        "quarter": 57,
+        "half": 108,
+        "year": 204,
+        "twoYear": 384,
+        "threeYear": 540
+      },
+      "note": null
+    },
+    {
+      "name": "驭浪",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 50,
+        "quarter": 142.5,
+        "half": 270,
+        "year": 510,
+        "twoYear": 960,
+        "threeYear": 1350
+      },
+      "note": null
+    },
+    {
+      "name": "破晓",
+      "kind": "cycle",
+      "trafficGB": 700,
+      "prices": {
+        "month": 100,
+        "quarter": 285,
+        "half": 540,
+        "year": 1020,
+        "twoYear": 1920,
+        "threeYear": 2700
+      },
+      "note": null
+    },
+    {
+      "name": "凌霄",
+      "kind": "cycle",
+      "trafficGB": 1500,
+      "prices": {
+        "month": 180,
+        "quarter": 513,
+        "half": 972,
+        "year": 1836,
+        "twoYear": 3456,
+        "threeYear": 4860
+      },
+      "note": null
+    },
+    {
+      "name": "穿云（IPLC 专线）",
+      "kind": "annual",
+      "trafficGB": 70,
+      "prices": {
+        "year": 99
+      },
+      "note": "每 30 天刷新"
+    },
+    {
+      "name": "闲云",
+      "kind": "data",
+      "trafficGB": 150,
+      "prices": {
+        "once": 199
+      },
+      "note": null
+    },
+    {
+      "name": "惊云",
+      "kind": "data",
+      "trafficGB": 400,
+      "prices": {
+        "once": 499
+      },
+      "note": null
+    },
+    {
+      "name": "飞云",
+      "kind": "data",
+      "trafficGB": 800,
+      "prices": {
+        "once": 899
+      },
+      "note": null
+    },
+    {
+      "name": "至尊私人定制",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": "独立带宽、专属公网 IP，约 2–3 个工作日交付"
+    }
+  ],
+  "longCycleNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折、两年付 8 折、三年付 75 折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "月内流量用完，可购买同档重置包，价格等于该套餐月付价",
+    "穿云套餐从购买日起每 30 天刷新 70 GB",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "关于订阅链接需要询问客服获取订阅链接最新情报",
+  "thirdPartyText": "关于第三方客户端，订阅链接支持导入兼容的第三方客户端，但是相关资讯必须通过客服渠道确认。",
+  "thirdParty": "conditional",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO",
+    "YouTube",
+    "TikTok",
+    "Abema",
+    "Spotify"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney"
+  ],
+  "unlockNotes": [
+    "站长实测（2026-11-10，日本5）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等",
+    "站长实测：ChatGPT 实际打开可正常使用"
+  ],
+  "coupon": {
+    "code": "ld888",
+    "discount": "8 折",
+    "applies": "拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）",
+    "excludes": "穿云、不限时流量包、至尊私人定制",
+    "limit": null
+  },
+  "support": "Crisp 在线客服、工单、Telegram 公告频道",
+  "supportHours": "工单 24 小时内回复",
+  "refund": "可申请退款与升级补差价，具体条件以平台指引为准",
+  "trial": "无免费试用",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、USDT，微信需联系客服",
+  "notFor": [
+    "只想直接拿订阅导入第三方客户端、不愿先问客服的用户",
+    "要求付款前就看到固定退款规则的用户",
+    "以大文件下载为主且只能在晚高峰使用的人（应先自行验证）"
+  ],
+  "pros": [
+    "周期套餐提供月付到三年付共 6 种付款周期",
+    "另有年付小包、三档不限时流量包与独享定制，档位跨度大",
+    "资料内同时有晚高峰节点延迟记录与单节点测速记录"
+  ],
+  "cons": [
+    "第三方客户端订阅需通过客服确认，不是购买即得",
+    "2026-10-28 联通晚高峰实测下载速度明显低于 11-10 白天记录",
+    "无免费试用，退款条件以平台指引为准"
+  ],
+  "take": "资料中本批次唯一保留明确日期晚高峰节点记录的品牌，周期套餐覆盖 100–1500 GB 四档并支持最长三年付。选它的关键在于能否接受以官方客户端为主：第三方订阅需要先向客服确认。",
+  "dataNotes": [
+    "不同日期、不同网络环境的测速结果差异较大（10.8 Mbps 与 191 Mbps 量级），不能用单次记录代表日常速度。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

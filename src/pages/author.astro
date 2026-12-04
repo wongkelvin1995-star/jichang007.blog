@@ -1,0 +1,22 @@
+---
+import Doc from '../layouts/Doc.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { getTexts } from '../lib/data.ts';
+import { AUTHOR, SITE, abs } from '../lib/site.ts';
+const articles = await getTexts('articles');
+const mine = articles.filter((a) => a.data.author === AUTHOR.name);
+const schema = [{ '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, ...(SITE.url ? { url: abs(AUTHOR.path) } : {}) }];
+---
+<Doc path="/author/" code="007-AUTHOR" h1="作者编辑：凯文" title="作者编辑凯文：署名文章与内容制作说明｜机场007" description="机场007作者编辑凯文的署名页：署名研究文章列表、内容制作方式、测试数据的提供方归属以及纠错渠道。" {schema}>
+  <h2>关于署名</h2>
+  <p>凯文是机场007的作者编辑，本站研究文章与知识页面以这一名字署名。</p>
+  <h2>内容如何制作</h2>
+  <ul><li>品牌资料与节点测试整理图由站长提供。</li><li>研究文章与页面文字在制作过程中使用了 AI 辅助撰写，依据通用网络原理与站内资料整理。</li><li>文中引用的价格与条款来自品牌档案，并注明资料日期。</li><li>文章中的情景与算例为假设示例，不是亲身体验记录。</li></ul>
+  <h2>测试记录的归属</h2>
+  <p>标注“站长提供”的记录由站长给出，标注“品牌方提供”的记录来自品牌。文章署名不代表作者亲自完成过这些测试。</p>
+  <h2>署名研究文章（{mine.length}）</h2>
+  <ul>{mine.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+  <h2>发现问题</h2>
+  <p>请通过<a href="/contact/">联系与纠错</a>反馈。相关标准见<a href="/selection-criteria/">编辑推荐原则</a>与<a href="/sources/">资料来源说明</a>。</p>
+  <Disclosure />
+</Doc>

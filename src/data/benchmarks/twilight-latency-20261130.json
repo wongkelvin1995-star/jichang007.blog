@@ -1,0 +1,136 @@
+{
+  "slug": "twilight-latency-20261130",
+  "airport": "twilight",
+  "airportName": "暮光加速",
+  "type": "latency",
+  "date": "2026-11-30",
+  "dateEnd": "2026-12-02",
+  "dateText": "2026-11-30 至 2026-12-02 之间",
+  "time": "01:00–02:00",
+  "timezone": "北京时间 UTC+8",
+  "location": "中国（未注明具体地区）",
+  "network": null,
+  "tool": "客户端节点延迟测试",
+  "testNode": null,
+  "period": "凌晨网络低峰期 / 深度低峰期",
+  "providedBy": "webmaster",
+  "sourceText": "站长提供（原套餐真实测试整理）",
+  "protocol": null,
+  "summary": {
+    "total": 60,
+    "responded": 60,
+    "avg": 71.8,
+    "min": 42,
+    "max": 110,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 44.5,
+      "min": 42,
+      "max": 50,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 61.2,
+      "min": 59,
+      "max": 63,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "香港",
+      "nodes": 20,
+      "responded": 20,
+      "avg": 70.8,
+      "min": 68,
+      "max": 87,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 80.4,
+      "min": 77,
+      "max": 85,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 103.1,
+      "min": 97,
+      "max": 110,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "辅助策略（不计入统计）",
+      "value": "自动选择 79 ms｜故障转移 79 ms｜DIRECT 6 ms"
+    },
+    {
+      "label": "低延迟节点",
+      "value": "日本01 42 ms、日本06 42 ms、日本08 42 ms、日本09 42 ms、日本04 45 ms、日本05 45 ms、日本07 45 ms、日本02 46 ms"
+    },
+    {
+      "label": "高延迟节点",
+      "value": "美国03 110 ms、美国07 107 ms、美国10 105 ms、美国04 / 美国08 104 ms"
+    },
+    {
+      "label": "推荐主力时段",
+      "value": "00:00–06:00 深夜至凌晨档，以及白天常规非拥堵时段"
+    },
+    {
+      "label": "适合人群",
+      "value": "深夜修仙 / 夜猫子党、美股 / 加密行情夜间盯盘、跨时区欧美远程协作、凌晨挂机下载 / AI 跑批"
+    },
+    {
+      "label": "使用建议",
+      "value": "适合主要在深夜与凌晨活跃的熬夜观影党、需要对接欧美工作时间（北京时间凌晨）的跨国自由职业者与留学生、夜间跑大文件同步或 AI 批量任务的开发者，以及偏爱日本 / 台湾低延迟节点的用户。"
+    },
+    {
+      "label": "说明",
+      "value": "数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+    }
+  ],
+  "image": {
+    "src": "/images/benchmarks/twilight-latency.webp",
+    "width": 1200,
+    "height": 1808,
+    "alt": "暮光加速节点延迟实测整理图：北京时间 01:00–02:00，60 个节点全部响应"
+  }
+}

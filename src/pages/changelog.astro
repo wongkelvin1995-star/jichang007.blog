@@ -1,0 +1,8 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { CHANGELOG } from '../data/changelog.ts';
+---
+<Doc path="/changelog/" code="007-LOG" h1="网站资料更新日志" title="网站资料更新日志｜机场007" description="机场007品牌资料、测试记录与功能的真实变更记录，按日期倒序排列，便于核对内容的时间背景。">
+  {CHANGELOG.map((c) => <><h2><time datetime={c.date}>{c.date}</time> · {c.title}</h2><ul>{c.items.map((i) => <li>{i}</li>)}</ul></>)}
+  <p>本日志只记录实际发生的变更。早于本站建立的日期指资料本身的版本日期。当前档案见<a href="/airports/">品牌目录</a>。</p>
+</Doc>

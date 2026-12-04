@@ -1,0 +1,31 @@
+---
+// 地区延迟区间图：横线 = 最低–最高，方块 = 平均。纯 SVG，黑白灰，文字标注。
+import type { RegionStat } from '../lib/types.ts';
+interface Props { regions: RegionStat[]; title: string }
+const { regions, title } = Astro.props;
+const rows = regions.filter((r) => r.avg !== null);
+const top = Math.ceil(Math.max(...rows.map((r) => r.max ?? r.avg!), 1) / 40) * 40;
+const x = (v: number) => (v / top) * 100;
+const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(top * f));
+---
+{rows.length > 0 && (
+  <figure class="panel">
+    <figcaption class="mb-4 font-bold">{title}<span class="muted block font-normal">横线为最低–最高，黑色方块为平均值；单位 ms，越小越低</span></figcaption>
+    <ul>
+      {rows.map((r) => (
+        <li class="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3 py-1.5">
+          <span class="text-sm font-bold">{r.region}</span>
+          <div>
+            <svg width="100%" height="16" role="img" aria-label={`${r.region}：平均 ${r.avg} ms，区间 ${r.min}–${r.max} ms`}>
+              <line x1="0" x2="100%" y1="8" y2="8" stroke="#d4d4d4" />
+              <line x1={`${x(r.min!)}%`} x2={`${x(r.max!)}%`} y1="8" y2="8" stroke="#737373" stroke-width="6" />
+              <rect x={`${x(r.avg!)}%`} y="1" width="6" height="14" fill="#000" transform="translate(-3 0)" />
+            </svg>
+            <p class="muted !text-xs">平均 {r.avg} · 区间 {r.min}–{r.max}{r.responded !== null && ` · 响应 ${r.responded}/${r.nodes}`}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="muted mt-2 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 !text-xs"><span>刻度</span><span class="flex justify-between">{ticks.map((t) => <span>{t}</span>)}</span></p>
+  </figure>
+)}

@@ -1,0 +1,35 @@
+---
+import type { Plan, PriceKey } from '../lib/types.ts';
+import { KIND_LABEL, PRICE_LABEL, perGB, yuan } from '../lib/pricing.ts';
+interface Props { plans: Plan[] }
+const { plans } = Astro.props;
+const kinds = ['cycle', 'annual', 'data', 'custom'] as const;
+const order: PriceKey[] = ['month', 'quarter', 'half', 'year', 'twoYear', 'threeYear', 'once'];
+---
+{kinds.map((kind) => {
+  const rows = plans.filter((p) => p.kind === kind);
+  if (!rows.length) return null;
+  const keys = order.filter((k) => rows.some((p) => p.prices[k] !== undefined));
+  return (
+    <div class="mb-8">
+      <h3 class="mb-3">{KIND_LABEL[kind]}</h3>
+      <div class="table-wrap">
+        <table class="data stack">
+          <caption class="sr-only">{KIND_LABEL[kind]}价格表</caption>
+          <thead><tr><th scope="col">套餐</th><th scope="col">{kind === 'data' ? '总流量' : '每月流量'}</th>{keys.map((k) => <th scope="col">{PRICE_LABEL[k]}</th>)}{(kind === 'cycle' || kind === 'data') && <th scope="col">每 GB</th>}<th scope="col">备注</th></tr></thead>
+          <tbody>
+            {rows.map((p) => (
+              <tr>
+                <th scope="row">{p.name}</th>
+                <td data-label={kind === 'data' ? '总流量' : '每月流量'}>{p.trafficGB ? `${p.trafficGB} GB` : '资料未给出'}</td>
+                {keys.map((k) => <td data-label={PRICE_LABEL[k]}>{p.prices[k] !== undefined ? yuan(p.prices[k]!) : '—'}</td>)}
+                {(kind === 'cycle' || kind === 'data') && <td data-label="每 GB">{perGB(p) ? `¥${perGB(p)!.toFixed(3)}` : '—'}</td>}
+                <td data-label="备注">{p.note ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+})}

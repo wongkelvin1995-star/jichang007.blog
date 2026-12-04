@@ -1,0 +1,132 @@
+{
+  "slug": "invisible-latency-20261130",
+  "airport": "invisible",
+  "airportName": "隐形人",
+  "type": "latency",
+  "date": "2026-11-30",
+  "dateEnd": "2026-12-02",
+  "dateText": "2026-11-30 至 2026-12-02 之间",
+  "time": "07:00–08:00",
+  "timezone": "北京时间 UTC+8",
+  "location": "中国（未注明具体地区）",
+  "network": null,
+  "tool": "客户端节点延迟测试",
+  "testNode": null,
+  "period": "早间网络上升期 / 早间通勤高峰期",
+  "providedBy": "webmaster",
+  "sourceText": "站长提供（原套餐节点测试整理）",
+  "protocol": "VLESS",
+  "summary": {
+    "total": 60,
+    "responded": 57,
+    "avg": 74,
+    "min": 53,
+    "max": 114,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": 8,
+      "avg": 54.1,
+      "min": 53,
+      "max": 55,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "香港",
+      "nodes": 20,
+      "responded": 20,
+      "avg": 66,
+      "min": 65,
+      "max": 68,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 70.1,
+      "min": 67,
+      "max": 78,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": 9,
+      "avg": 73.4,
+      "min": 72,
+      "max": 75,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 110.6,
+      "min": 109,
+      "max": 114,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "辅助策略（不计入统计）",
+      "value": "自动选择 71 ms｜故障转移 71 ms｜DIRECT 7 ms"
+    },
+    {
+      "label": "节点说明",
+      "value": "节点名称带 IEPL 字样，不代表独立核验过的线路类型"
+    },
+    {
+      "label": "推荐主力时段",
+      "value": "06:30–10:30 早间通勤与晨间办公档，以及日间平稳期"
+    },
+    {
+      "label": "适合人群",
+      "value": "早起通勤资讯族、跨国早班外贸办公、晨间外刊 / 播客听众、偏好港日均衡稳定的用户"
+    },
+    {
+      "label": "使用建议",
+      "value": "适合每天清晨在地铁或通勤路上浏览 X、Reddit、外媒早报与 YouTube 音频播客的上班族，早上第一时间查收海外客户邮件、开早会的外贸 / 跨境商务人士，以及看重香港大容量节点池稳定性的日常用户。"
+    },
+    {
+      "label": "说明",
+      "value": "数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+    }
+  ],
+  "image": {
+    "src": "/images/benchmarks/invisible-latency.webp",
+    "width": 1200,
+    "height": 1803,
+    "alt": "隐形人节点延迟实测整理图：北京时间 07:00–08:00，60 个节点响应 57 个"
+  }
+}

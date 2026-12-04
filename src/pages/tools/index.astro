@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { TOOLS } from '../../data/tools.ts';
+---
+<Base title="Network 网络工具箱：查询、测速与计算｜机场007" description="机场007网络工具箱：IP 地址查询、浏览器下载测速、HTTP 延迟检测、套餐成本与流量需求计算、品牌匹配与对比，全部给出真实结果或明确的不可用提示。" path="/tools/" crumbs={[{ href: '/tools/', label: '工具箱' }]}>
+  <PageHead code="007-KIT" title="Network 网络工具箱"><p>工具在你的浏览器里运行。拿不到真实结果时只提示原因，不生成占位数字。</p></PageHead>
+  <div class="wrap pb-16">
+    <div class="tiles">{TOOLS.map((t) => <a class="tile" href={t.href}><span class="code">{t.code}</span><h2 class="!text-xl">{t.name}</h2><span class="muted">{t.desc}</span></a>)}</div>
+    <div class="prose mt-10">
+      <h2>怎么配合使用</h2>
+      <ol><li>购买前：先用<a href="/tools/traffic-calculator/">流量需求计算器</a>确定档位，再用<a href="/finder/">匹配工具</a>过滤品牌。</li><li>比价时：用<a href="/tools/cost-calculator/">成本计算器</a>换算单价与回本月数。</li><li>购买后：连接前后各查一次<a href="/tools/ip-check/">出口 IP</a>，再用<a href="/tools/latency/">延迟检测</a>和<a href="/tools/speedtest/">下载测速</a>在常用时段复核。</li></ol>
+    </div>
+  </div>
+</Base>
+<style>.tile:hover h2, .tile:focus-visible h2 { color: #fff; }</style>

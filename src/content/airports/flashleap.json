@@ -1,0 +1,165 @@
+{
+  "id": "A007-14",
+  "slug": "flashleap",
+  "status": "published",
+  "nameZh": "闪跃",
+  "nameEn": "FlashLeap",
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "闪跃（FlashLeap）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS，周期套餐月付 ¥24 起（每月 150 GB）。",
+  "positioning": "纯 IPLC 专线机场，主打晚高峰稳定，入门档约 ¥0.16/GB",
+  "highlight": "全 IPLC 专线、不限设备、不限速，品牌方晚高峰测速香港节点平均速度中位数约 540 MB/s",
+  "audiences": [
+    "长期高频使用 AI 或追剧的人",
+    "在意 IPLC 线路的人",
+    "想一年付一次的人"
+  ],
+  "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 15,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "全 IPLC 专线",
+  "lineTypes": [
+    "IPLC"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "闪动 Flicker",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 24,
+        "quarter": 64,
+        "year": 230
+      },
+      "note": null
+    },
+    {
+      "name": "飞跃 Leap",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 44,
+        "quarter": 118,
+        "year": 422
+      },
+      "note": null
+    },
+    {
+      "name": "瞬移 Teleport",
+      "kind": "cycle",
+      "trafficGB": 600,
+      "prices": {
+        "month": 84,
+        "quarter": 226,
+        "year": 806
+      },
+      "note": null
+    },
+    {
+      "name": "跃迁 Warp",
+      "kind": "cycle",
+      "trafficGB": 1000,
+      "prices": {
+        "month": 134,
+        "quarter": 369,
+        "year": 1315
+      },
+      "note": null
+    },
+    {
+      "name": "闪跃年付版",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 96
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [],
+  "trafficRules": [
+    "周期套餐流量按月重置",
+    "所有套餐不限速"
+  ],
+  "devices": "全套餐不限设备",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Linux"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "unlockNotes": [
+    "品牌方检测（2026-07-18 21:19，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+  ],
+  "coupon": {
+    "code": "shanyue",
+    "discount": "8 折",
+    "applies": "闪动、飞跃、瞬移、跃迁",
+    "excludes": "闪跃年付版",
+    "limit": null
+  },
+  "support": "在线客服、工单",
+  "supportHours": "工单 24 小时内回复",
+  "refund": "可通过工单申请，以客服答复为准",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "依赖第三方客户端的用户",
+    "需要站长侧测试记录才下单的人"
+  ],
+  "pros": [
+    "线路类型单一明确（全 IPLC）",
+    "支持系统含 Linux",
+    "支付宝、微信、USDT 均可"
+  ],
+  "cons": [
+    "官方不推荐第三方客户端",
+    "仅有品牌方测速",
+    "年付小包不适用优惠码"
+  ],
+  "take": "全 IPLC 专线，月付 ¥24 起。测速来自品牌方 2026-07 的专线环境，其中有一个新加坡节点速度异常偏低。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

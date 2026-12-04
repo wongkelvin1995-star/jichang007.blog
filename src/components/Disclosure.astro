@@ -1,0 +1,11 @@
+---
+import { RELATIONS } from '../data/relations.ts';
+import { getAirports } from '../lib/data.ts';
+const airports = await getAirports();
+const names = (slugs: string[]) => airports.filter((a) => slugs.includes(a.slug)).map((a) => a.nameZh).join('、');
+---
+<div class="notice">
+  <p><strong>商业关系披露：</strong>站内各品牌的购买入口为推广链接，经其注册或下单，本站可能获得返利，但是不影响读者的购买价格。编辑推荐顺序由站方指定，可能受商业关系影响，不是独立实测排名。</p>
+  {RELATIONS.ownBrands.length > 0 && <p><strong>站方自营品牌：</strong>{names(RELATIONS.ownBrands)}。</p>}
+  {RELATIONS.affiliatedBrands.length > 0 && <p><strong>关联品牌：</strong>{names(RELATIONS.affiliatedBrands)}。</p>}
+</div>

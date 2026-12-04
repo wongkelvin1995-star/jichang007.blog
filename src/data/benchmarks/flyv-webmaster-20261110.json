@@ -1,0 +1,53 @@
+{
+  "slug": "flyv-webmaster-20261110",
+  "airport": "flyv",
+  "airportName": "飞V",
+  "type": "single",
+  "date": "2026-11-10",
+  "dateEnd": null,
+  "dateText": "2026-11-10",
+  "time": "12:09",
+  "timezone": "北京时间 UTC+8",
+  "location": null,
+  "network": null,
+  "tool": "IPCheck.ing（Cloudflare 测速），测速服务器 SIN 新加坡",
+  "testNode": "新加坡节点（出口 新加坡 South West，SOUTHEAST ASIA TELECOM(SG) PTE. LTD，AS9664）",
+  "period": null,
+  "providedBy": "webmaster",
+  "sourceText": "站长提供",
+  "protocol": null,
+  "summary": {
+    "total": null,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": 900.07,
+    "up": 529.03,
+    "latency": 23.9,
+    "jitter": 2.38,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "读数",
+      "value": "下载 900.07 Mbps｜上传 529.03 Mbps｜延迟 23.9 ms｜抖动 2.38 ms"
+    },
+    {
+      "label": "满载延迟",
+      "value": "下载 35.8 ms｜上传 0 ms"
+    },
+    {
+      "label": "IPCheck 质量评估",
+      "value": "在线视频良好｜在线游戏一般｜视频会议良好"
+    },
+    {
+      "label": "连通性",
+      "value": "IPCheck.ing 测试 23 项服务全部可用，延迟 13–68 ms"
+    }
+  ],
+  "image": null
+}

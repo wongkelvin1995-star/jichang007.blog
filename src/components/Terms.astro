@@ -1,0 +1,26 @@
+---
+// 条款与说明：只展示该品牌资料确认的支付 / 退款 / 客服信息，不跨品牌套用
+import type { Airport } from '../lib/types.ts';
+interface Props { airport: Airport }
+const { airport: a } = Astro.props;
+const denies = a.refund ? /不支持|未见|未公布/.test(a.refund) : false;
+const rows = [
+  ['支付方式', a.paymentText ?? (a.payments.join('、') || null)],
+  ['退款说明', a.refund ? (denies ? `资料记载：${a.refund}` : `资料记载：${a.refund}。需要时可联系官方客服提交退款申请，是否受理以官方答复为准。`) : null],
+  ['试用', a.trial],
+  ['客服渠道', a.support],
+  ['客服时间', a.supportHours],
+  ['设备限制', a.devices],
+  ['订阅链接', a.subscription],
+  ['第三方客户端', a.thirdPartyText],
+].filter((r): r is [string, string] => Boolean(r[1]));
+const missing = [!a.paymentText && '支付方式', !a.refund && '退款政策', !a.support && !a.supportHours && '客服渠道'].filter(Boolean);
+---
+<div class="table-wrap">
+  <table class="data stack">
+    <caption class="sr-only">{a.nameZh}条款与服务说明</caption>
+    <thead><tr><th scope="col">项目</th><th scope="col">资料内容</th></tr></thead>
+    <tbody>{rows.map(([k, v]) => <tr><th scope="row">{k}</th><td data-label="内容">{v}</td></tr>)}</tbody>
+  </table>
+</div>
+{missing.length > 0 && <p class="muted mt-3">本品牌资料未载明：{missing.join('、')}。下单前请向官方客服确认。</p>}

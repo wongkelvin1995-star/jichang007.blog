@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Compare from '../components/Compare.tsx';
+import { getAirports, getBenchmarks } from '../lib/data.ts';
+import { entryMonthly, entryAnnual, bestPerGB, maxCycleTraffic, yuan, THIRD_PARTY_LABEL } from '../lib/pricing.ts';
+import { billingPeriods } from '../lib/brand.ts';
+import { seoFor } from '../data/keywords.ts';
+const seo = seoFor('/compare/');
+const airports = await getAirports();
+const benchmarks = await getBenchmarks();
+const labels = ['最低套餐价格', '入门流量', '年付小包', '最大周期流量', '最低月付单价', '计费周期', '线路类型', '协议', '节点数', '客户端兼容性', '订阅条件', '支持系统', '设备限制', '客服', '退款与试用', '付款方式', '优惠码', '测试记录'];
+const items = airports.map((a) => {
+  const m = entryMonthly(a); const y = entryAnnual(a); const b = bestPerGB(a);
+  const tests = benchmarks.filter((x) => x.airport === a.slug);
+  const latest = tests.map((t) => t.dateEnd ?? t.date).filter(Boolean).sort().at(-1);
+  return { slug: a.slug, name: a.nameZh, entry: m?.prices.month ?? 0, traffic: maxCycleTraffic(a), third: a.thirdParty === 'supported', dedicated: a.lineTypes.includes('IEPL') || a.lineTypes.includes('IPLC'), tested: tests.length > 0, rows: [
+    m ? `${yuan(m.prices.month!)}/月（${m.name}）` : '—', m?.trafficGB ? `${m.trafficGB} GB/月` : '—', y ? `${yuan(y.prices.year!)}/年 · ${y.trafficGB} GB/月` : '无',
+    `${maxCycleTraffic(a)} GB/月`, b ? `¥${b.value.toFixed(3)}/GB` : '—', billingPeriods(a).join('、'), a.lineText ?? '资料未列', a.protocols.join('、'), a.nodeCount ? `${a.nodeCount}${a.nodeCountApprox ? '+' : ''}` : '未列',
+    THIRD_PARTY_LABEL[a.thirdParty] + (a.namedClients.length ? `（${a.namedClients.join('、')}）` : ''), a.subscription ?? '资料未载明', a.platforms.join('、') || '资料未列', a.devices ?? '资料未载明',
+    [a.support, a.supportHours].filter(Boolean).join('；') || '资料未载明', [a.refund ? `退款：${a.refund}` : '退款：资料未载明', a.trial ? `试用：${a.trial}` : ''].filter(Boolean).join('；'),
+    a.paymentText ?? '资料未列', a.coupon ? `${a.coupon.code}${a.coupon.discount ? `（${a.coupon.discount}）` : ''}` : '资料未列', tests.length ? `${tests.length} 条，最近 ${latest}` : '暂无',
+  ] };
+});
+const summary = [0, 1, 4, 3, 9];
+---
+<Base title={seo.title} description={seo.description} path="/compare/" crumbs={[{ href: '/compare/', label: '套餐对比' }]}>
+  <PageHead code="007-VS" title={seo.h1}><p>{seo.description}</p></PageHead>
+  <div class="wrap pb-12"><Compare items={items} labels={labels} client:load /></div>
+  <section class="section wash"><div class="wrap">
+    <h2 class="mb-4">全部品牌核心指标总表</h2>
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">全部品牌核心指标</caption>
+      <thead><tr><th scope="col">品牌</th>{summary.map((n) => <th scope="col">{labels[n]}</th>)}</tr></thead>
+      <tbody>{items.map((i) => <tr><th scope="row"><a href={`/airports/${i.slug}/`}>{i.name}</a></th>{summary.map((n) => <td data-label={labels[n]}>{i.rows[n]}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p class="mt-4"><a class="font-bold underline" href="/rankings/">按指标做客观排序 →</a></p>
+  </div></section>
+</Base>

@@ -1,0 +1,210 @@
+{
+  "id": "A007-12",
+  "slug": "quanqiuyun",
+  "status": "published",
+  "nameZh": "全球云",
+  "nameEn": null,
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "全球云：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS，周期套餐月付 ¥20 起（每月 120 GB）。",
+  "positioning": "大流量机场，入门月付 ¥20 含 120 GB，顶档每月 1500 GB",
+  "highlight": "全节点 1x、不限速、不限设备，长周期最低三年付 6 折，可选独享私人专线",
+  "audiences": [
+    "流量需求大的人",
+    "需要独享 IP 的人",
+    "多设备用户"
+  ],
+  "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 10,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "BGP 智能优化 + 专线出口；轻量版为 IPLC 专线",
+  "lineTypes": [
+    "IPLC",
+    "BGP"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "入门方案",
+      "kind": "cycle",
+      "trafficGB": 120,
+      "prices": {
+        "month": 20,
+        "quarter": 54,
+        "half": 102,
+        "year": 192
+      },
+      "note": null
+    },
+    {
+      "name": "进阶方案",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 40,
+        "quarter": 108,
+        "half": 204,
+        "year": 384
+      },
+      "note": null
+    },
+    {
+      "name": "高端方案",
+      "kind": "cycle",
+      "trafficGB": 700,
+      "prices": {
+        "month": 100,
+        "quarter": 270,
+        "half": 510,
+        "year": 960
+      },
+      "note": null
+    },
+    {
+      "name": "商业方案",
+      "kind": "cycle",
+      "trafficGB": 1500,
+      "prices": {
+        "month": 180,
+        "quarter": 486,
+        "half": 918,
+        "year": 1728
+      },
+      "note": null
+    },
+    {
+      "name": "轻量版（全 IPLC 专线）",
+      "kind": "annual",
+      "trafficGB": 59,
+      "prices": {
+        "year": 99
+      },
+      "note": null
+    },
+    {
+      "name": "不限时轻量包",
+      "kind": "data",
+      "trafficGB": 100,
+      "prices": {
+        "once": 100
+      },
+      "note": null
+    },
+    {
+      "name": "不限时标准包",
+      "kind": "data",
+      "trafficGB": 400,
+      "prices": {
+        "once": 360
+      },
+      "note": null
+    },
+    {
+      "name": "不限时大容量包",
+      "kind": "data",
+      "trafficGB": 800,
+      "prices": {
+        "once": 700
+      },
+      "note": null
+    },
+    {
+      "name": "独享私人专线节点",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": "独立带宽、独立公网 IP，约 2–3 个工作日交付"
+    }
+  ],
+  "longCycleNotes": [
+    "季付 9 折、半年付 85 折、年付 8 折、两年付 7 折、三年付 6 折"
+  ],
+  "trafficRules": [
+    "未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "路由器"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "DAZN"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "unlockNotes": [],
+  "coupon": {
+    "code": "qq88",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": "独享私人专线节点",
+    "limit": null
+  },
+  "support": "工单、Telegram",
+  "supportHours": "7×24 小时",
+  "refund": "以客服答复为准",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "下单前一定要看到测试记录的用户",
+    "依赖第三方客户端的用户"
+  ],
+  "pros": [
+    "长周期折扣阶梯清晰",
+    "支持系统包含路由器",
+    "支付宝、微信、USDT 均可"
+  ],
+  "cons": [
+    "暂无实测记录",
+    "官方不推荐第三方客户端",
+    "退款以客服答复为准"
+  ],
+  "take": "长周期折扣力度大（三年付 6 折），入门 120 GB 月付 ¥20。目前资料标注“待观察实测中”，没有任何测速记录可参考。",
+  "dataNotes": [
+    "周期套餐“流量按月重置”规则资料未明确写出重置日，仅说明不结转。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

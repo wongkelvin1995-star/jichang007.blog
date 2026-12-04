@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, FOOTER, TELEGRAM_URL, abs } from '../lib/site.ts';
+
+export interface Crumb { href: string; label: string }
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs?: Crumb[];
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  published?: string;
+  modified?: string;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, path, crumbs = [], noindex = false, type = 'website', published, modified, schema = [] } = Astro.props;
+const robots = !SITE.indexable || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+const canonical = SITE.url && !noindex ? abs(path) : null;
+const trail: Crumb[] = crumbs.length ? [{ href: '/', label: '首页' }, ...crumbs] : [];
+const graph: Record<string, unknown>[] = [...schema];
+if (path === '/') {
+  graph.push(
+    { '@type': 'Organization', name: SITE.name, alternateName: SITE.nameEn, ...(SITE.url ? { url: abs('/'), logo: abs('/favicon.svg') } : {}) },
+    { '@type': 'WebSite', name: SITE.name, alternateName: SITE.nameEn, inLanguage: 'zh-CN', ...(SITE.url ? { url: abs('/') } : {}) },
+  );
+}
+if (trail.length && SITE.url) {
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })) });
+}
+const jsonld = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : null;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {SITE.url && <meta property="og:image" content={abs('/og.png')} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {SITE.url && <meta name="twitter:image" content={abs('/og.png')} />}
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    {path === '/' && SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
+    {path === '/' && SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    {jsonld && <script type="application/ld+json" is:inline set:html={jsonld} />}
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">跳到正文</a>
+    <header class="inverse">
+      <div class="wrap flex flex-wrap items-center gap-x-3 py-3">
+        <a href="/" class="logo order-1" aria-label="机场007 首页"><b>007</b><span>机场情报</span></a>
+        <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="加入机场007 Telegram（新窗口打开）" title="Telegram" class="order-2 ml-auto flex h-11 w-11 shrink-0 items-center justify-center border-2 border-white hover:bg-white hover:text-black lg:order-3 lg:ml-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5L19 19z" /><path d="m9 13.5 8-6.5-5.5 8.5" /></svg>
+        </a>
+        <details class="nav-menu order-3 lg:hidden">
+          <summary class="border-2 border-white px-4 py-2 text-sm font-bold">菜单</summary>
+        </details>
+        <nav aria-label="主导航" class="main-nav order-4 w-full lg:order-2 lg:ml-auto lg:w-auto">
+          <ul class="flex flex-col lg:flex-row lg:flex-wrap lg:justify-end lg:gap-1">
+            {NAV.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined} class="block px-3 py-2 text-sm font-semibold no-underline hover:bg-white hover:text-black aria-[current=page]:bg-white aria-[current=page]:text-black">{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      {trail.length > 0 && (
+        <nav class="crumbs wrap pt-4" aria-label="面包屑">
+          <ol>{trail.map((c, i) => (<li>{i === trail.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>))}</ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="inverse mt-0 border-t border-white">
+      <div class="wrap py-12">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {FOOTER.map((col) => (
+            <div>
+              <h2 class="!text-base mb-3">{col.title}</h2>
+              <ul class="space-y-1 text-sm">{col.links.map(([href, label]) => <li><a href={href} class="inline-block py-1">{label}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 border-t border-dim pt-6 text-sm">
+          <p><strong>{SITE.name} · {SITE.nameEn}</strong> —— {SITE.slogan}</p>
+          <p class="muted mt-2">推广披露：本站品牌页的购买入口为推广链接，经其下单本站可能获得返利，但是不影响读者的购买价格。编辑推荐顺序不是测速排名。价格与条款以品牌结算页为准，请遵守所在地法律法规。</p>
+        </div>
+      </div>
+    </footer>
+    <style is:global>
+      /* 无 JS 导航：移动端用 details 展开 */
+      @media (max-width: 63.99rem) {
+        .main-nav { display: none; }
+        .nav-menu[open] + .main-nav { display: block; padding-top: 0.5rem; }
+      }
+    </style>
+  </body>
+</html>

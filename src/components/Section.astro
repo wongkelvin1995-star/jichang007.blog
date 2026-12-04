@@ -1,0 +1,13 @@
+---
+interface Props { code: string; title: string; id?: string; tone?: 'white' | 'inverse' | 'wash'; href?: string; more?: string }
+const { code, title, id, tone = 'white', href, more } = Astro.props;
+---
+<section class:list={['section', tone === 'inverse' && 'inverse', tone === 'wash' && 'wash']} id={id}>
+  <div class="wrap">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div><p class="code mb-2">{code}</p><h2>{title}</h2></div>
+      {href && <a href={href} class="text-sm font-bold underline">{more ?? '查看全部'} →</a>}
+    </div>
+    <slot />
+  </div>
+</section>

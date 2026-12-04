@@ -1,0 +1,16 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { getAirports, getBenchmarks } from '../lib/data.ts';
+const airports = await getAirports();
+const tests = await getBenchmarks();
+---
+<Doc path="/sources/" code="007-SRC" h1="资料来源说明" title="资料来源说明：每个品牌的资料与核查日期｜机场007" description="逐品牌列出机场007所用资料的来源文件、核查日期、测试记录提供方，以及未经独立验证的内容范围。">
+  <h2>来源类别</h2>
+  <ul><li><strong>站长提供的品牌资料：</strong>价格、线路、协议、客户端与条款。</li><li><strong>站长提供的测试记录与整理图。</strong></li><li><strong>品牌方提供的测速与检测：</strong>本站未复测。</li><li><strong>本站派生内容：</strong>单价、年度成本、研判、优缺点与适用判断。</li></ul>
+  <h2>逐品牌来源</h2>
+  <table><thead><tr><th>品牌</th><th>核查日期</th><th>站长记录</th><th>品牌方记录</th></tr></thead><tbody>
+    {airports.map((a) => { const t = tests.filter((b) => b.airport === a.slug); return <tr><td><a href={`/airports/${a.slug}/#source`}>{a.nameZh}</a></td><td>{a.verifiedAt}</td><td>{t.filter((b) => b.providedBy === 'webmaster').length}</td><td>{t.filter((b) => b.providedBy === 'vendor').length}</td></tr>; })}
+  </tbody></table>
+  <h2>未独立验证的内容</h2>
+  <p>物理线路类型、成立时间、住宅或原生 IP 说法、流媒体与 AI 可用性、品牌方测速，均以来源表述呈现。变更记录见<a href="/changelog/">更新日志</a>。</p>
+</Doc>

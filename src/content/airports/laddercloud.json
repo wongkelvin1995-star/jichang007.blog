@@ -1,0 +1,218 @@
+{
+  "id": "A007-09",
+  "slug": "laddercloud",
+  "status": "published",
+  "nameZh": "梯子云",
+  "nameEn": "LadderCloud",
+  "alias": null,
+  "logo": null,
+  "founded": "2025 年",
+  "intro": "梯子云（LadderCloud）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS，周期套餐月付 ¥25 起（每月 125 GB）。",
+  "positioning": "按用量分档的机场，四档常规订阅月付 ¥25 起，最高每月 1600 GB",
+  "highlight": "套餐形态多：四档订阅、年付小包、不限时流量包与独享定制；四个平台都有官方客户端，也提供通用订阅",
+  "audiences": [
+    "新手与轻度上网的人",
+    "需要备用连接的人",
+    "日常看流媒体与用 AI 的人",
+    "流量用得多的人",
+    "需要独享 IP 的跨境业务用户"
+  ],
+  "affiliateUrl": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 13,
+    "台湾": 10,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 7
+  },
+  "lineText": "初阶：基础中转；中阶：BGP 三网入口优化 + 中转出口；高阶：IEPL 专线；顶阶：企业级专线集群",
+  "lineTypes": [
+    "IEPL",
+    "BGP",
+    "中转"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+  "plans": [
+    {
+      "name": "初阶网络·基础视界",
+      "kind": "cycle",
+      "trafficGB": 125,
+      "prices": {
+        "month": 25,
+        "quarter": 71.25,
+        "half": 135,
+        "year": 255
+      },
+      "note": null
+    },
+    {
+      "name": "中阶加速·极清多线",
+      "kind": "cycle",
+      "trafficGB": 350,
+      "prices": {
+        "month": 60,
+        "quarter": 171,
+        "half": 324,
+        "year": 612
+      },
+      "note": null
+    },
+    {
+      "name": "高阶专线·全球智联",
+      "kind": "cycle",
+      "trafficGB": 750,
+      "prices": {
+        "month": 110,
+        "quarter": 313.5,
+        "half": 594,
+        "year": 1122
+      },
+      "note": null
+    },
+    {
+      "name": "顶阶商业·全球骨干",
+      "kind": "cycle",
+      "trafficGB": 1600,
+      "prices": {
+        "month": 190,
+        "quarter": 541.5,
+        "half": 1026,
+        "year": 1938
+      },
+      "note": null
+    },
+    {
+      "name": "天梯随行·年度保活方案",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 89
+      },
+      "note": null
+    },
+    {
+      "name": "永不限时轻量包",
+      "kind": "data",
+      "trafficGB": 120,
+      "prices": {
+        "once": 169
+      },
+      "note": null
+    },
+    {
+      "name": "永不限时标准包",
+      "kind": "data",
+      "trafficGB": 350,
+      "prices": {
+        "once": 449
+      },
+      "note": null
+    },
+    {
+      "name": "永不限时精英包",
+      "kind": "data",
+      "trafficGB": 700,
+      "prices": {
+        "once": 849
+      },
+      "note": null
+    },
+    {
+      "name": "云端独享·私人定制专线",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": "独享公网 IP、独立带宽，约 2–3 个工作日交付"
+    }
+  ],
+  "longCycleNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "所有周期套餐每月重置，未用完的流量不结转到下月",
+    "品牌资料写全程不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS（官方自研客户端）"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "提供通用订阅，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等",
+  "thirdPartyText": "支持；建议优先使用官方客户端",
+  "thirdParty": "supported",
+  "namedClients": [
+    "Clash Verge",
+    "Clash",
+    "Shadowrocket",
+    "sing-box"
+  ],
+  "streaming": [
+    "Netflix",
+    "YouTube",
+    "Disney+",
+    "TikTok",
+    "Spotify"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "unlockNotes": [],
+  "coupon": {
+    "code": "tzy888",
+    "discount": null,
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "在线客服、工单",
+  "supportHours": null,
+  "refund": "未见正式退款政策，以面板条款或客服书面答复为准",
+  "trial": "未见免费试用说明",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "只买入门档却要求专线线路的用户",
+    "要求有正式退款政策或免费试用的用户",
+    "重度依赖日本节点且无法事先确认的人"
+  ],
+  "pros": [
+    "提供通用订阅，第三方客户端支持范围写得明确",
+    "套餐形态完整：订阅、年付小包、不限时、独享",
+    "支付宝、微信、USDT 均可"
+  ],
+  "cons": [
+    "入门档线路为基础中转",
+    "资料称未见正式退款政策与免费试用说明",
+    "下午时段记录中日本节点超时、个别香港节点超过 200 ms"
+  ],
+  "take": "唯一在资料中同时列出 Clash、Clash Verge、Shadowrocket、sing-box 通用订阅的品牌。需要注意线路类型随套餐档位变化，入门档是基础中转而非专线。",
+  "dataNotes": [
+    "品牌资料写节点分布为香港 13、美国 7、日本 10；14:00 时段节点图中可识别香港 20、美国 10、日本仅 1。两份记录存在冲突，请以下单时客户端实际节点列表为准。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

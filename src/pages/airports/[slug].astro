@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import CostTable from '../../components/CostTable.astro';
+import Terms from '../../components/Terms.astro';
+import Buy from '../../components/Buy.astro';
+import BrandTile from '../../components/BrandTile.astro';
+import RangeChart from '../../components/RangeChart.astro';
+import Faq from '../../components/Faq.astro';
+import { getAirports, getBenchmarks, reportTitle } from '../../lib/data.ts';
+import { bestPerGB, entryMonthly, entryAnnual, yuan, THIRD_PARTY_LABEL, maxCycleTraffic } from '../../lib/pricing.ts';
+import { SYSTEMS, systemSupport, billingPeriods, overview, beforeBuying, brandFaq } from '../../lib/brand.ts';
+import { faqSchema } from '../../lib/schema.ts';
+import type { Airport } from '../../lib/types.ts';
+
+export async function getStaticPaths() {
+  return (await getAirports()).map((a) => ({ params: { slug: a.slug }, props: { airport: a } }));
+}
+interface Props { airport: Airport }
+const { airport: a } = Astro.props;
+const all = await getAirports();
+const tests = (await getBenchmarks()).filter((b) => b.airport === a.slug);
+const latency = tests.find((b) => b.type === 'latency');
+const m = entryMonthly(a); const y = entryAnnual(a); const best = bestPerGB(a);
+const priced = all.map((x) => ({ x, v: entryMonthly(x)?.prices.month })).filter((p) => p.v !== undefined).sort((p, q) => p.v! - q.v!);
+const unit = all.map((x) => ({ x, v: bestPerGB(x)?.value })).filter((p) => p.v !== undefined).sort((p, q) => p.v! - q.v!);
+const pos = (list: { x: Airport; v: number | undefined }[]) => list.findIndex((p) => p.v === list.find((q) => q.x.slug === a.slug)?.v) + 1;
+const similar = all.filter((x) => x.slug !== a.slug && m && entryMonthly(x)).sort((p, q) => Math.abs(entryMonthly(p)!.prices.month! - m!.prices.month!) - Math.abs(entryMonthly(q)!.prices.month! - m!.prices.month!)).slice(0, 3);
+const faq = brandFaq(a, tests);
+const title = `${a.nameZh}${a.nameEn && a.nameEn !== a.nameZh ? `（${a.nameEn}）` : ''}套餐价格与线路档案｜机场007`;
+const description = `${a.nameZh}品牌档案：${m ? `月付 ${yuan(m.prices.month!)} 起，` : ''}${a.protocols.join('、')} 协议，第三方客户端${THIRD_PARTY_LABEL[a.thirdParty]}；含套餐价格、年度成本、使用限制、条款与${tests.length ? `${tests.length} 条测试记录` : '资料核查日期'}。`;
+const facts: [string, string | null][] = [
+  ['档案编号', a.id], ['中文名称', a.nameZh], ['英文名称', a.nameEn], ['别名', a.alias], ['成立时间（资料记载）', a.founded],
+  ['节点地区', a.regions.join('、') || null], ['节点数量', a.nodeCount ? `${a.nodeCount}${a.nodeCountApprox ? '+' : ''} 个` : null],
+  ['地区分布', Object.keys(a.regionNodes).length ? Object.entries(a.regionNodes).map(([k, v]) => `${k} ${v}`).join('、') : null],
+  ['线路类型', a.lineText], ['支持协议', a.protocols.join('、') || null], ['倍率', a.multiplier], ['计费周期', billingPeriods(a).join('、')],
+  ['流媒体（品牌说明）', a.streaming.join('、') || null], ['AI 工具（品牌说明）', a.aiTools.join('、') || null],
+];
+const compat: [string, string | null][] = [
+  ['第三方客户端', `${THIRD_PARTY_LABEL[a.thirdParty]}${a.thirdPartyText ? `：${a.thirdPartyText}` : ''}`],
+  ['点名支持的客户端', a.namedClients.join('、') || '资料未点名'],
+  ['订阅链接提供条件', a.subscription ?? '资料未载明'],
+  ['官方使用方式', a.usage ?? '资料未载明'],
+  ['设备使用限制', a.devices ?? '资料未载明'],
+];
+const sections = [['intro', '品牌介绍'], ['judge', '优势与限制'], ['compat', '兼容性'], ['plans', '套餐价格'], ['cost', '成本分析'], ['before', '购买前注意'], ['tests', '测试记录'], ['service', '服务入口'], ['faq', '常见问题'], ['source', '资料来源']];
+---
+<Base {title} {description} path={`/airports/${a.slug}/`} schema={[faqSchema(faq)]} crumbs={[{ href: '/airports/', label: '品牌档案' }, { href: `/airports/${a.slug}/`, label: a.nameZh }]} modified={a.verifiedAt || undefined}>
+  <PageHead code={`${a.id} / DOSSIER`} title={`${a.nameZh}品牌档案`}>
+    <p>{a.intro}</p>
+    <p class="muted mt-3">来源：{a.source} · 资料核查 <time datetime={a.verifiedAt}>{a.verifiedAt}</time></p>
+    <div class="actions"><Buy airport={a} /><a class="btn alt" href="#plans">查看套餐价格</a></div>
+    <p class="muted mt-2">购买入口为推广链接，本站可能获得返利，但是不影响读者的购买价格。</p>
+  </PageHead>
+
+  <section class="inverse">
+    <div class="wrap grid gap-px py-8 sm:grid-cols-2 lg:grid-cols-4">
+      {[['入门月付', m ? yuan(m.prices.month!) : '—', m ? `${m.name} · ${m.trafficGB} GB` : ''], ['年付小包', y ? yuan(y.prices.year!) : '—', y ? `${y.trafficGB} GB/月` : '资料未列'], ['最低月付单价', best ? `¥${best.value.toFixed(3)}` : '—', best ? `每 GB · ${best.plan.name}` : ''], ['最大周期流量', `${maxCycleTraffic(a)}`, 'GB / 月']].map(([k, v, d]) => <div class="border border-white p-4"><p class="code">{k}</p><p class="text-3xl font-bold">{v}</p><p class="muted">{d}</p></div>)}
+    </div>
+  </section>
+
+  <nav class="wrap py-4" aria-label="档案章节"><ul class="tags">{sections.map(([id, label]) => <li><a class="tag" href={`#${id}`}>{label}</a></li>)}</ul></nav>
+
+  <section class="section" id="intro">
+    <div class="wrap grid12">
+      <div class="span-7">
+        <h2 class="mb-4">{a.nameZh}品牌介绍与定位</h2>
+        <div class="prose">{overview(a).map((p) => <p>{p}</p>)}</div>
+        {a.positioning && <p class="mt-2"><strong>品牌自述定位：</strong>{a.positioning}</p>}
+        {a.highlight && <p class="mt-2"><strong>资料所列优势（品牌说法）：</strong>{a.highlight}</p>}
+        <h3 class="mt-6 mb-2">007 研判</h3>
+        <p>{a.take}</p>
+        <p class="mt-3 muted">按资料标价，在 {priced.length} 个有周期月付价的品牌中，本品牌入门月付由低到高第 {pos(priced)}，最低月付单价第 {pos(unit)}。未计优惠码。</p>
+      </div>
+      <div class="span-5"><div class="table-wrap"><table class="data stack"><caption class="sr-only">{a.nameZh}基础资料</caption><thead><tr><th scope="col">字段</th><th scope="col">内容</th></tr></thead>
+        <tbody>{facts.filter(([, v]) => v).map(([k, v]) => <tr><th scope="row">{k}</th><td data-label="内容">{v}</td></tr>)}</tbody></table></div></div>
+    </div>
+  </section>
+
+  <section class="section wash" id="judge">
+    <div class="wrap">
+      <h2 class="mb-4">优势、使用限制与适用对象</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="panel"><h3 class="mb-2">品牌优势</h3><ul class="bullets">{a.pros.map((p) => <li>{p}</li>)}</ul></div>
+        <div class="panel"><h3 class="mb-2">使用限制</h3><ul class="bullets">{a.cons.map((p) => <li>{p}</li>)}</ul></div>
+        <div class="panel"><h3 class="mb-2">适合人群</h3>{a.audiences.length ? <><ul class="tags">{a.audiences.map((x) => <li class="tag">{x}</li>)}</ul><p class="muted mt-2">来自品牌资料。</p></> : <p>资料未列适合人群。</p>}</div>
+        <div class="panel !border-2"><h3 class="mb-2">不适合人群</h3><ul class="bullets">{a.notFor.map((p) => <li>{p}</li>)}</ul><p class="muted mt-2">本站依据资料中的限制整理。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compat">
+    <div class="wrap">
+      <h2 class="mb-4">客户端、系统与设备兼容性</h2>
+      <ul class="mb-5 grid grid-cols-2 gap-px border border-black bg-black sm:grid-cols-3 lg:grid-cols-6">
+        {SYSTEMS.map((s) => { const v = systemSupport(a, s); return <li class:list={['p-3', v.startsWith('资料未') || v === '资料未列' ? 'bg-wash' : 'bg-white']}><p class="font-bold">{s}</p><p class="muted">{v}</p></li>; })}
+      </ul>
+      <div class="table-wrap"><table class="data stack"><caption class="sr-only">订阅与设备条件</caption><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead>
+        <tbody>{compat.map(([k, v]) => <tr><th scope="row">{k}</th><td data-label="内容">{v}</td></tr>)}</tbody></table></div>
+      {a.unlockNotes.length > 0 && <div class="panel mt-5"><h3 class="mb-2">解锁 / 连通记录</h3><ul class="bullets">{a.unlockNotes.map((n) => <li>{n}</li>)}</ul><p class="muted mt-2">只代表记录当时的结果。</p></div>}
+    </div>
+  </section>
+
+  <section class="section wash" id="plans">
+    <div class="wrap">
+      <h2 class="mb-5">{a.nameZh}套餐价格与流量</h2>
+      <PriceTable plans={a.plans} />
+      {(a.longCycleNotes.length > 0 || a.trafficRules.length > 0) && (
+        <div class="grid12 mb-8">
+          {a.trafficRules.length > 0 && <div class="span-7 panel"><h3 class="mb-2">流量与重置规则</h3><ul class="bullets">{a.trafficRules.map((r) => <li>{r}</li>)}</ul></div>}
+          {a.longCycleNotes.length > 0 && <div class="span-5 panel"><h3 class="mb-2">长周期说明</h3><ul class="bullets">{a.longCycleNotes.map((r) => <li>{r}</li>)}</ul></div>}
+        </div>
+      )}
+      {a.coupon && (
+        <div class="panel !border-2"><h3 class="mb-2">优惠码 <code class="font-mono">{a.coupon.code}</code> 与条件</h3>
+          <p>{[a.coupon.discount && `折扣：${a.coupon.discount}`, a.coupon.applies && `适用：${a.coupon.applies}`, a.coupon.excludes && `不适用：${a.coupon.excludes}`, a.coupon.limit && `限制：${a.coupon.limit}`].filter(Boolean).join('；') || '折扣与适用范围资料未说明。'}</p>
+          <p class="muted mt-1">是否仍有效、实付金额以结算页显示为准。</p></div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="cost">
+    <div class="wrap">
+      <h2 class="mb-4">套餐成本分析</h2>
+      <CostTable airport={a} />
+      <p class="mt-3"><a class="font-bold underline" href={`/tools/annual-cost/?brand=${a.slug}`}>按我的用量计算{a.nameZh}年度成本 →</a></p>
+    </div>
+  </section>
+
+  <section class="section wash" id="before">
+    <div class="wrap grid12">
+      <div class="span-5"><h2 class="mb-4">购买前注意事项</h2><ol class="list-lines">{beforeBuying(a, tests).map((x) => <li>{x}</li>)}</ol></div>
+      <div class="span-7"><h2 class="mb-4">付款、退款与服务政策</h2><Terms airport={a} /></div>
+    </div>
+  </section>
+
+  <section class="section" id="tests">
+    <div class="wrap">
+      <h2 class="mb-5">测试记录</h2>
+      {tests.length ? (
+        <>
+          {latency && <div class="mb-5 max-w-3xl"><RangeChart regions={latency.regions} title={`${latency.dateText} ${latency.time}（北京时间）地区延迟`} /></div>}
+          <ul class="list-lines">{tests.map((b) => <li><a class="font-bold underline" href={`/reports/${b.slug}/`}>{reportTitle(b)}</a> <span class="muted">{b.providedBy === 'vendor' ? '品牌方提供' : '站长提供'}</span></li>)}</ul>
+        </>
+      ) : <p class="notice">该品牌目前没有测试记录（资料标注待观察实测或尚未提供）。本站不以估计值代替实测。</p>}
+    </div>
+  </section>
+
+  <section class="section inverse" id="service">
+    <div class="wrap grid12">
+      <div class="span-7"><h2 class="mb-3">服务入口</h2>
+        <dl class="space-y-2"><div><dt class="code">客服渠道</dt><dd>{a.support ?? '资料未载明'}{a.supportHours && `（${a.supportHours}）`}</dd></div><div><dt class="code">官网</dt><dd>{a.officialUrl ? <a class="underline break-all" href={a.officialUrl} rel="sponsored nofollow noopener" target="_blank">{a.officialUrl}</a> : '资料仅提供推广链接'}</dd></div></dl>
+        <p class="muted mt-3">本站不是该品牌客服。订单、账号与退款问题请联系官方。</p></div>
+      <div class="span-5 flex items-end"><Buy airport={a} /></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq"><div class="wrap"><h2 class="mb-4">{a.nameZh}常见问题</h2><Faq items={faq} /></div></section>
+
+  <section class="section wash" id="source">
+    <div class="wrap">
+      <h2 class="mb-3">资料来源与更新时间</h2>
+      <p>{a.source}。核查日期 <time datetime={a.verifiedAt}>{a.verifiedAt}</time>。标注“品牌说明”“品牌方提供”的内容未经本站独立验证。发现错误请见<a class="underline" href="/contact/">联系与纠错</a>，口径见<a class="underline" href="/sources/">资料来源说明</a>。</p>
+      <h3 class="mt-8 mb-3">价格相近的其他品牌</h3>
+      <div class="tiles">{similar.map((x) => <BrandTile airport={x} />)}</div>
+      <p class="mt-4"><a class="font-bold underline" href={`/compare/?a=${a.slug},${similar.map((x) => x.slug).join(',')}`}>把它们放进对比表 →</a></p>
+    </div>
+  </section>
+</Base>

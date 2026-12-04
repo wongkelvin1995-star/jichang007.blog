@@ -1,0 +1,204 @@
+{
+  "id": "A007-07",
+  "slug": "wavenet",
+  "status": "published",
+  "nameZh": "浪网",
+  "nameEn": "WaveNet",
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年 7 月",
+  "intro": "浪网（WaveNet）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS，周期套餐月付 ¥30 起（每月 150 GB）。",
+  "positioning": "大流量档位的 IEPL 专线机场，月付 ¥30 起，商业档每月 2 TB（官方标注）",
+  "highlight": "四档都有月付、季付、半年付、年付，最高每月 2 TB；全节点 1x 倍率、不限设备",
+  "audiences": [
+    "流量用量大的人",
+    "团队用户",
+    "需要定制线路的人",
+    "多设备用户"
+  ],
+  "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=FYTbyfNp",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {},
+  "lineText": "企业级 IEPL 专线 + 三网优化 + 智能负载均衡",
+  "lineTypes": [
+    "IEPL"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": true,
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "入门",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 30,
+        "quarter": 85.5,
+        "half": 162,
+        "year": 306
+      },
+      "note": null
+    },
+    {
+      "name": "进阶",
+      "kind": "cycle",
+      "trafficGB": 400,
+      "prices": {
+        "month": 70,
+        "quarter": 199.5,
+        "half": 378,
+        "year": 714
+      },
+      "note": null
+    },
+    {
+      "name": "高端",
+      "kind": "cycle",
+      "trafficGB": 800,
+      "prices": {
+        "month": 120,
+        "quarter": 342,
+        "half": 648,
+        "year": 1224
+      },
+      "note": null
+    },
+    {
+      "name": "商业",
+      "kind": "cycle",
+      "trafficGB": 2000,
+      "prices": {
+        "month": 200,
+        "quarter": 570,
+        "half": 1080,
+        "year": 2040
+      },
+      "note": null
+    },
+    {
+      "name": "年付标准（全 IPLC 专线）",
+      "kind": "annual",
+      "trafficGB": 80,
+      "prices": {
+        "year": 119
+      },
+      "note": null
+    },
+    {
+      "name": "小流量包",
+      "kind": "data",
+      "trafficGB": 180,
+      "prices": {
+        "once": 239
+      },
+      "note": null
+    },
+    {
+      "name": "标准流量包",
+      "kind": "data",
+      "trafficGB": 450,
+      "prices": {
+        "once": 569
+      },
+      "note": null
+    },
+    {
+      "name": "精英流量包",
+      "kind": "data",
+      "trafficGB": 900,
+      "prices": {
+        "once": 1099
+      },
+      "note": null
+    },
+    {
+      "name": "定制线路包",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 640
+      },
+      "note": "独享专线、独立公网 IP，约 2–3 个工作日交付"
+    }
+  ],
+  "longCycleNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "流量从购买当日起按月重置，未用完的流量不结转到下月",
+    "当月流量用完可以复购，也支持叠加流量包（价格以官网为准）",
+    "是否限速：官方资料未说明"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows 10 及以上",
+    "macOS 10.15 及以上",
+    "iOS 12.0 及以上",
+    "Android 5.0 及以上"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不提供，只能使用官方客户端",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "thirdParty": "unsupported",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO",
+    "YouTube"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "unlockNotes": [
+    "站长实测（2026-11-10，香港节点）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等"
+  ],
+  "coupon": {
+    "code": "lw888",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": null,
+    "limit": "新用户首单专享"
+  },
+  "support": "Telegram 真人客服",
+  "supportHours": null,
+  "refund": "需联系客服",
+  "trial": "需联系客服",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "需要第三方客户端的用户",
+    "要求资料明确写明是否限速的用户"
+  ],
+  "pros": [
+    "四档周期套餐均有月付至年付",
+    "支付宝、微信、USDT 均可",
+    "有独立公网 IP 定制线路"
+  ],
+  "cons": [
+    "不提供订阅链接，仅官方客户端",
+    "是否限速官方资料未说明",
+    "22:00–23:00 时段节点实测图暂缺"
+  ],
+  "take": "顶档官方标注每月 2 TB，适合先确认自己确实需要大流量的用户或小团队。是否限速资料未说明，22:00–23:00 节点图尚待补充。",
+  "dataNotes": [
+    "节点数量资料写作“60+”。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

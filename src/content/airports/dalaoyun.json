@@ -1,0 +1,179 @@
+{
+  "id": "A007-05",
+  "slug": "dalaoyun",
+  "status": "published",
+  "nameZh": "大佬云",
+  "nameEn": "DalaoYun",
+  "alias": null,
+  "logo": null,
+  "founded": null,
+  "intro": "大佬云（DalaoYun）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS，周期套餐月付 ¥19.99 起（每月 120 GB）。",
+  "positioning": "2026 年新上线的低价专线机场，最低月付 ¥19.99，全节点 1x、不限设备",
+  "highlight": "入门月付 ¥19.99 含 120 GB，晚高峰不限速、不限设备（品牌资料）",
+  "audiences": [
+    "预算有限",
+    "想先买一个月试试的人",
+    "多设备用户",
+    "用量不大想年付的人"
+  ],
+  "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=9xplPtHj",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "韩国"
+  ],
+  "regionNodes": {},
+  "lineText": "IEPL 专线",
+  "lineTypes": [
+    "IEPL"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "周期套餐全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "初云·福利版",
+      "kind": "cycle",
+      "trafficGB": 120,
+      "prices": {
+        "month": 19.99
+      },
+      "note": null
+    },
+    {
+      "name": "初云·进阶版",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 25
+      },
+      "note": null
+    },
+    {
+      "name": "凌云·基础版",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 43,
+        "quarter": 123,
+        "year": 408
+      },
+      "note": null
+    },
+    {
+      "name": "御云·高级版",
+      "kind": "cycle",
+      "trafficGB": 600,
+      "prices": {
+        "month": 73,
+        "quarter": 210,
+        "year": 696
+      },
+      "note": null
+    },
+    {
+      "name": "年付活动包",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 96
+      },
+      "note": null
+    },
+    {
+      "name": "闲云·随心包",
+      "kind": "data",
+      "trafficGB": 78,
+      "prices": {
+        "once": 99
+      },
+      "note": null
+    },
+    {
+      "name": "悠云·长享包",
+      "kind": "data",
+      "trafficGB": 160,
+      "prices": {
+        "once": 199
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "晚高峰不限速，单节点最高 2.5Gbps"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Android（官方客户端）",
+    "iOS（通过 Nextin）"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "可导入 Clash",
+  "thirdParty": "supported",
+  "namedClients": [
+    "Clash"
+  ],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "TikTok"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "unlockNotes": [
+    "使用原生 IP"
+  ],
+  "coupon": {
+    "code": "dly888",
+    "discount": "7 折",
+    "applies": "所有套餐",
+    "excludes": null,
+    "limit": "一次性使用"
+  },
+  "support": null,
+  "supportHours": "7×24 小时真人即时客服，相关资讯需通过永久官网询问",
+  "refund": "需联系客服申请退款",
+  "trial": "官方不提供试用",
+  "payments": [
+    "支付宝"
+  ],
+  "paymentText": "仅支持支付宝",
+  "notFor": [
+    "没有支付宝的用户",
+    "想按半年付款的人",
+    "明确需要韩国节点且无法事先确认的人"
+  ],
+  "pros": [
+    "入门月付低，另有年付活动包与两档不限时流量包",
+    "资料写明可导入 Clash",
+    "资料载明 7×24 小时真人即时客服"
+  ],
+  "cons": [
+    "付款方式仅支持支付宝",
+    "没有半年付，初云两档只有月付价",
+    "仅有品牌方测速，其中 3 个日本节点无读数"
+  ],
+  "take": "月付 ¥19.99 起，资料载明可导入 Clash、客服 7×24 小时真人在线。付款仅支持支付宝，两档初云套餐只有月付；测速数据来自品牌方 2026-09 的专线环境，下单前仍需自行验证。",
+  "dataNotes": [
+    "品牌资料写节点覆盖含韩国在内的 6 个地区、共 60 个节点，但 2026-09-23 品牌方测速的 60 个节点只分布在香港、台湾、日本、新加坡、美国，未见韩国节点。",
+    "订阅链接标注不推荐使用，同时写明可导入 Clash；导入方式请向客服确认。"
+  ],
+  "source": "站长提供的品牌资料（05_大佬云.md）",
+  "verifiedAt": "2026-12-04"
+}

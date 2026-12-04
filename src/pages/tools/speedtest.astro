@@ -1,0 +1,49 @@
+---
+import Tool from '../../layouts/Tool.astro';
+---
+<Tool path="/tools/speedtest/" code="T-02" h1="浏览器下载测速" title="网络测速：浏览器下载速度检测｜机场007" description="在浏览器里下载本站 8 MB 测试文件估算当前下载速度。只测下载，不测上传、丢包与 ICMP Ping。">
+  <div class="panel max-w-2xl">
+    <p class="mb-3">一次测试约消耗 <strong>8 MB</strong> 流量。</p>
+    <div class="actions !mt-0"><button class="btn" type="button" id="run">开始测速</button><button class="btn alt" type="button" id="stop" disabled>停止</button></div>
+    <p class="figure mt-5"><span id="speed">—</span><span class="text-base"> Mbps</span></p>
+    <progress id="bar" max="100" value="0" class="mt-2 w-full accent-black">0%</progress>
+    <p class="mt-2" id="status" role="status">尚未测试。</p>
+  </div>
+  <Fragment slot="notes">
+    <h2>结果怎么理解</h2>
+    <p>测的是“你的浏览器 → 本站部署节点”这一段的下载速度，经过代理时反映代理链路到本站 CDN 的表现，并不代表访问其他网站的速度。</p>
+    <ul><li>只有下载，没有上传测试（静态站点没有上传接收端）。</li><li>文件只有 8 MB，高带宽网络下结果会偏低且波动大。</li><li>建议同一条件测三次取中间值。</li></ul>
+    <p>解读思路可参考<a href="/articles/latency-not-speed/">延迟低不一定网速快</a>。</p>
+  </Fragment>
+</Tool>
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const run = $('run') as HTMLButtonElement; const stop = $('stop') as HTMLButtonElement;
+  let controller: AbortController | null = null;
+  stop.addEventListener('click', () => controller?.abort());
+  run.addEventListener('click', async () => {
+    controller = new AbortController(); run.disabled = true; stop.disabled = false;
+    $('speed').textContent = '—'; $('status').textContent = '连接中…';
+    try {
+      const res = await fetch(`/speedtest-payload.bin?t=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
+      if (!res.ok || !res.body) throw new Error(String(res.status));
+      const total = Number(res.headers.get('content-length')) || 8 * 1024 * 1024;
+      const reader = res.body.getReader();
+      let received = 0; const start = performance.now();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        received += value.byteLength;
+        const seconds = (performance.now() - start) / 1000;
+        if (seconds > 0.1) $('speed').textContent = ((received * 8) / seconds / 1e6).toFixed(1);
+        ($('bar') as HTMLProgressElement).value = Math.min(100, (received / total) * 100);
+      }
+      const seconds = Math.max((performance.now() - start) / 1000, 0.001);
+      $('speed').textContent = ((received * 8) / seconds / 1e6).toFixed(1);
+      $('status').textContent = `完成：下载 ${(received / 1048576).toFixed(1)} MB，用时 ${seconds.toFixed(2)} 秒。`;
+    } catch (e) {
+      $('speed').textContent = '—';
+      $('status').textContent = (e as Error).name === 'AbortError' ? '已停止，未得出结果。' : '测速失败：无法下载测试文件，请检查网络后重试。';
+    } finally { run.disabled = false; stop.disabled = true; }
+  });
+</script>

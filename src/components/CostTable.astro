@@ -1,0 +1,25 @@
+---
+import type { Airport } from '../lib/types.ts';
+import { CYCLE_LABEL, costOptions, couponRule } from '../lib/cost.ts';
+import { yuan } from '../lib/pricing.ts';
+interface Props { airport: Airport }
+const { airport: a } = Astro.props;
+const rows = costOptions(a, null);
+const rule = couponRule(a);
+---
+<div class="table-wrap">
+  <table class="data stack">
+    <caption class="sr-only">{a.nameZh}套餐年度成本</caption>
+    <thead><tr><th scope="col">套餐 / 周期</th><th scope="col">单次支付</th><th scope="col">首年标价</th><th scope="col">首单用码后首年</th><th scope="col">每 GB</th></tr></thead>
+    <tbody>{rows.map((o) => (
+      <tr>
+        <th scope="row">{o.plan}<span class="block font-normal">{CYCLE_LABEL[o.cycle]}</span></th>
+        <td data-label="单次支付">{yuan(o.upfront)}</td>
+        <td data-label="首年标价">{o.cycle === 'pack' ? `${yuan(o.annual)}（总量 ${o.trafficGB} GB）` : yuan(o.annual)}</td>
+        <td data-label="首单用码后">{o.discounted !== null ? yuan(o.discounted) : '不适用 / 无法计算'}</td>
+        <td data-label="每 GB">¥{o.perGB.toFixed(3)}</td>
+      </tr>
+    ))}</tbody>
+  </table>
+</div>
+<p class="muted mt-2">周期类每 GB = 年度标价 ÷ 12 个月流量；流量包 = 包价 ÷ 总量，两者不可直接等同。两年付与三年付按折合每年显示，实际需一次付清。{rule ? ` 优惠码 ${rule.code}：${rule.note}。` : ''}</p>

@@ -1,0 +1,212 @@
+{
+  "id": "A007-08",
+  "slug": "invisible",
+  "status": "published",
+  "nameZh": "隐形人",
+  "nameEn": "Invisible Network",
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "隐形人（Invisible Network）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS、REALITY，周期套餐月付 ¥24 起（每月 144 GB）。",
+  "positioning": "大流量、多套餐的 IEPL 专线机场，入门月付 ¥24 含 144 GB，顶档每月 1600 GB",
+  "highlight": "全节点 IEPL 专线、1x 倍率、不限速，顶档 1600 GB 约 ¥0.12/GB",
+  "audiences": [
+    "流量用得多的人",
+    "需要多个出口地区的人",
+    "需要独享带宽的人"
+  ],
+  "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=ZpUDThgK",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 10,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "全节点 IEPL 专线 + BGP 智能优化",
+  "lineTypes": [
+    "IEPL",
+    "BGP"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS",
+    "REALITY"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "白银纪元",
+      "kind": "cycle",
+      "trafficGB": 144,
+      "prices": {
+        "month": 24,
+        "quarter": 68.4,
+        "half": 129.6,
+        "year": 244.8
+      },
+      "note": null
+    },
+    {
+      "name": "黄金序列",
+      "kind": "cycle",
+      "trafficGB": 360,
+      "prices": {
+        "month": 48,
+        "quarter": 136.8,
+        "half": 259.2,
+        "year": 489.6
+      },
+      "note": null
+    },
+    {
+      "name": "铂金至臻",
+      "kind": "cycle",
+      "trafficGB": 750,
+      "prices": {
+        "month": 105,
+        "quarter": 299.25,
+        "half": 567,
+        "year": 1071
+      },
+      "note": null
+    },
+    {
+      "name": "钻石穹顶",
+      "kind": "cycle",
+      "trafficGB": 1600,
+      "prices": {
+        "month": 185,
+        "quarter": 527.25,
+        "half": 999,
+        "year": 1887
+      },
+      "note": null
+    },
+    {
+      "name": "星耀风暴",
+      "kind": "annual",
+      "trafficGB": 80,
+      "prices": {
+        "year": 109
+      },
+      "note": "每 30 天刷新"
+    },
+    {
+      "name": "小流量包",
+      "kind": "data",
+      "trafficGB": 160,
+      "prices": {
+        "once": 229
+      },
+      "note": "限 1 台设备"
+    },
+    {
+      "name": "标准流量包",
+      "kind": "data",
+      "trafficGB": 420,
+      "prices": {
+        "once": 549
+      },
+      "note": "限 2 台设备"
+    },
+    {
+      "name": "精英流量包",
+      "kind": "data",
+      "trafficGB": 1000,
+      "prices": {
+        "once": 1199
+      },
+      "note": "限 3 台设备"
+    },
+    {
+      "name": "王者定制版（独享带宽）",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "iOS",
+    "Android"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "Prime Video",
+    "BBC",
+    "Abema",
+    "TVer"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "GitHub Copilot",
+    "Hugging Face"
+  ],
+  "unlockNotes": [
+    "站长实测（2026-11-10，香港03）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等"
+  ],
+  "coupon": {
+    "code": "yxr888",
+    "discount": null,
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "24 小时客服专线",
+  "supportHours": null,
+  "refund": "支持不满意退款，适用范围以条款为准",
+  "trial": "无免费试用",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "想在自选客户端中使用 REALITY 且不愿联系客服的人",
+    "用不限时流量包但需要超过 3 台设备同时用的人"
+  ],
+  "pros": [
+    "资料明确写到 REALITY",
+    "支持系统含 Linux",
+    "载明支持不满意退款（适用范围以条款为准）"
+  ],
+  "cons": [
+    "官方不推荐导入第三方客户端",
+    "不限时流量包有设备数限制",
+    "07:00 时段记录中有 3 个节点超时"
+  ],
+  "take": "协议资料写明 VLESS 配合 TLS / REALITY，是本批品牌里少数明确提到 REALITY 的一家。官方不推荐第三方客户端，如果你的核心诉求是在自选客户端里用 REALITY，请先向客服确认。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

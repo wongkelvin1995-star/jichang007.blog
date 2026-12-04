@@ -1,0 +1,8 @@
+[
+  { "file": "01_暮光加速_宽带节点实测图.png", "airport": "twilight", "reviewed": true, "alt": "暮光加速节点延迟实测整理图：北京时间 01:00–02:00，60 个节点全部响应" },
+  { "file": "02_隐形人_宽带节点实测图.png", "airport": "invisible", "reviewed": true, "alt": "隐形人节点延迟实测整理图：北京时间 07:00–08:00，60 个节点响应 57 个" },
+  { "file": "03_飞猫云_宽带节点实测图.png", "airport": "flycat", "reviewed": true, "alt": "飞猫云节点延迟实测整理图：北京时间 11:00–12:00，19 个节点响应 18 个" },
+  { "file": "04_梯子云_宽带节点实测图.png", "airport": "laddercloud", "reviewed": true, "alt": "梯子云节点延迟实测整理图：北京时间 14:00–15:00，49 个可识别节点响应 48 个" },
+  { "file": "05_FLYV_宽带节点实测图.png", "airport": "flyv", "reviewed": true, "alt": "飞V节点延迟实测整理图：北京时间 17:00–18:00，60 个节点响应 59 个" },
+  { "file": "06_灵动云_宽带节点实测图.png", "airport": "lingdongyun", "reviewed": true, "alt": "灵动云节点延迟实测整理图：2026-11-29 北京时间 20:00–21:00，60 个节点全部响应" }
+]

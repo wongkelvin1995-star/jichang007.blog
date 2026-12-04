@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import RangeChart from '../../components/RangeChart.astro';
+import Histogram from '../../components/Histogram.astro';
+import { getBenchmarks, reportTitle, BENCHMARK_TYPE } from '../../lib/data.ts';
+import type { Benchmark, RegionStat } from '../../lib/types.ts';
+
+export async function getStaticPaths() {
+  return (await getBenchmarks()).map((b) => ({ params: { slug: b.slug }, props: { report: b } }));
+}
+interface Props { report: Benchmark }
+const { report: b } = Astro.props;
+const all = await getBenchmarks();
+const history = all.filter((x) => x.airport === b.airport && x.slug !== b.slug);
+const s = b.summary;
+const h1 = reportTitle(b);
+const headline = b.type === 'latency' ? `节点响应 ${s.responded}/${s.total}，平均延迟 ${s.avg} ms，区间 ${s.min}–${s.max} ms`
+  : b.type === 'single' ? `单节点下载 ${s.down} Mbps、上传 ${s.up} Mbps、延迟 ${s.latency} ms`
+  : b.type === 'vendor-speed' ? `品牌方使用 ${b.tool} 测试 ${s.total} 个节点`
+  : b.type === 'multi-region' ? `${b.network ?? ''}晚高峰 ${b.regions.map((r) => r.region).join('、')} 实测`
+  : `${b.location} 的服务连通性检测`;
+const description = `${b.airportName}${BENCHMARK_TYPE[b.type]}（${b.dateText}${b.time ? ` ${b.time}` : ''}）：${headline}。含测试条件、来源与适用边界。`;
+const meta: [string, string | null][] = [
+  ['品牌', b.airportName], ['测试日期', b.dateText], ['测试时间', b.time], ['时区', b.timezone], ['测试地区', b.location], ['网络环境', b.network],
+  ['网络时段', b.period], ['测试工具', b.tool], ['协议', b.protocol], ['测试节点', b.testNode ?? (b.type === 'vendor-speed' ? `共 ${s.total} 个` : null)], ['数据来源', b.sourceText],
+  ['丢包率', s.loss !== null ? `%` : null], ['样本数量', s.samples !== null ? String(s.samples) : null],
+];
+const has = (k: keyof RegionStat) => b.regions.some((r) => r[k] !== null);
+const columns: [keyof RegionStat, string, string][] = [['responded', '响应数', ''], ['avg', b.type === 'multi-region' ? '延迟' : '平均延迟', ' ms'], ['min', '最低', ' ms'], ['max', '最高', ' ms'], ['speedMbps', '平均速度中位数', ' Mbps'], ['tlsMs', 'TLS 延迟中位数', ' ms'], ['down', '下载', ' Mbps'], ['up', '上传', ' Mbps'], ['jitter', '抖动', ' ms']];
+const shown = columns.filter(([k]) => has(k) && !(b.type === 'multi-region' && (k === 'responded' || k === 'min' || k === 'max')));
+const maxSpeed = Math.max(...b.regions.map((r) => r.speedMbps ?? 0), 1);
+---
+<Base title={`${h1}｜机场007`} {description} path={`/reports/${b.slug}/`} type="article" modified={b.dateEnd ?? b.date ?? undefined} crumbs={[{ href: '/reports/', label: '实测报告' }, { href: `/reports/${b.slug}/`, label: `${b.airportName} ${b.date ?? ''}` }]}>
+  <PageHead code={`LAB / ${BENCHMARK_TYPE[b.type]}`} title={h1}><p>{headline}。</p><p class="muted mt-2">历史记录，非实时状态。{b.providedBy === 'vendor' ? '本记录由品牌方提供，本站未独立复测。' : '本记录由站长提供。'}</p></PageHead>
+  <div class="wrap pb-16 flex flex-col gap-10">
+    <section><h2 class="mb-3">测试条件</h2><div class="table-wrap"><table class="data stack"><caption class="sr-only">测试条件</caption><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody>{meta.filter(([, v]) => v).map(([k, v]) => <tr><th scope="row">{k}</th><td data-label="内容">{v}</td></tr>)}</tbody></table></div></section>
+
+    {b.type === 'single' && (
+      <section><h2 class="mb-3">读数</h2><dl class="tiles">{[['下载', s.down, 'Mbps'], ['上传', s.up, 'Mbps'], ['延迟', s.latency, 'ms'], ['抖动', s.jitter, 'ms']].filter(([, v]) => v !== null).map(([k, v, u]) => <div class="tile"><dt class="code">{k}</dt><dd class="figure">{v}<span class="text-base"> {u}</span></dd></div>)}</dl></section>
+    )}
+
+    {b.regions.length > 0 && (
+      <section><h2 class="mb-3">地区数据</h2>
+        <div class="table-wrap mb-5"><table class="data stack"><caption class="sr-only">地区数据表</caption>
+          <thead><tr><th scope="col">地区</th>{b.type !== 'multi-region' && <th scope="col">节点数</th>}{shown.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+          <tbody>{b.regions.map((r) => <tr><th scope="row">{r.region}</th>{b.type !== 'multi-region' && <td data-label="节点数">{r.nodes}</td>}{shown.map(([k, label, unit]) => <td data-label={label}>{r[k] !== null ? `${r[k]}${unit}` : '超时 / 无读数'}</td>)}</tr>)}</tbody>
+        </table></div>
+        <div class="grid12">
+          {b.type === 'latency' && <div class="span-7"><RangeChart regions={b.regions} title="地区延迟比较" /></div>}
+          {b.nodes.length > 0 && <div class="span-5"><Histogram nodes={b.nodes} /></div>}
+          {b.type === 'vendor-speed' && (
+            <figure class="span-8 panel"><figcaption class="mb-3 font-bold">地区平均速度中位数<span class="muted block font-normal">专线测试环境读数，反映节点带宽上限，不代表家庭宽带速度</span></figcaption>
+              <ul>{b.regions.map((r) => <li class="grid grid-cols-[4.5rem_minmax(0,1fr)_6.5rem] items-center gap-3 py-1 text-sm"><span class="font-bold">{r.region}</span><svg width="100%" height="14" aria-hidden="true"><rect width="100%" height="14" fill="#f2f2f2" /><rect width={`${((r.speedMbps ?? 0) / maxSpeed) * 100}%`} height="14" fill="#000" /></svg><span class="text-right">{r.speedMbps} Mbps</span></li>)}</ul></figure>
+          )}
+        </div>
+      </section>
+    )}
+
+    {b.nodes.length > 0 && (
+      <section><h2 class="mb-3">逐节点读数</h2><details class="panel"><summary class="font-bold">展开 {b.nodes.length} 个节点</summary><ul class="mt-3 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-5">{b.nodes.map((n) => <li class="flex justify-between border-b border-line py-1 text-sm"><span>{n.name}</span><span class="font-bold">{n.ms === null ? '超时' : `${n.ms} ms`}</span></li>)}</ul></details></section>
+    )}
+
+    {b.facts.length > 0 && (
+      <section><h2 class="mb-3">记录备注</h2><dl class="list-lines">{b.facts.filter((f) => !['适合人群', '使用建议', '推荐主力时段'].includes(f.label)).map((f) => <div class="border-t border-line py-3"><dt class="font-bold">{f.label}</dt><dd>{f.value}</dd></div>)}</dl></section>
+    )}
+
+    {b.type === 'latency' && (
+      <section class="grid12">
+        <div class="span-7 panel"><h2 class="!text-xl mb-2">时段匹配参考</h2>{b.facts.filter((f) => ['推荐主力时段', '适合人群'].includes(f.label)).map((f) => <p><strong>{f.label}（站长整理）：</strong>{f.value}</p>)}<p class="muted mt-2">这是基于单个时间点的编辑建议，其他时段需要自行验证。</p></div>
+        <div class="span-5 notice"><p class="font-bold">如何看这些毫秒数</p><p>这是客户端给出的节点延迟读数，测试方式未经本站独立核实；数值偏低（例如十几毫秒以下）时，它未必等于跨境物理往返时延。延迟也不等于下载速度、丢包表现或长期在线率。</p></div>
+      </section>
+    )}
+
+    {b.image && (
+      <section><h2 class="mb-3">测试整理图</h2><figure class="max-w-3xl"><a href={b.image.src}><img class="shot" src={b.image.src} width={b.image.width} height={b.image.height} alt={b.image.alt} loading="lazy" decoding="async" /></a><figcaption class="muted mt-2">站长提供的整理图（页面中以灰度显示，点击查看原图）。图内标注的站点名称与购买建议为原图内容。</figcaption></figure></section>
+    )}
+
+    <section><h2 class="mb-3">历史测试档案</h2>
+      {history.length ? <ul class="list-lines">{history.map((x) => <li><a class="font-bold underline" href={`/reports/${x.slug}/`}>{reportTitle(x)}</a></li>)}</ul> : <p>该品牌暂只有这一条记录。</p>}
+      <div class="actions"><a class="btn" href={`/airports/${b.airport}/`}>查看{b.airportName}档案</a><a class="btn alt" href="/nodes/">节点数据中心</a></div>
+    </section>
+  </div>
+</Base>

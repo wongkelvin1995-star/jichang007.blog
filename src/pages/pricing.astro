@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getAirports } from '../lib/data.ts';
+import { KIND_LABEL, PRICE_LABEL, perGB, yuan } from '../lib/pricing.ts';
+import { seoFor } from '../data/keywords.ts';
+import type { PriceKey } from '../lib/types.ts';
+const seo = seoFor('/pricing/');
+const airports = await getAirports();
+const rows = airports.flatMap((a) => a.plans.map((p) => ({ a, p })));
+const priceText = (prices: Partial<Record<PriceKey, number>>) => (Object.entries(prices) as [PriceKey, number][]).map(([k, v]) => `${PRICE_LABEL[k]} ${yuan(v)}`).join(' ｜ ');
+---
+<Base title={seo.title} description={seo.description} path="/pricing/" crumbs={[{ href: '/pricing/', label: '套餐价格' }]}>
+  <PageHead code="007-PRICE" title={seo.h1}><p>{airports.length} 个品牌共 {rows.length} 个套餐。价格来自品牌资料，下单金额以结算页为准。不限时流量包的价格为一次性费用。</p></PageHead>
+  <div class="wrap pb-16">
+    <form class="form-grid mb-4" onsubmit="return false">
+      <div class="field"><label for="f-text">品牌或套餐名</label><input class="input" id="f-text" type="search" data-filter="#plans > tr" /></div>
+      <div class="field"><label for="f-kind">套餐类型</label><select class="input" id="f-kind" data-filter="#plans > tr" data-key="kind"><option value="">全部</option>{Object.entries(KIND_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div class="field"><label for="f-traffic">流量不少于（GB）</label><input class="input" id="f-traffic" type="number" min="0" data-filter="#plans > tr" data-key="min-traffic" /></div>
+      <div class="field"><label for="f-price">起步价不超过（元）</label><input class="input" id="f-price" type="number" min="0" data-filter="#plans > tr" data-key="max-price" /></div>
+    </form>
+    <p class="muted mb-3" data-filter-count role="status">显示 {rows.length} 项</p>
+    <p class="muted mb-3">“起步价”指月付价；没有月付价的套餐取年付价或一次性价。</p>
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">全部套餐价格</caption>
+      <thead><tr><th scope="col">品牌 / 套餐</th><th scope="col">类型</th><th scope="col">流量</th><th scope="col">价格</th><th scope="col">每 GB</th></tr></thead>
+      <tbody id="plans">{rows.map(({ a, p }) => (
+        <tr data-kind={p.kind} data-traffic={p.trafficGB ?? 0} data-price={p.prices.month ?? p.prices.year ?? p.prices.once ?? ''} data-text={`${a.nameZh} ${a.nameEn ?? ''} ${p.name}`}>
+          <th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a><span class="block font-normal">{p.name}</span></th>
+          <td data-label="类型">{KIND_LABEL[p.kind]}</td>
+          <td data-label="流量">{p.trafficGB ? `${p.trafficGB} GB${p.kind === 'data' ? '（总量）' : '/月'}` : '按需'}</td>
+          <td data-label="价格">{priceText(p.prices)}{p.note && <span class="muted block">{p.note}</span>}</td>
+          <td data-label="每 GB">{(p.kind === 'cycle' || p.kind === 'data') && perGB(p) ? `¥${perGB(p)!.toFixed(3)}` : '—'}</td>
+        </tr>
+      ))}</tbody>
+    </table></div>
+    <div class="actions"><a class="btn" href="/compare/">品牌并排对比</a><a class="btn alt" href="/tools/cost-calculator/">成本计算器</a></div>
+  </div>
+  <script>import '../lib/filter.ts';</script>
+</Base>

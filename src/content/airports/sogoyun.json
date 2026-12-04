@@ -1,0 +1,207 @@
+{
+  "id": "A007-16",
+  "slug": "sogoyun",
+  "status": "published",
+  "nameZh": "Sogo云",
+  "nameEn": "SOGO Cloud",
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "Sogo云（SOGO Cloud）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS，周期套餐月付 ¥25 起（每月 150 GB）。",
+  "positioning": "IEPL 专线机场，入门 ¥25 含 150 GB，另有 4 档不限时流量包",
+  "highlight": "IEPL 专线 + 三网 BGP 优化，全节点 1x 倍率，支持主流软路由",
+  "audiences": [
+    "多设备用户",
+    "偶尔使用的人",
+    "需要软路由的人"
+  ],
+  "affiliateUrl": "https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "IEPL 专线 + 三网 BGP 优化",
+  "lineTypes": [
+    "IEPL",
+    "BGP"
+  ],
+  "nodeCount": 55,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "基础版",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 25,
+        "quarter": 65,
+        "half": 120,
+        "year": 250
+      },
+      "note": null
+    },
+    {
+      "name": "优选版",
+      "kind": "cycle",
+      "trafficGB": 350,
+      "prices": {
+        "month": 45,
+        "quarter": 125,
+        "half": 245,
+        "year": 485
+      },
+      "note": null
+    },
+    {
+      "name": "强化版",
+      "kind": "cycle",
+      "trafficGB": 550,
+      "prices": {
+        "month": 80,
+        "quarter": 230,
+        "half": 450,
+        "year": 850
+      },
+      "note": null
+    },
+    {
+      "name": "顶配版",
+      "kind": "cycle",
+      "trafficGB": 1100,
+      "prices": {
+        "month": 150,
+        "quarter": 440,
+        "half": 870,
+        "year": 1750
+      },
+      "note": null
+    },
+    {
+      "name": "小包·年付版",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 98
+      },
+      "note": null
+    },
+    {
+      "name": "基础餐不限时版",
+      "kind": "data",
+      "trafficGB": 120,
+      "prices": {
+        "once": 120
+      },
+      "note": null
+    },
+    {
+      "name": "优选餐不限时版",
+      "kind": "data",
+      "trafficGB": 250,
+      "prices": {
+        "once": 220
+      },
+      "note": null
+    },
+    {
+      "name": "强化餐不限时版",
+      "kind": "data",
+      "trafficGB": 500,
+      "prices": {
+        "once": 450
+      },
+      "note": null
+    },
+    {
+      "name": "至尊餐不限时版",
+      "kind": "data",
+      "trafficGB": 1000,
+      "prices": {
+        "once": 850
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [],
+  "trafficRules": [
+    "每 30 天刷新流量",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "主流软路由"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不提供，只能使用自研官方客户端",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "thirdParty": "unsupported",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO Max",
+    "Hulu",
+    "YouTube Premium"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney"
+  ],
+  "unlockNotes": [],
+  "coupon": {
+    "code": "SOGO10000",
+    "discount": "9 折",
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "工单",
+  "supportHours": null,
+  "refund": "不支持退款",
+  "trial": "无免费试用",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "看重退款可能性的用户（资料写明不支持退款）",
+    "需要第三方客户端的用户"
+  ],
+  "pros": [
+    "四档不限时流量包",
+    "支持主流软路由",
+    "IEPL 专线 + 三网 BGP"
+  ],
+  "cons": [
+    "不支持退款",
+    "只能使用自研官方客户端",
+    "暂无实测记录"
+  ],
+  "take": "不限时流量包有四档，并写明支持主流软路由；但资料同时写明不支持退款，建议从最小档开始。暂无实测记录。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

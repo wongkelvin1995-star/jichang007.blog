@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Rankings from '../components/Rankings.tsx';
+import { getAirports, getBenchmarks } from '../lib/data.ts';
+import { rankRows } from '../lib/rank.ts';
+import { THIRD_PARTY_LABEL } from '../lib/pricing.ts';
+const rows = rankRows(await getAirports(), await getBenchmarks(), (t) => THIRD_PARTY_LABEL[t]);
+---
+<Base title="客观数据排序：按成本、流量、兼容与测试证据｜机场007" description="按预算成本、入门价、每GB单价、最大流量、客户端兼容范围和测试证据对各品牌排序。排序只用资料字段，与编辑推荐顺序无关。" path="/rankings/" crumbs={[{ href: '/rankings/', label: '客观排序' }]}>
+  <PageHead code="007-SORT" title="客观数据排序"><p>这里的顺序由你选的指标决定，与站方编辑推荐顺序无关。</p></PageHead>
+  <div class="wrap pb-12"><Rankings rows={rows} client:load /></div>
+  <section class="section wash"><div class="wrap prose">
+    <h2>为什么没有按延迟排名</h2>
+    <p>现有分时段节点记录每个时段只测了一个品牌，日期、时段和网络条件都不同。把这些毫秒数排在一起会得出没有依据的结论，所以本页只按测试证据的数量、提供方和日期排序，并原样显示响应情况。</p>
+    <h2>各指标怎么算</h2>
+    <ul><li>首年成本：满足所填用量的周期套餐中最低的年度标价，不计优惠码与一次性流量包。</li><li>最低单价：周期套餐月付价 ÷ 每月流量的最小值。</li><li>客户端兼容范围：先比政策分级，再比点名客户端数量与支持系统数量。</li><li>测试证据：先比站长提供记录数，再比总数与最近日期。记录多不代表质量高。</li></ul>
+  </div></section>
+</Base>

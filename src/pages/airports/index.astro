@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getAirports } from '../../lib/data.ts';
+import { entryMonthly, yuan, buyUrl, THIRD_PARTY_LABEL } from '../../lib/pricing.ts';
+import { seoFor } from '../../data/keywords.ts';
+import { itemList } from '../../lib/schema.ts';
+const seo = seoFor('/airports/');
+const airports = await getAirports();
+---
+<Base title={seo.title} description={seo.description} path="/airports/" crumbs={[{ href: '/airports/', label: '品牌档案' }]} schema={[itemList(seo.h1, airports.map((a) => ({ name: a.nameZh, path: `/airports/${a.slug}/` })))]}>
+  <PageHead code="007-DIR" title={seo.h1}><p>共 {airports.length} 份品牌档案，按站长编辑推荐顺序排列（非测速排名）。可用下方输入框按名称、线路、协议筛选。</p></PageHead>
+  <div class="wrap pb-16">
+    <div class="field max-w-xl mb-6"><label for="filter">筛选品牌</label><input class="input" id="filter" type="search" data-filter="#list > li" placeholder="如：VLESS、IEPL、支付宝" /><p class="muted" data-filter-count role="status"></p></div>
+    <ul id="list" class="tiles">
+      {airports.map((a) => { const m = entryMonthly(a); return (
+        <li class="tile" data-text={[a.nameZh, a.nameEn, a.alias, a.lineText, ...a.protocols, ...a.regions, ...a.payments, ...a.namedClients].join(' ')}>
+          <span class="code">{a.id}</span>
+          <h2 class="!text-xl"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></h2>
+          <p class="muted">{a.nameEn}</p>
+          {m && <p><span class="figure !text-2xl">{yuan(m.prices.month!)}</span><span class="muted"> /月起 · {m.trafficGB} GB</span></p>}
+          <dl class="muted"><div>线路：{a.lineTypes.join(' / ') || '资料未列'}</div><div>协议：{a.protocols.join(' / ')}</div><div>节点：{a.nodeCount ? `${a.nodeCount}${a.nodeCountApprox ? '+' : ''}` : '未列'}</div><div>第三方客户端：{THIRD_PARTY_LABEL[a.thirdParty]}</div></dl>
+          <a class="btn alt push" href={`/airports/${a.slug}/`}>打开{a.nameZh}档案</a>{buyUrl(a) && <a class="text-sm underline" href={buyUrl(a)!} rel="sponsored nofollow noopener" target="_blank">{a.nameZh}官网入口（推广链接）</a>}
+        </li>
+      ); })}
+    </ul>
+  </div>
+  <script>import '../../lib/filter.ts';</script>
+</Base>

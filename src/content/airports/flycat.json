@@ -1,0 +1,204 @@
+{
+  "id": "A007-04",
+  "slug": "flycat",
+  "status": "published",
+  "nameZh": "飞猫云",
+  "nameEn": "FlyCat Cloud",
+  "alias": null,
+  "logo": null,
+  "founded": null,
+  "intro": "飞猫云（FlyCat Cloud）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS，周期套餐月付 ¥25 起（每月 150 GB）。",
+  "positioning": "多地区覆盖的 IPLC 专线机场，入门 ¥25/月含 150 GB，另有 ¥84 学生年付版",
+  "highlight": "节点地区最广之一（含韩国、东南亚、欧洲、南美），单节点最高 2.5Gbps",
+  "audiences": [
+    "学生群体",
+    "低预算用户",
+    "机场新手",
+    "AI 轻度用户",
+    "日常浏览用户",
+    "开发者与学习用户",
+    "轻度流媒体用户",
+    "低频使用用户"
+  ],
+  "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=N50J15HY",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "韩国",
+    "马来西亚",
+    "越南",
+    "菲律宾",
+    "泰国",
+    "印度",
+    "英国",
+    "法国",
+    "德国",
+    "阿根廷"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 10,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10,
+    "韩国": 3
+  },
+  "lineText": "全 IPLC 专线",
+  "lineTypes": [
+    "IPLC"
+  ],
+  "nodeCount": 63,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率，高峰不降速",
+  "plans": [
+    {
+      "name": "星耀版",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 25,
+        "quarter": 67,
+        "half": 127,
+        "year": 240
+      },
+      "note": null
+    },
+    {
+      "name": "星环版",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 45,
+        "quarter": 121,
+        "half": 229,
+        "year": 432
+      },
+      "note": null
+    },
+    {
+      "name": "银河版",
+      "kind": "cycle",
+      "trafficGB": 600,
+      "prices": {
+        "month": 85,
+        "quarter": 229,
+        "half": 433,
+        "year": 816
+      },
+      "note": null
+    },
+    {
+      "name": "宇宙版",
+      "kind": "cycle",
+      "trafficGB": 1000,
+      "prices": {
+        "month": 150,
+        "quarter": 400,
+        "half": 750,
+        "year": 1360
+      },
+      "note": null
+    },
+    {
+      "name": "学生版",
+      "kind": "annual",
+      "trafficGB": 50,
+      "prices": {
+        "year": 84
+      },
+      "note": "每月自动刷新"
+    },
+    {
+      "name": "不限时套餐",
+      "kind": "data",
+      "trafficGB": 1000,
+      "prices": {
+        "once": 680
+      },
+      "note": "用完可付费重置，¥612"
+    },
+    {
+      "name": "定制套餐",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 550
+      },
+      "note": "独享原生 IP、可选地区、独立带宽，细节以客服报价为准"
+    }
+  ],
+  "longCycleNotes": [
+    "年付 8 折、两年付 7 折、三年付 6 折，长期有效"
+  ],
+  "trafficRules": [
+    "季付及以上从购买日起每 30 天刷新流量，未用完的流量不结转",
+    "高峰不降速，单节点最高 2.5Gbps"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "支持导入 Clash、小火箭等",
+  "thirdParty": "supported",
+  "namedClients": [
+    "Clash",
+    "Shadowrocket"
+  ],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "TikTok"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "unlockNotes": [
+    "使用原生 IP"
+  ],
+  "coupon": {
+    "code": "flycat888",
+    "discount": "8 折",
+    "applies": "季付及以上周期套餐",
+    "excludes": "月付",
+    "limit": "新用户专享"
+  },
+  "support": null,
+  "supportHours": null,
+  "refund": null,
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝；微信、USDT",
+  "notFor": [
+    "只打算月付又想用优惠码的人",
+    "要求资料列明客服与退款条款的用户"
+  ],
+  "pros": [
+    "资料明确支持导入第三方客户端",
+    "节点地区包含韩国、东南亚、欧洲与南美等",
+    "长周期折扣明确（年付 8 折起）"
+  ],
+  "cons": [
+    "优惠码不适用于月付",
+    "资料未列客服渠道与退款条款",
+    "订阅链接虽可用但资料提示存在外泄风险"
+  ],
+  "take": "地区覆盖是本批资料中较广的一家，并明确支持导入 Clash、小火箭。入门星耀版 150 GB 月付 ¥25，学生版年付 ¥84；优惠码仅适用于季付及以上的新用户。",
+  "dataNotes": [
+    "品牌资料写节点共 63 个，而 11:00 时段节点图中被测套餐列表只有 19 个节点；两者口径不同，购买前请确认目标套餐可用的节点范围。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

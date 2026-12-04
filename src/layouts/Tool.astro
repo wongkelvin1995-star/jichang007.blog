@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { TOOLS } from '../data/tools.ts';
+interface Props { path: string; title: string; description: string; h1: string; code: string }
+const { path, title, description, h1, code } = Astro.props;
+const schema = [{ '@type': 'SoftwareApplication', name: h1, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'CNY' } }];
+---
+<Base {title} {description} {path} {schema} crumbs={[{ href: '/tools/', label: '工具箱' }, { href: path, label: h1 }]}>
+  <PageHead {code} title={h1}><p>{description}</p></PageHead>
+  <div class="wrap pb-12"><noscript><p class="notice mb-4">本工具需要启用 JavaScript。</p></noscript><slot /></div>
+  <section class="section wash"><div class="wrap grid12">
+    <div class="span-8 prose"><slot name="notes" /></div>
+    <aside class="span-4"><h2 class="!text-lg mb-3">其他工具</h2><ul class="list-lines">{TOOLS.filter((t) => t.href !== path).map((t) => <li><a class="underline" href={t.href}>{t.name}</a></li>)}</ul></aside>
+  </div></section>
+</Base>

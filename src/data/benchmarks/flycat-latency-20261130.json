@@ -1,0 +1,128 @@
+{
+  "slug": "flycat-latency-20261130",
+  "airport": "flycat",
+  "airportName": "飞猫云",
+  "type": "latency",
+  "date": "2026-11-30",
+  "dateEnd": "2026-12-02",
+  "dateText": "2026-11-30 至 2026-12-02 之间",
+  "time": "11:00–12:00",
+  "timezone": "北京时间 UTC+8",
+  "location": "中国（未注明具体地区）",
+  "network": null,
+  "tool": "客户端节点延迟测试",
+  "testNode": null,
+  "period": "午前网络活跃期 / 午间网络高峰期",
+  "providedBy": "webmaster",
+  "sourceText": "站长提供（原套餐节点测试整理）",
+  "protocol": "VLESS",
+  "summary": {
+    "total": 19,
+    "responded": 18,
+    "avg": 73.1,
+    "min": 43,
+    "max": 102,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "日本",
+      "nodes": 5,
+      "responded": 4,
+      "avg": 44,
+      "min": 43,
+      "max": 46,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "台湾",
+      "nodes": 3,
+      "responded": 3,
+      "avg": 57.3,
+      "min": 57,
+      "max": 58,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "香港",
+      "nodes": 1,
+      "responded": 1,
+      "avg": 70,
+      "min": 70,
+      "max": 70,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "新加坡",
+      "nodes": 5,
+      "responded": 5,
+      "avg": 79.6,
+      "min": 77,
+      "max": 81,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 5,
+      "responded": 5,
+      "avg": 99.8,
+      "min": 98,
+      "max": 102,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "节点说明",
+      "value": "节点名称带 IEPL 字样，不代表独立核验过的线路类型；台湾、香港、新加坡、美国 4 个地区在午间高峰 100% 响应"
+    },
+    {
+      "label": "推荐主力时段",
+      "value": "10:00–14:00 午前办公与午休高峰档，以及日间轻中度使用"
+    },
+    {
+      "label": "适合人群",
+      "value": "午休追剧 / 刷视频党、校园学生党、轻量精简节点偏好者、白天 AI 对话 / 查资料用户"
+    },
+    {
+      "label": "使用建议",
+      "value": "适合习惯在午饭及午休时段看 YouTube、刷海外短视频或社交媒体的上班族与学生，不喜欢几十个节点繁琐列表的轻量入门买家，白天用 ChatGPT / Claude 辅助工作的文员，或作为高性价比的备用第二机场。"
+    },
+    {
+      "label": "说明",
+      "value": "数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+    }
+  ],
+  "image": {
+    "src": "/images/benchmarks/flycat-latency.webp",
+    "width": 1200,
+    "height": 1717,
+    "alt": "飞猫云节点延迟实测整理图：北京时间 11:00–12:00，19 个节点响应 18 个"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "twilight": {
+    "src": "/images/benchmarks/twilight-latency.webp",
+    "width": 1200,
+    "height": 1808,
+    "alt": "暮光加速节点延迟实测整理图：北京时间 01:00–02:00，60 个节点全部响应"
+  },
+  "invisible": {
+    "src": "/images/benchmarks/invisible-latency.webp",
+    "width": 1200,
+    "height": 1803,
+    "alt": "隐形人节点延迟实测整理图：北京时间 07:00–08:00，60 个节点响应 57 个"
+  },
+  "flycat": {
+    "src": "/images/benchmarks/flycat-latency.webp",
+    "width": 1200,
+    "height": 1717,
+    "alt": "飞猫云节点延迟实测整理图：北京时间 11:00–12:00，19 个节点响应 18 个"
+  },
+  "laddercloud": {
+    "src": "/images/benchmarks/laddercloud-latency.webp",
+    "width": 1200,
+    "height": 1800,
+    "alt": "梯子云节点延迟实测整理图：北京时间 14:00–15:00，49 个可识别节点响应 48 个"
+  },
+  "flyv": {
+    "src": "/images/benchmarks/flyv-latency.webp",
+    "width": 1200,
+    "height": 1810,
+    "alt": "飞V节点延迟实测整理图：北京时间 17:00–18:00，60 个节点响应 59 个"
+  },
+  "lingdongyun": {
+    "src": "/images/benchmarks/lingdongyun-latency.webp",
+    "width": 1200,
+    "height": 1280,
+    "alt": "灵动云节点延迟实测整理图：2026-11-29 北京时间 20:00–21:00，60 个节点全部响应"
+  }
+}

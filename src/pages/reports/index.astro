@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getBenchmarks, reportTitle, BENCHMARK_TYPE } from '../../lib/data.ts';
+import { seoFor } from '../../data/keywords.ts';
+const seo = seoFor('/reports/');
+const list = await getBenchmarks();
+const types = [...new Set(list.map((b) => b.type))].sort((a, b) => Object.keys(BENCHMARK_TYPE).indexOf(a) - Object.keys(BENCHMARK_TYPE).indexOf(b));
+---
+<Base title={seo.title} description={seo.description} path="/reports/" crumbs={[{ href: '/reports/', label: '实测报告' }]}>
+  <PageHead code="007-LAB" title={seo.h1}><p>共 {list.length} 条记录。全部是历史记录，不是实时状态；不同条件下的数字不可直接横向比较。</p></PageHead>
+  <div class="wrap pb-16">
+    {types.map((t) => (
+      <section class="mb-12">
+        <h2 class="mb-4">{BENCHMARK_TYPE[t]}</h2>
+        <div class="table-wrap"><table class="data stack"><caption class="sr-only">{BENCHMARK_TYPE[t]}</caption>
+          <thead><tr><th scope="col">报告</th><th scope="col">测试时间</th><th scope="col">提供方</th><th scope="col">工具</th></tr></thead>
+          <tbody>{list.filter((b) => b.type === t).map((b) => <tr><th scope="row"><a href={`/reports/${b.slug}/`}>{reportTitle(b)}</a></th><td data-label="测试时间">{b.dateText} {b.time}</td><td data-label="提供方">{b.providedBy === 'vendor' ? '品牌方' : '站长'}</td><td data-label="工具">{b.tool ?? '未注明'}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+    ))}
+    <p class="notice">阅读方法见<a class="underline" href="/articles/read-speed-report/">如何正确阅读测速报告</a>与<a class="underline" href="/methodology/">评估标准</a>。</p>
+  </div>
+</Base>

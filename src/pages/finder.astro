@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Finder from '../components/Finder.tsx';
+import { getAirports } from '../lib/data.ts';
+import { seoFor } from '../data/keywords.ts';
+import { toMatchAirport } from '../lib/match.ts';
+const seo = seoFor('/finder/');
+const airports = (await getAirports()).map(toMatchAirport);
+const schema = [{ '@type': 'SoftwareApplication', name: seo.h1, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'CNY' } }];
+---
+<Base title={seo.title} description={seo.description} path="/finder/" crumbs={[{ href: '/finder/', label: '智能匹配' }]} {schema}>
+  <PageHead code="007-MATCH" title={seo.h1}><p>{seo.description}</p></PageHead>
+  <div class="wrap pb-10">
+    <noscript><p class="notice mb-4">匹配工具需要启用 JavaScript。你也可以直接查看<a class="underline" href="/pricing/">全部套餐价格</a>与<a class="underline" href="/airports/">品牌档案</a>。</p></noscript>
+    <Finder airports={airports} client:load />
+  </div>
+  <section class="section wash"><div class="wrap grid12">
+    <div class="span-7"><h2 class="mb-3">它是怎么工作的</h2>
+      <ol class="list-lines">
+        <li><strong>规则匹配，不是 AI 评分。</strong>本站没有接入任何 AI 接口，也不给品牌打分。</li>
+        <li><strong>必要条件硬性过滤。</strong>预算、流量、付款方式、客户端、订阅、协议、设备系统、地区、线路与售后条件必须全部满足才标记“完全符合”。例如要求 VLESS 与 REALITY 时，只列 Shadowsocks 的品牌不会算符合。</li>
+        <li><strong>资料没写就是未确认。</strong>缺失信息不会被当作支持。</li>
+        <li><strong>排序规则固定。</strong>完全符合优先，其次未满足项更少、偏好命中更多、价格更低、单价更低。编辑推荐顺序不参与匹配。</li>
+      </ol></div>
+    <div class="span-5 notice"><p class="font-bold">注意</p><p>价格不含优惠码；年付预算按“年付价 ÷ 12”折算。节点与客户端政策可能变化，付款前请在品牌档案与结算页复核。购买入口为推广链接。</p></div>
+  </div></section>
+</Base>

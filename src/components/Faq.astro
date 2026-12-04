@@ -1,0 +1,12 @@
+---
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="border-t border-black">
+  {items.map((f) => (
+    <details class="border-b border-black py-3">
+      <summary class="font-bold">{f.q}</summary>
+      <p class="mt-2 max-w-3xl">{f.a}</p>
+    </details>
+  ))}
+</div>

@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import Text from '../../layouts/Text.astro';
+import { getAirports, getTexts } from '../../lib/data.ts';
+
+export async function getStaticPaths() {
+  return (await getTexts('intelligence')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const path = `/intelligence/${entry.id}/`;
+const coupons = entry.id.startsWith('coupon-index') ? (await getAirports()).filter((a) => a.coupon) : [];
+---
+<Text code="INTEL" {path} crumbs={[{ href: '/intelligence/', label: '情报' }, { href: path, label: entry.data.title }]} title={`${entry.data.title}｜机场007`} description={entry.data.description} h1={entry.data.title} data={entry.data} {headings}>
+  <Content />
+  <Fragment slot="after">
+    {coupons.length > 0 && (
+      <div class="table-wrap mt-8"><table class="data stack"><caption class="sr-only">优惠码汇总</caption><thead><tr><th scope="col">品牌</th><th scope="col">优惠码</th><th scope="col">折扣</th><th scope="col">适用 / 限制</th></tr></thead>
+        <tbody>{coupons.map((a) => <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="优惠码"><code class="font-mono font-bold">{a.coupon!.code}</code></td><td data-label="折扣">{a.coupon!.discount ?? '未说明'}</td><td data-label="适用 / 限制">{[a.coupon!.applies && `适用：${a.coupon!.applies}`, a.coupon!.excludes && `不适用：${a.coupon!.excludes}`, a.coupon!.limit].filter(Boolean).join('；') || '未说明'}</td></tr>)}</tbody></table></div>
+    )}
+  </Fragment>
+</Text>

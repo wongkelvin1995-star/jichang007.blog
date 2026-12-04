@@ -1,0 +1,62 @@
+---
+// 首页品牌介绍文章：机场007 是什么。前九名沿用站方编辑推荐顺序。
+import type { Airport } from '../lib/types.ts';
+import { AUTHOR } from '../lib/site.ts';
+
+interface Props { airports: Airport[]; plans: number; tests: number; articles: number }
+const { airports, plans, tests, articles } = Astro.props;
+
+const top = airports.slice(0, 9);
+---
+<section class="section" id="about-007" aria-labelledby="about-007-title">
+  <article class="wrap grid12">
+    <header class="span-4">
+      <p class="code mb-2">ABOUT / AIRPORT 007</p>
+      <h2 id="about-007-title">机场007 是什么</h2>
+      <p class="muted mt-3">作者编辑：<a class="underline" href={AUTHOR.path}>{AUTHOR.name}</a> · <time datetime="2026-12-04">2026-12-04</time></p>
+      <nav class="mt-5" aria-label="本文目录">
+        <ol class="list-lines text-sm">
+          <li><a class="underline" href="#about-why">为什么做这个博客</a></li>
+          <li><a class="underline" href="#about-what">这里能找到什么</a></li>
+          <li><a class="underline" href="#about-top9">机场推荐 2027：前九家</a></li>
+          <li><a class="underline" href="#about-limit">我们的边界与立场</a></li>
+          <li><a class="underline" href="#about-how">第一次来怎么用</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="span-8 prose">
+      <p><strong>机场007（Airport 007）</strong>是一个中文机场情报与选购决策博客。这里的“机场”不是航班意义上的机场，而是网络用户对提供多节点代理订阅或客户端接入服务的称呼。围绕<strong>机场推荐 2027</strong>这个主题，我们把分散的品牌资料、套餐价格、客户端限制和测试记录整理到一处，让读者在付款之前能把该核对的事情核对清楚。</p>
+
+      <h3 id="about-why">为什么做这个博客</h3>
+      <p>挑选机场时常见的困扰是信息零碎：价格散落在各处，优惠码附带的条件看不清，有的套餐只能用官方客户端，有的写明不支持退款。很多页面只给一个“第一名”，却没有说明这个名次从何而来。</p>
+      <p>机场007 想解决的是“适不适合我”，而不只是“谁排第一”。每个人的预算、月用量、设备和使用时段都不同，同一个套餐对一个人划算，对另一个人可能是浪费。我们的目标是把判断依据摆出来，让读者自己做决定。</p>
+
+      <h3 id="about-what">这里能找到什么</h3>
+      <p>目前站内整理了 {airports.length} 个品牌、{plans} 个套餐、{tests} 条标注日期与来源的测试记录，以及 {articles} 篇研究文章。主要内容可以分成四类：</p>
+      <ul>
+        <li><strong>品牌档案：</strong><a href="/airports/">逐家记录</a>线路、协议、套餐价格、兼容性、使用限制与资料核查日期。</li>
+        <li><strong>决策工具：</strong><a href="/finder/">条件匹配</a>、<a href="/compare/">品牌对比</a>、<a href="/tools/annual-cost/">年度成本计算</a>和<a href="/rankings/">客观数据排序</a>。</li>
+        <li><strong>测试证据：</strong><a href="/reports/">实测中心</a>按日期和时段归档，并区分站长提供与品牌方提供。</li>
+        <li><strong>知识内容：</strong><a href="/articles/">研究文章</a>、<a href="/clients/">客户端兼容说明</a>与<a href="/faq/">常见问题</a>。</li>
+      </ul>
+
+      <h3 id="about-top9">机场推荐 2027：编辑推荐前九家</h3>
+      <p>当前推荐顺序的前九家如下，它是<strong>站方编辑推荐顺序</strong>，不是测速排名。每一家的线路、价格、实测记录与适用人群，见上方的<a href="#dossier-007">007核心情报档案</a>。</p>
+      <ol>{top.map((a) => <li><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></li>)}</ol>
+      <p>其余品牌可以在<a href="/airports/">品牌目录</a>中查看。</p>
+      <h3 id="about-limit">我们的边界与立场</h3>
+      <p>现在是 2026 年末，本站的“机场推荐 2027”是面向新一年的选购参考，没有任何尚未发生的 2027 年实测。节点延迟记录只代表当时的读数，不等于下载速度或长期稳定性；资料没有写到的项目，我们标为未载明，不做猜测。</p>
+      <p>站内购买入口是推广链接，经其注册或下单本站可能获得返利，但是不影响读者的购买价格。编辑推荐顺序可能受商业关系影响。具体口径见<a href="/editorial-policy/">商业合作说明</a>和<a href="/methodology/">评估标准</a>。使用相关服务时请遵守所在地法律法规。</p>
+
+      <h3 id="about-how">第一次来怎么用</h3>
+      <ol>
+        <li>估算自己每月的流量，定好预算上限。</li>
+        <li>用<a href="/finder/">条件匹配</a>筛掉客户端或付款方式不适合的品牌。</li>
+        <li>打开候选品牌档案，核对限制与退款条款。</li>
+        <li>先买月付或最小套餐，在自己常用的时段验证，满意再考虑长周期。</li>
+      </ol>
+      <p>机场007 的口号是“精准情报，理性选择，找到真正适合你的机场”。如果发现资料有误，欢迎通过<a href="/contact/">联系与纠错</a>页面告诉我们。</p>
+    </div>
+  </article>
+</section>

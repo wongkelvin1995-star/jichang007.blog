@@ -1,0 +1,43 @@
+---
+import Tool from '../../layouts/Tool.astro';
+---
+<Tool path="/tools/latency/" code="T-03" h1="HTTP 延迟检测" title="延迟检测：浏览器HTTP请求耗时测试｜机场007" description="测量浏览器向指定网址发起 HTTP 请求的耗时，连续采样给出中位数与波动。结果不是 ICMP Ping。">
+  <div class="panel max-w-2xl">
+    <form id="form" class="flex flex-col gap-3" novalidate>
+      <div class="field"><label for="url">目标网址（仅 https）</label><input class="input" id="url" type="url" value="https://www.cloudflare.com/cdn-cgi/trace" aria-describedby="err" /></div>
+      <p class="error" id="err" role="alert" hidden></p>
+      <div><button class="btn" type="submit" id="run">测量 6 次</button></div>
+    </form>
+    <p class="mt-4" id="status" role="status">尚未测试。点击后浏览器会直接请求目标网址。</p>
+    <ul class="list-lines mt-2" id="samples"></ul>
+  </div>
+  <Fragment slot="notes">
+    <h2>它测的是什么</h2>
+    <p>每次请求的总耗时包含 DNS、TCP、TLS 握手（首次）与一次 HTTP 往返，所以通常明显高于 Ping 值。第一次采样会单独标记为“含建连”，中位数只统计其余 5 次。</p>
+    <ul><li>浏览器无法发送 ICMP，本工具结果请勿称为 Ping。</li><li>目标网站可能限制或缓存请求；请求被拦截时会显示失败。</li><li>浏览器插件和系统代理会影响结果。</li></ul>
+  </Fragment>
+</Tool>
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  $('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const err = $('err'); err.hidden = true;
+    let url: URL;
+    try { url = new URL(($('url') as HTMLInputElement).value.trim()); if (url.protocol !== 'https:') throw new Error(); }
+    catch { err.textContent = '请输入以 https:// 开头的完整网址。'; err.hidden = false; return; }
+    const run = $('run') as HTMLButtonElement; run.disabled = true; $('samples').replaceChildren(); $('status').textContent = '测量中…';
+    const times: number[] = []; let failed = 0;
+    for (let i = 0; i < 6; i++) {
+      const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 8000);
+      const target = new URL(url); target.searchParams.set('_t', `${Date.now()}${i}`);
+      const start = performance.now(); let text: string;
+      try { await fetch(target, { mode: 'no-cors', cache: 'no-store', signal: controller.signal, referrerPolicy: 'no-referrer' }); const ms = Math.round(performance.now() - start); if (i > 0) times.push(ms); text = `第 ${i + 1} 次${i === 0 ? '（含建连）' : ''}：${ms} ms`; }
+      catch { failed++; text = `第 ${i + 1} 次：失败或超时（8 秒）`; }
+      clearTimeout(timer);
+      const li = document.createElement('li'); li.textContent = text; $('samples').append(li);
+    }
+    const sorted = [...times].sort((a, b) => a - b);
+    $('status').textContent = sorted.length ? `HTTP 请求耗时中位数 ${sorted[Math.floor(sorted.length / 2)]} ms，范围 ${sorted[0]}–${sorted.at(-1)} ms，失败 ${failed} 次。` : '全部请求失败，无法得出结果。';
+    run.disabled = false;
+  });
+</script>

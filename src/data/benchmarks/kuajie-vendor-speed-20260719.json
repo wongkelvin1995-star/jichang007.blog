@@ -1,0 +1,111 @@
+{
+  "slug": "kuajie-vendor-speed-20260719",
+  "airport": "kuajie",
+  "airportName": "跨界云",
+  "type": "vendor-speed",
+  "date": "2026-07-19",
+  "dateEnd": null,
+  "dateText": "2026-07-19",
+  "time": "16:18",
+  "timezone": "资料未注明时区",
+  "location": null,
+  "network": "珠海联通 9 Gbps 测试线路",
+  "tool": "MiaoKo 测速机器人（32 线程），VLESS 协议",
+  "testNode": null,
+  "period": null,
+  "providedBy": "vendor",
+  "sourceText": "品牌方提供",
+  "protocol": "VLESS",
+  "summary": {
+    "total": 50,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 4116,
+      "tlsMs": 107,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 544,
+      "tlsMs": 173,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 1099,
+      "tlsMs": 137,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 1641,
+      "tlsMs": 93,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 96,
+      "tlsMs": 245,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "异常节点",
+      "value": "台湾 TWN03 节点速度为 0"
+    },
+    {
+      "label": "说明",
+      "value": "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+    }
+  ],
+  "image": null
+}

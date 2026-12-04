@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Text from '../../layouts/Text.astro';
+import { getAirports, getTexts } from '../../lib/data.ts';
+import { entryMonthly, yuan } from '../../lib/pricing.ts';
+import { PROTOCOL_PAGES } from '../../data/tools.ts';
+import { seoFor } from '../../data/keywords.ts';
+
+export async function getStaticPaths() {
+  const entries = await getTexts('protocols');
+  return PROTOCOL_PAGES.flatMap((p) => { const entry = entries.find((e) => e.id === p.slug); return entry ? [{ params: { slug: p.slug }, props: { entry, protocol: p } }] : []; });
+}
+const { entry, protocol } = Astro.props;
+const { Content, headings } = await render(entry);
+const seo = seoFor(`/protocols/${protocol.slug}/`);
+const list = (await getAirports()).filter((a) => a.protocols.includes(protocol.name));
+---
+<Text code={`PROTOCOL / ${protocol.slug}`} path={seo.url} crumbs={[{ href: '/protocols/', label: '协议百科' }, { href: seo.url, label: protocol.name }]} title={seo.title} description={seo.description} h1={seo.h1} data={entry.data} {headings}>
+  <Content />
+  <Fragment slot="after">
+    <section class="mt-10"><h2 class="mb-4">资料列出 {protocol.name} 的品牌（{list.length}）</h2>
+      {list.length ? <ul class="list-lines">{list.map((a) => { const m = entryMonthly(a); return <li><a class="font-bold underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a><span class="muted block">协议：{a.protocols.join('、')}{m && ` ｜ 月付 ${yuan(m.prices.month!)} 起`} ｜ {a.lineText}</span></li>; })}</ul> : <p class="notice">当前资料中没有品牌列出该项。</p>}
+    </section>
+  </Fragment>
+</Text>

@@ -1,0 +1,51 @@
+---
+// 知识类正文模板：目录 + 正文 + FAQ + 来源 + 相关链接
+import Base, { type Crumb } from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { articleSchema, faqSchema } from '../lib/schema.ts';
+import { isoDate } from '../lib/data.ts';
+
+interface Props {
+  code: string; path: string; crumbs: Crumb[]; title: string; description: string; h1: string;
+  data: { pubDate: Date; updatedDate?: Date | undefined; author: string; faq: { q: string; a: string }[]; sources: string[]; related: { title: string; href: string }[] };
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { code, path, crumbs, title, description, h1, data, headings } = Astro.props;
+const published = isoDate(data.pubDate);
+const modified = isoDate(data.updatedDate ?? data.pubDate);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const schema: Record<string, unknown>[] = [articleSchema({ title: h1, description, published, modified, author: data.author, path })];
+if (data.faq.length) schema.push(faqSchema(data.faq));
+---
+<Base {title} {description} {path} {crumbs} type="article" {published} {modified} {schema}>
+  <article>
+    <PageHead {code} title={h1}>
+      <p>{description}</p>
+      <p class="muted mt-3">作者编辑：<a class="underline" href="/author/">{data.author}</a> · 发布 <time datetime={published}>{published}</time> · 更新 <time datetime={modified}>{modified}</time></p>
+    </PageHead>
+    <div class="wrap grid12 pb-16">
+      <aside class="span-3">
+        {toc.length > 0 && (
+          <nav aria-label="内容目录" class="panel lg:sticky lg:top-4">
+            <p class="mb-2 font-bold">内容目录</p>
+            <ol class="space-y-1 text-sm">{toc.map((h) => <li class={h.depth === 3 ? 'pl-4' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+      </aside>
+      <div class="span-9 min-w-0">
+        <div class="prose"><slot /></div>
+        <div class="max-w-3xl">
+          <slot name="after" />
+          {data.faq.length > 0 && <section class="mt-12"><h2 class="mb-4">常见问题</h2><Faq items={data.faq} /></section>}
+          {data.related.length > 0 && (
+            <section class="mt-12"><h2 class="mb-4">相关阅读</h2><ul class="list-lines">{data.related.map((r) => <li><a class="font-bold underline" href={r.href}>{r.title}</a></li>)}</ul></section>
+          )}
+          {data.sources.length > 0 && (
+            <section class="notice mt-12"><p class="font-bold">资料与依据</p><ul class="bullets">{data.sources.map((s) => <li>{s}</li>)}</ul></section>
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

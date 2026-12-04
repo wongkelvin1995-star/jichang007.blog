@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getTexts, isoDate } from '../../lib/data.ts';
+import { RESEARCH } from '../../data/research.ts';
+const list = await getTexts('articles');
+const groups = RESEARCH.map((g) => ({ ...g, items: list.filter((a) => a.data.category === g.name) })).filter((g) => g.items.length);
+---
+<Base title="机场007研究中心：选购、套餐、测试与兼容研究｜机场007" description="机场007原创研究中心：按年度推荐、套餐消费、网络测试、设备兼容、决策风险五个方向归档研究文章，每篇回答一个具体问题。" path="/articles/" crumbs={[{ href: '/articles/', label: '研究中心' }]}>
+  <PageHead code="007-RESEARCH" title="机场007原创研究中心"><p>共 {list.length} 篇，分 {groups.length} 个研究方向。涉及品牌价格与条款的实例注明资料日期。</p></PageHead>
+  <div class="wrap grid12 pb-16">
+    <nav class="span-3" aria-label="研究方向"><ul class="panel lg:sticky lg:top-4">{groups.map((g) => <li><a class="block py-1.5 font-semibold underline" href={`#${g.id}`}>{g.name}（{g.items.length}）</a></li>)}</ul></nav>
+    <div class="span-9">
+      {groups.map((g) => (
+        <section id={g.id} class="mb-12">
+          <h2 class="border-b-2 border-black pb-2">{g.name}</h2>
+          <p class="muted mt-2">{g.about}</p>
+          <ol>{g.items.map((a) => <li class="border-b border-line py-4"><h3 class="!text-lg"><a href={`/articles/${a.id}/`}>{a.data.title}</a></h3><p class="mt-1">{a.data.description}</p><p class="muted mt-1">{isoDate(a.data.updatedDate ?? a.data.pubDate)}</p></li>)}</ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,57 @@
+{
+  "slug": "invisible-webmaster-20261110",
+  "airport": "invisible",
+  "airportName": "隐形人",
+  "type": "single",
+  "date": "2026-11-10",
+  "dateEnd": null,
+  "dateText": "2026-11-10",
+  "time": "11:43",
+  "timezone": "北京时间 UTC+8",
+  "location": null,
+  "network": null,
+  "tool": "IPCheck.ing（Cloudflare 测速），测速服务器 HKG 香港",
+  "testNode": "香港03（出口 香港 中西區，Lshiy LLC，AS32167）",
+  "period": null,
+  "providedBy": "webmaster",
+  "sourceText": "站长提供",
+  "protocol": null,
+  "summary": {
+    "total": null,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": 516.73,
+    "up": 336.76,
+    "latency": 138.45,
+    "jitter": 4.19,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "读数",
+      "value": "下载 516.73 Mbps｜上传 336.76 Mbps｜延迟 138.45 ms｜抖动 4.19 ms"
+    },
+    {
+      "label": "满载延迟",
+      "value": "下载 154.9 ms｜上传 141.6 ms"
+    },
+    {
+      "label": "IPCheck 质量评估",
+      "value": "在线视频一般｜在线游戏差｜视频会议较差"
+    },
+    {
+      "label": "YouTube",
+      "value": "720p 播放，连接速度 7,128 Kbps，丢帧 1/940，缓冲 52.51 秒（11:43:31）"
+    },
+    {
+      "label": "连通性",
+      "value": "IPCheck.ing 测试 23 项服务全部可用，延迟 10–195 ms"
+    }
+  ],
+  "image": null
+}

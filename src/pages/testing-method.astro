@@ -1,0 +1,28 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { getBenchmarks, BENCHMARK_TYPE } from '../lib/data.ts';
+const list = await getBenchmarks();
+const types = Object.entries(BENCHMARK_TYPE).map(([k, label]) => ({ label, items: list.filter((b) => b.type === k) })).filter((t) => t.items.length);
+const filled = (f: (b: (typeof list)[number]) => unknown) => list.filter((b) => f(b) !== null && f(b) !== undefined).length;
+---
+<Doc path="/testing-method/" code="007-TEST" h1="测试方法与字段完整度" title="节点测试方法说明与字段完整度｜机场007" description="机场007测试记录的类型、记录字段、缺失情况、图片隐私处理与解读边界，让读者知道每个数字能说明什么。">
+  <h2>现有记录构成</h2>
+  <table><thead><tr><th>类型</th><th>条数</th></tr></thead><tbody>{types.map((t) => <tr><td>{t.label}</td><td>{t.items.length}</td></tr>)}</tbody></table>
+  <h2>字段完整度</h2>
+  <table><thead><tr><th>字段</th><th>有记录 / 总数</th></tr></thead><tbody>
+    <tr><td>测试日期</td><td>{filled((b) => b.date)} / {list.length}</td></tr>
+    <tr><td>测试时间</td><td>{filled((b) => b.time)} / {list.length}</td></tr>
+    <tr><td>测试工具</td><td>{filled((b) => b.tool)} / {list.length}</td></tr>
+    <tr><td>网络环境</td><td>{filled((b) => b.network)} / {list.length}</td></tr>
+    <tr><td>下载速度（单节点）</td><td>{filled((b) => b.summary.down)} / {list.length}</td></tr>
+    <tr><td>丢包率</td><td>{filled((b) => b.summary.loss)} / {list.length}</td></tr>
+    <tr><td>样本数量</td><td>{filled((b) => b.summary.samples ?? b.summary.total)} / {list.length}</td></tr>
+    <tr><td>原始整理图</td><td>{filled((b) => b.image)} / {list.length}</td></tr>
+  </tbody></table>
+  <p>缺失字段不补写。多数记录不是本站独立复测；测试方法细节以记录中注明的内容为限。</p>
+  <h2>解读规则</h2>
+  <ul><li>历史记录不代表当前状态。</li><li>不同品牌、时段、网络的数字不直接排名。</li><li>节点延迟不等于下载速度、丢包或长期在线率。</li><li>浏览器工具测得的是 HTTP 请求耗时，不是 ICMP Ping。</li></ul>
+  <h2>图片与隐私</h2>
+  <p>图片发布前需人工确认不含 IP 地址、订阅链接、账号等信息，确认后才导入。</p>
+  <p>记录见<a href="/reports/">实测中心</a>，来源见<a href="/sources/">资料来源说明</a>。</p>
+</Doc>

@@ -1,0 +1,13 @@
+---
+import { render } from 'astro:content';
+import Text from '../../layouts/Text.astro';
+import { getTexts } from '../../lib/data.ts';
+
+export async function getStaticPaths() {
+  return (await getTexts('articles')).map((entry, i) => ({ params: { slug: entry.id }, props: { entry, n: i + 1 } }));
+}
+const { entry, n } = Astro.props;
+const { Content, headings } = await render(entry);
+const path = `/articles/${entry.id}/`;
+---
+<Text code={`ED-${String(n).padStart(3, '0')}`} {path} crumbs={[{ href: '/articles/', label: '文章' }, { href: path, label: entry.data.title }]} title={`${entry.data.title}｜机场007`} description={entry.data.description} h1={entry.data.title} data={entry.data} {headings}><Content /></Text>

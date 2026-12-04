@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import RangeChart from '../components/RangeChart.astro';
+import { getBenchmarks } from '../lib/data.ts';
+import { seoFor } from '../data/keywords.ts';
+const seo = seoFor('/nodes/');
+const list = (await getBenchmarks()).filter((b) => b.type === 'latency').sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
+const regions = ['香港', '台湾', '日本', '新加坡', '美国'];
+---
+<Base title={seo.title} description={seo.description} path="/nodes/" crumbs={[{ href: '/nodes/', label: '节点数据' }]}>
+  <PageHead code="007-NODE" title={seo.h1}><p>收录 {list.length} 份分时段节点延迟记录（北京时间）。每个时段只测了一个品牌，所以这张表是“时间档案”，不是品牌排行榜，也不能画成同一品牌的时段趋势。</p></PageHead>
+  <div class="wrap pb-12">
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">按时段排列的节点记录总表</caption>
+      <thead><tr><th scope="col">时段</th><th scope="col">品牌 / 日期</th><th scope="col">响应</th>{regions.map((r) => <th scope="col">{r}均值</th>)}</tr></thead>
+      <tbody>{list.map((b) => <tr><th scope="row">{b.time}</th><td data-label="品牌 / 日期"><a class="font-bold underline" href={`/reports/${b.slug}/`}>{b.airportName}</a><span class="muted block">{b.dateText}</span></td><td data-label="响应">{b.summary.responded}/{b.summary.total}</td>{regions.map((name) => { const r = b.regions.find((x) => x.region === name); return <td data-label={`${name}均值`}>{r?.avg !== null && r?.avg !== undefined ? `${r.avg} ms` : r ? '超时' : '—'}</td>; })}</tr>)}</tbody>
+    </table></div>
+  </div>
+  <section class="section wash"><div class="wrap">
+    <h2 class="mb-5">逐记录地区区间图</h2>
+    <div class="grid gap-5 lg:grid-cols-2">{list.map((b) => <RangeChart regions={b.regions} title={`${b.time} · ${b.airportName}（${b.dateText}）`} />)}</div>
+    <p class="notice mt-6">需要测自己当前网络的请求耗时，可用<a class="underline" href="/tools/latency/">HTTP 延迟检测</a>。</p>
+  </div></section>
+</Base>

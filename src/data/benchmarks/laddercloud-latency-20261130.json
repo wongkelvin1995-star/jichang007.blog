@@ -1,0 +1,132 @@
+{
+  "slug": "laddercloud-latency-20261130",
+  "airport": "laddercloud",
+  "airportName": "梯子云",
+  "type": "latency",
+  "date": "2026-11-30",
+  "dateEnd": "2026-12-02",
+  "dateText": "2026-11-30 至 2026-12-02 之间",
+  "time": "14:00–15:00",
+  "timezone": "北京时间 UTC+8",
+  "location": "中国（未注明具体地区）",
+  "network": null,
+  "tool": "客户端节点延迟测试",
+  "testNode": null,
+  "period": "下午办公网络平稳期 / 下午网络活跃期",
+  "providedBy": "webmaster",
+  "sourceText": "站长提供（原套餐节点测试）",
+  "protocol": null,
+  "summary": {
+    "total": 49,
+    "responded": 48,
+    "avg": 81.8,
+    "min": 57,
+    "max": 207,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 60.1,
+      "min": 57,
+      "max": 66,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "新加坡",
+      "nodes": 8,
+      "responded": 8,
+      "avg": 78.9,
+      "min": 75,
+      "max": 82,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "香港",
+      "nodes": 20,
+      "responded": 20,
+      "avg": 84.8,
+      "min": 68,
+      "max": 207,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 100,
+      "min": 97,
+      "max": 105,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "日本",
+      "nodes": 1,
+      "responded": 0,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "异常节点",
+      "value": "日本01 超时、香港04 203 ms、香港20 207 ms"
+    },
+    {
+      "label": "低延迟节点",
+      "value": "台湾09 57 ms、台湾01 58 ms、台湾08 58 ms、台湾04 59 ms、台湾05 59 ms、台湾07 59 ms"
+    },
+    {
+      "label": "推荐主力时段",
+      "value": "13:30–17:30 工作日下午办公档"
+    },
+    {
+      "label": "适合人群",
+      "value": "跨境电商 / 外贸下午办公、程序员 / 科研文献检索、台 / 新 / 港多节点轮换族、AI 生产力长时在线用户"
+    },
+    {
+      "label": "使用建议",
+      "value": "适合工作日下午长时间挂机办公的跨境电商运营与海外社媒矩阵管理、调试 GitHub / API 和查文献的程序员与科研人员，尤其推荐偏爱台湾低延迟与香港大容量节点备份的商务办公用户；本次日本只有 1 个节点且超时，重度日区需求者慎选。"
+    },
+    {
+      "label": "说明",
+      "value": "数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+    }
+  ],
+  "image": {
+    "src": "/images/benchmarks/laddercloud-latency.webp",
+    "width": 1200,
+    "height": 1800,
+    "alt": "梯子云节点延迟实测整理图：北京时间 14:00–15:00，49 个可识别节点响应 48 个"
+  }
+}

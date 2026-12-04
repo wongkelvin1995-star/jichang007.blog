@@ -1,0 +1,1 @@
+套餐价格不单独存放：唯一来源是 src/content/airports/*.json 的 plans 字段，价格页与计算在构建时派生（src/lib/pricing.ts），避免两处数据不一致。

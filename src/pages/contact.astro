@@ -1,0 +1,12 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { SITE } from '../lib/site.ts';
+---
+<Doc path="/contact/" code="007-CONTACT" h1="联系与纠错" title="联系与纠错｜机场007" description="向机场007反馈价格、条款、测试数据错误或版权问题的方式，以及提交纠错时需要提供的信息。" noindex={!SITE.contactEmail}>
+  <h2>联系方式</h2>
+  {SITE.contactEmail ? <p>邮箱：<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p> : <p>本站联系邮箱尚未公布。</p>}
+  <h2>纠错时请提供</h2>
+  <ul><li>出现问题的页面地址</li><li>你认为正确的内容</li><li>可核对的来源（如结算页截图，请遮盖账号与订阅链接）</li></ul>
+  <h2>请注意</h2>
+  <p>本站不是任何品牌的客服。订单、账号、退款问题请联系对应品牌的官方客服。请勿向任何人发送密码或订阅链接。</p>
+</Doc>

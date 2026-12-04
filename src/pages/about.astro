@@ -1,0 +1,17 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { SITE } from '../lib/site.ts';
+---
+<Doc path="/about/" code="007-ABOUT" h1="关于机场007" title="关于机场007（Airport 007）" description="机场007是以品牌情报、网络实测、消费决策、智能筛选和网络知识为核心的中文网络服务门户。">
+  <p><strong>{SITE.slogan}</strong></p>
+  <h2>我们在做什么</h2>
+  <ul><li>把品牌资料整理成结构一致、可对照的<a href="/airports/">档案</a>。</li><li>把测试记录按时间和来源<a href="/reports/">归档</a>。</li><li>提供可解释的<a href="/finder/">匹配工具</a>和计算<a href="/tools/">工具</a>。</li><li>写能帮助读者独立判断的<a href="/articles/">知识文章</a>。</li></ul>
+  <h2>“007”是什么</h2>
+  <p>它是本站的编号与情报档案风格标识。本站与任何电影作品及其权利方无关。</p>
+  <h2>内容从哪里来</h2>
+  <p>品牌档案依据站长提供的品牌资料整理；节点记录来自站长提供的测试整理图，部分测速与连通性检测由品牌方提供，页面上逐条标明。资料没有写到的内容，本站不补写。具体口径见<a href="/methodology/">推荐与实测评估标准</a>。</p>
+  <h2>适合谁使用</h2>
+  <p>适合在下单前想先核对价格、客户端限制与条款的读者。本站不能替代你在自己网络环境中的实际验证。</p>
+  <h2>立场说明</h2>
+  <p>本站含推广链接，详见<a href="/editorial-policy/">编辑与商业合作说明</a>。</p>
+</Doc>

@@ -1,0 +1,85 @@
+{
+  "slug": "lingdongyun-evening-20261028",
+  "airport": "lingdongyun",
+  "airportName": "灵动云",
+  "type": "multi-region",
+  "date": "2026-10-28",
+  "dateEnd": null,
+  "dateText": "2026-10-28",
+  "time": "21:26–21:45",
+  "timezone": "北京时间 UTC+8",
+  "location": null,
+  "network": "中国联通",
+  "tool": null,
+  "testNode": null,
+  "period": "晚高峰",
+  "providedBy": "webmaster",
+  "sourceText": "站长提供",
+  "protocol": null,
+  "summary": {
+    "total": null,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 1,
+      "responded": null,
+      "avg": 84,
+      "min": null,
+      "max": null,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": 10.8,
+      "up": 16,
+      "jitter": 6
+    },
+    {
+      "region": "新加坡",
+      "nodes": 1,
+      "responded": null,
+      "avg": 64,
+      "min": null,
+      "max": null,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": 13.2,
+      "up": 18.7,
+      "jitter": 18
+    },
+    {
+      "region": "美国",
+      "nodes": 1,
+      "responded": null,
+      "avg": 101,
+      "min": null,
+      "max": null,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": 7.07,
+      "up": 9.06,
+      "jitter": 23
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "流媒体与 AI",
+      "value": "YouTube 香港 720p 播放顺畅；ChatGPT 香港、新加坡可用；Netflix 连接较慢"
+    },
+    {
+      "label": "结论",
+      "value": "适合网页、AI 与 720p 视频，不适合 1080p 以上或大文件下载"
+    }
+  ],
+  "image": null
+}

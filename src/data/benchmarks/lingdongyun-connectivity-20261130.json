@@ -1,0 +1,45 @@
+{
+  "slug": "lingdongyun-connectivity-20261130",
+  "airport": "lingdongyun",
+  "airportName": "灵动云",
+  "type": "connectivity",
+  "date": "2026-11-30",
+  "dateEnd": null,
+  "dateText": "2026-11-30",
+  "time": "10:40",
+  "timezone": "资料未注明时区",
+  "location": "新加坡出口",
+  "network": null,
+  "tool": null,
+  "testNode": null,
+  "period": null,
+  "providedBy": "vendor",
+  "sourceText": "品牌方提供",
+  "protocol": null,
+  "summary": {
+    "total": null,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "17/17 项服务可连通",
+      "value": "Google、YouTube、GitHub、Cloudflare、Claude、ChatGPT、WeChat、Spotify、TikTok、Twitch、Apple TV+、Apple Music、YouTube Music、Gemini、Hugging Face、Meta AI、Perplexity"
+    },
+    {
+      "label": "说明",
+      "value": "只代表当次检测能否连通，不等于能使用付费功能"
+    }
+  ],
+  "image": null
+}

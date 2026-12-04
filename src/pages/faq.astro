@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { faqGroups } from '../data/faq.ts';
+import { getAirports, getBenchmarks } from '../lib/data.ts';
+import { seoFor } from '../data/keywords.ts';
+import { faqSchema } from '../lib/schema.ts';
+const seo = seoFor('/faq/');
+const groups = faqGroups(await getAirports(), await getBenchmarks());
+const count = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Base title={seo.title} description={seo.description} path="/faq/" crumbs={[{ href: '/faq/', label: '常见问题' }]} schema={[faqSchema(groups.flatMap((g) => g.items))]}>
+  <PageHead code="007-FAQ" title={seo.h1}><p>{count} 个问题，分 {groups.length} 组。涉及品牌政策的答案直接取自品牌档案。</p></PageHead>
+  <div class="wrap grid12 pb-16">
+    <nav class="span-3" aria-label="问题分组"><ul class="panel lg:sticky lg:top-4">{groups.map((g) => <li><a class="block py-1.5 font-bold underline" href={`#${g.id}`}>{g.title}（{g.items.length}）</a></li>)}</ul></nav>
+    <div class="span-9 flex flex-col gap-10">
+      {groups.map((g) => <section id={g.id}><h2 class="mb-4">{g.title}</h2><Faq items={g.items} /></section>)}
+      <p class="notice">使用网络代理类服务请遵守所在地法律法规。继续阅读：<a class="underline" href="/guides/how-to-choose/">选购指南</a> · <a class="underline" href="/finder/">智能匹配</a> · <a class="underline" href="/articles/">研究中心</a></p>
+    </div>
+  </div>
+</Base>

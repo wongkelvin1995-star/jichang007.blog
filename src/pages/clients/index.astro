@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getAirports } from '../../lib/data.ts';
+import { THIRD_PARTY_LABEL } from '../../lib/pricing.ts';
+import { CLIENT_PAGES } from '../../data/tools.ts';
+const airports = await getAirports();
+const groups = (['supported', 'conditional', 'discouraged', 'unsupported', 'unknown'] as const).map((k) => ({ k, list: airports.filter((a) => a.thirdParty === k) })).filter((g) => g.list.length);
+---
+<Base title="客户端中心：第三方客户端兼容性筛选｜机场007" description="按品牌资料把机场分为支持第三方客户端、需客服确认、官方不推荐与不支持四类，并提供 Clash、v2rayN、小火箭、Clash Verge、sing-box 指南。" path="/clients/" crumbs={[{ href: '/clients/', label: '客户端' }]}>
+  <PageHead code="007-CLIENT" title="客户端中心与兼容性筛选"><p>先看品牌允不允许，再选客户端。分组依据为品牌资料原文。</p></PageHead>
+  <div class="wrap pb-12"><div class="tiles">{CLIENT_PAGES.map((c) => <a class="tile" href={`/clients/${c.slug}/`}><h2 class="!text-xl">{c.name}</h2><span class="muted">资料点名支持 {airports.filter((a) => c.match.some((m) => a.namedClients.includes(m))).length} 家</span></a>)}</div></div>
+  {groups.map((g, i) => (
+    <section class:list={['section', i % 2 === 0 && 'wash']}><div class="wrap">
+      <h2 class="mb-4">{THIRD_PARTY_LABEL[g.k]}（{g.list.length}）</h2>
+      <div class="table-wrap"><table class="data stack"><caption class="sr-only">{THIRD_PARTY_LABEL[g.k]}的品牌</caption><thead><tr><th scope="col">品牌</th><th scope="col">资料原文</th><th scope="col">支持系统</th></tr></thead>
+        <tbody>{g.list.map((a) => <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="资料原文">{a.thirdPartyText ?? a.subscription ?? '—'}</td><td data-label="支持系统">{a.platforms.join('、') || '资料未列'}</td></tr>)}</tbody></table></div>
+    </div></section>
+  ))}
+</Base>
+<style>.tile:hover h2, .tile:focus-visible h2 { color: #fff; }</style>

@@ -1,0 +1,12 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import CostCalculator from '../../components/CostCalculator.tsx';
+---
+<Tool path="/tools/cost-calculator/" code="T-04" h1="机场成本计算器" title="机场成本计算器：每GB单价与月付年付比较｜机场007" description="计算套餐每 GB 流量成本、按实际用量的真实单价，并比较月付与年付在预计使用月数下的总花费。">
+  <CostCalculator client:load />
+  <Fragment slot="notes">
+    <h2>计算口径</h2>
+    <ul><li>标称单价 = 月费 ÷ 每月流量。</li><li>实际单价 = 月费 ÷ min(套餐流量, 实际用量)。</li><li>年付合计按整年计费，使用 13 个月按两次年付计算。</li></ul>
+    <p>流量按月重置且不结转时，没用完的部分就是成本。更多方法见<a href="/articles/value-calculation/">如何判断套餐性价比</a>。</p>
+  </Fragment>
+</Tool>

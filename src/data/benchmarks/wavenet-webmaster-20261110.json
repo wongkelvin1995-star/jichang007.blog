@@ -1,0 +1,53 @@
+{
+  "slug": "wavenet-webmaster-20261110",
+  "airport": "wavenet",
+  "airportName": "浪网",
+  "type": "single",
+  "date": "2026-11-10",
+  "dateEnd": null,
+  "dateText": "2026-11-10",
+  "time": "13:31",
+  "timezone": "北京时间 UTC+8",
+  "location": null,
+  "network": null,
+  "tool": "IPCheck.ing（Cloudflare 测速），测速服务器 HKG 香港",
+  "testNode": "香港节点（出口 香港 中西區，Lshiy LLC，AS32167）",
+  "period": null,
+  "providedBy": "webmaster",
+  "sourceText": "站长提供",
+  "protocol": null,
+  "summary": {
+    "total": null,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": 218.92,
+    "up": 3.47,
+    "latency": 112.75,
+    "jitter": 48.49,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "读数",
+      "value": "下载 218.92 Mbps｜上传 3.47 Mbps｜延迟 112.75 ms｜抖动 48.49 ms"
+    },
+    {
+      "label": "满载延迟",
+      "value": "下载 79.4 ms｜上传 77.6 ms"
+    },
+    {
+      "label": "IPCheck 质量评估",
+      "value": "在线视频良好｜在线游戏较差｜视频会议较差"
+    },
+    {
+      "label": "连通性",
+      "value": "IPCheck.ing 测试 23 项服务全部可用，延迟 13–256 ms"
+    }
+  ],
+  "image": null
+}

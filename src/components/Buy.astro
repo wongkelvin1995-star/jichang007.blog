@@ -1,0 +1,8 @@
+---
+import type { Airport } from '../lib/types.ts';
+import { buyUrl } from '../lib/pricing.ts';
+interface Props { airport: Airport; alt?: boolean }
+const { airport: a, alt } = Astro.props;
+const url = buyUrl(a);
+---
+{url && <a class:list={['btn', alt && 'alt']} href={url} rel="sponsored nofollow noopener" target="_blank">前往{a.nameZh}（推广链接）</a>}

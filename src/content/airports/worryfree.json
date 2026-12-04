@@ -1,0 +1,187 @@
+{
+  "id": "A007-10",
+  "slug": "worryfree",
+  "status": "published",
+  "nameZh": "无忧连接",
+  "nameEn": null,
+  "alias": "无忧",
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "无忧连接：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS、Trojan、Hysteria2，周期套餐月付 ¥19 起（每月 100 GB）。",
+  "positioning": "低门槛入门机场，月付 ¥19 起，年付 MINI ¥79，主打跨境电商与 TikTok",
+  "highlight": "门槛低、全线 1x 倍率、不限设备，支持 TikTok 跨区直连与直播",
+  "audiences": [
+    "预算有限想先试一个月的人",
+    "跨境电商与 TikTok 用户",
+    "需要备用机场的人"
+  ],
+  "affiliateUrl": "https://wep01.worryfreeaff.com/#/?code=PQKobbDW",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 15,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "IPLC 专线",
+  "lineTypes": [
+    "IPLC"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS",
+    "Trojan",
+    "Hysteria2"
+  ],
+  "multiplier": "全线 1x 倍率",
+  "plans": [
+    {
+      "name": "舒心链接",
+      "kind": "cycle",
+      "trafficGB": 100,
+      "prices": {
+        "month": 19,
+        "quarter": 51,
+        "year": 182
+      },
+      "note": null
+    },
+    {
+      "name": "省心链接",
+      "kind": "cycle",
+      "trafficGB": 200,
+      "prices": {
+        "month": 33,
+        "quarter": 89,
+        "year": 316
+      },
+      "note": null
+    },
+    {
+      "name": "随心链接",
+      "kind": "cycle",
+      "trafficGB": 500,
+      "prices": {
+        "month": 77,
+        "quarter": 207,
+        "year": 739
+      },
+      "note": null
+    },
+    {
+      "name": "忘忧链接",
+      "kind": "cycle",
+      "trafficGB": 1000,
+      "prices": {
+        "month": 117,
+        "quarter": 315,
+        "year": 1123
+      },
+      "note": null
+    },
+    {
+      "name": "MINI 链接",
+      "kind": "annual",
+      "trafficGB": 40,
+      "prices": {
+        "year": 79
+      },
+      "note": null
+    },
+    {
+      "name": "100G 永久不限时",
+      "kind": "data",
+      "trafficGB": 100,
+      "prices": {
+        "once": 108
+      },
+      "note": null
+    },
+    {
+      "name": "300G 永久不限时",
+      "kind": "data",
+      "trafficGB": 300,
+      "prices": {
+        "once": 298
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "thirdParty": "unsupported",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "YouTube",
+    "TikTok"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "unlockNotes": [
+    "品牌方检测（2026-07-18 21:47，MiaoKo，50 个节点）：YouTube 49/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁",
+    "香港 HKG - 01 节点的 YouTube 结果为“送中(CN)”，即被识别为中国大陆地区"
+  ],
+  "coupon": {
+    "code": "wuyou666",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": "MINI 链接",
+    "limit": null
+  },
+  "support": "在线客服",
+  "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+  "refund": "依实际订单条件处理，以客服答复为准",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝、微信、USDT",
+  "notFor": [
+    "需要订阅链接的新订单用户",
+    "想按半年付款的人"
+  ],
+  "pros": [
+    "入门门槛低",
+    "协议含 VLESS、Trojan、Hysteria2",
+    "支付宝、微信、USDT 均可"
+  ],
+  "cons": [
+    "没有半年付",
+    "新订单不提供订阅链接",
+    "测速与解锁数据均来自品牌方 2026-07 的检测"
+  ],
+  "take": "月付 ¥19、年付 MINI ¥79 的低门槛组合，适合作为备用线路试水。新订单只能使用官方客户端；品牌方检测中个别香港节点被 YouTube 识别为中国大陆地区。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

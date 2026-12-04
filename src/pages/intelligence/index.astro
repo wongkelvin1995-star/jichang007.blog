@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getTexts, isoDate } from '../../lib/data.ts';
+import { seoFor } from '../../data/keywords.ts';
+const seo = seoFor('/intelligence/');
+const list = await getTexts('intelligence');
+---
+<Base title={seo.title} description={seo.description} path="/intelligence/" crumbs={[{ href: '/intelligence/', label: '情报' }]}>
+  <PageHead code="007-INTEL" title={seo.h1}><p>{seo.description}</p></PageHead>
+  <div class="wrap pb-16"><ol class="border-t-2 border-black">{list.map((e, i) => <li class="grid gap-2 border-b-2 border-black py-5 md:grid-cols-[10rem_minmax(0,1fr)]"><span class="code">INT-{String(i + 1).padStart(3, '0')}<br />{isoDate(e.data.pubDate)}</span><div><h2 class="!text-xl"><a href={`/intelligence/${e.id}/`}>{e.data.title}</a></h2><p class="mt-2">{e.data.description}</p></div></li>)}</ol></div>
+</Base>

@@ -1,0 +1,203 @@
+{
+  "id": "A007-06",
+  "slug": "flyv",
+  "status": "published",
+  "nameZh": "飞V",
+  "nameEn": "FlyV",
+  "alias": null,
+  "logo": null,
+  "founded": null,
+  "intro": "飞V（FlyV）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks，周期套餐月付 ¥25 起（每月 150 GB）。",
+  "positioning": "主打专线线路和官方客户端，登录即用，不对外发放订阅链接，保护用户隐私和线路稳定",
+  "highlight": null,
+  "audiences": [],
+  "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=l8EXSlJz",
+  "officialUrl": "https://flyv.site",
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 20,
+    "台湾": 10,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "香港：IEPL 专线；台湾：IEPL 专线；日本：IPLC / IEPL 专线；新加坡：IPLC / IEPL 专线；美国：BGP 直连优化",
+  "lineTypes": [
+    "IEPL",
+    "IPLC",
+    "BGP",
+    "直连"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks"
+  ],
+  "multiplier": "常规会员套餐全节点统一 1x 倍率",
+  "plans": [
+    {
+      "name": "入门方案",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 25
+      },
+      "note": null
+    },
+    {
+      "name": "进阶方案",
+      "kind": "cycle",
+      "trafficGB": 380,
+      "prices": {
+        "month": 50
+      },
+      "note": null
+    },
+    {
+      "name": "高端方案",
+      "kind": "cycle",
+      "trafficGB": 800,
+      "prices": {
+        "month": 110
+      },
+      "note": null
+    },
+    {
+      "name": "商业方案",
+      "kind": "cycle",
+      "trafficGB": 1800,
+      "prices": {
+        "month": 190
+      },
+      "note": null
+    },
+    {
+      "name": "年付标准轻量版",
+      "kind": "annual",
+      "trafficGB": 65,
+      "prices": {
+        "year": 99
+      },
+      "note": null
+    },
+    {
+      "name": "单次轻量版 · 小流量包",
+      "kind": "data",
+      "trafficGB": 130,
+      "prices": {
+        "once": 189
+      },
+      "note": null
+    },
+    {
+      "name": "单次轻量版 · 标准流量包",
+      "kind": "data",
+      "trafficGB": 380,
+      "prices": {
+        "once": 479
+      },
+      "note": null
+    },
+    {
+      "name": "单次轻量版 · 精英流量包",
+      "kind": "data",
+      "trafficGB": 600,
+      "prices": {
+        "once": 799
+      },
+      "note": null
+    },
+    {
+      "name": "原生 IP · 独享黄金专线",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": "适合 TikTok、跨境电商"
+    }
+  ],
+  "longCycleNotes": [
+    "四档周期套餐均提供季付、半年付、年付、二年付、三年付",
+    "季付约为月付总价的 95%",
+    "半年付约为月付总价的 90%",
+    "年付约为月付总价的 85%"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "月内流量用完，可购买同档重置包，价格等于该套餐月付价"
+  ],
+  "devices": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+  ],
+  "usage": "官方客户端，用飞V 账号登录即可连接，分流规则已内置",
+  "subscription": "不对外发放，防止订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "thirdParty": "unsupported",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "YouTube Premium",
+    "Prime Video",
+    "Abema",
+    "TVer"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney",
+    "GitHub Copilot 等"
+  ],
+  "unlockNotes": [
+    "使用原生 IP",
+    "站长实测（2026-11-10，新加坡节点）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等"
+  ],
+  "coupon": {
+    "code": "fly20",
+    "discount": "8 折（例如入门方案月付折后约 ¥20）",
+    "applies": "入门、进阶、高端、商业四档周期套餐（含长周期）",
+    "excludes": "年付标准轻量版、不限时流量包、独享黄金专线",
+    "limit": "新用户首单专享，每个账号限用一次"
+  },
+  "support": "官网用户中心工单",
+  "supportHours": null,
+  "refund": null,
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝；微信、USDT",
+  "notFor": [
+    "任何需要第三方客户端或订阅链接的用户",
+    "要求美国线路为专线的用户"
+  ],
+  "pros": [
+    "各地区线路类型分别标注，信息较清楚",
+    "17:00 时段节点记录中亚太四区全部响应",
+    "周期套餐提供最长三年付"
+  ],
+  "cons": [
+    "不支持任何第三方客户端",
+    "优惠码仅限新用户首单",
+    "资料未列退款条款"
+  ],
+  "take": "官方客户端即登即用、不发放订阅链接的典型。周期套餐从 150 GB/¥25 起，美国线路资料标注为 BGP 直连优化而非专线，选购时应与亚太节点区别看待。",
+  "dataNotes": [
+    "长周期价格资料只给出“约为月付总价的 95% / 90% / 85%”，本站不推算具体金额。"
+  ],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

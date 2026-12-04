@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getAirports } from '../../lib/data.ts';
+import { PROTOCOL_PAGES } from '../../data/tools.ts';
+const airports = await getAirports();
+const protocols = ['Shadowsocks', 'VLESS', 'REALITY', 'Trojan', 'Hysteria2'];
+---
+<Base title="网络协议百科：Shadowsocks、VLESS 与 REALITY｜机场007" description="网络协议知识中心：解释 Shadowsocks、VLESS、REALITY 的区别与使用条件，并给出各品牌资料所列协议对照表。" path="/protocols/" crumbs={[{ href: '/protocols/', label: '协议百科' }]}>
+  <PageHead code="007-PROTO" title="网络协议百科"><p>协议决定客户端能否连接，不直接决定快慢。下表仅反映品牌资料所列内容。</p></PageHead>
+  <div class="wrap pb-12"><div class="tiles">{PROTOCOL_PAGES.map((p) => <a class="tile" href={`/protocols/${p.slug}/`}><h2 class="!text-xl">{p.name}</h2><span class="muted">{airports.filter((a) => a.protocols.includes(p.name)).length} 家资料列出</span></a>)}</div></div>
+  <section class="section wash"><div class="wrap"><h2 class="mb-4">品牌协议对照</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="品牌协议对照"><table class="data"><caption class="sr-only">品牌协议对照</caption><thead><tr><th scope="col">品牌</th>{protocols.map((p) => <th scope="col">{p}</th>)}</tr></thead>
+      <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th>{protocols.map((p) => <td>{a.protocols.includes(p) ? '列出' : '—'}</td>)}</tr>)}</tbody></table></div>
+  </div></section>
+</Base>
+<style>.tile:hover h2, .tile:focus-visible h2 { color: #fff; }</style>

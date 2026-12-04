@@ -1,0 +1,205 @@
+{
+  "id": "A007-02",
+  "slug": "twilight",
+  "status": "published",
+  "nameZh": "暮光加速",
+  "nameEn": "Twilight",
+  "alias": null,
+  "logo": null,
+  "founded": null,
+  "intro": "暮光加速（Twilight）：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS，周期套餐月付 ¥20 起（每月 120 GB）。",
+  "positioning": "大流量档位机场，至尊版每月 1500 GB 只要 ¥180，全节点 1x、不限速",
+  "highlight": "多线路优化、流量选择灵活、AI 与流媒体适用场景",
+  "audiences": [
+    "AI 人工智能用户",
+    "海外流媒体用户",
+    "中高流量用户",
+    "跨境办公人员",
+    "机场进阶用户",
+    "学生及开发者",
+    "预算有限的用户",
+    "低频网络用户"
+  ],
+  "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8zm4oNsw",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {},
+  "lineText": "BGP 智能路由 + IPLC 专线出口",
+  "lineTypes": [
+    "IPLC",
+    "BGP"
+  ],
+  "nodeCount": 60,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "基础版",
+      "kind": "cycle",
+      "trafficGB": 120,
+      "prices": {
+        "month": 20,
+        "quarter": 57,
+        "half": 108,
+        "year": 204
+      },
+      "note": null
+    },
+    {
+      "name": "标准版",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 40,
+        "quarter": 114,
+        "half": 216,
+        "year": 408
+      },
+      "note": null
+    },
+    {
+      "name": "旗舰版",
+      "kind": "cycle",
+      "trafficGB": 700,
+      "prices": {
+        "month": 100,
+        "quarter": 285,
+        "half": 540,
+        "year": 1020
+      },
+      "note": null
+    },
+    {
+      "name": "至尊版",
+      "kind": "cycle",
+      "trafficGB": 1500,
+      "prices": {
+        "month": 180,
+        "quarter": 513,
+        "half": 972,
+        "year": 1836
+      },
+      "note": null
+    },
+    {
+      "name": "年付轻量版",
+      "kind": "annual",
+      "trafficGB": 70,
+      "prices": {
+        "year": 109
+      },
+      "note": "每 30 天刷新"
+    },
+    {
+      "name": "轻量包",
+      "kind": "data",
+      "trafficGB": 150,
+      "prices": {
+        "once": 219
+      },
+      "note": null
+    },
+    {
+      "name": "标准包",
+      "kind": "data",
+      "trafficGB": 400,
+      "prices": {
+        "once": 529
+      },
+      "note": null
+    },
+    {
+      "name": "大容量包",
+      "kind": "data",
+      "trafficGB": 800,
+      "prices": {
+        "once": 959
+      },
+      "note": null
+    },
+    {
+      "name": "独享私人定制节点",
+      "kind": "custom",
+      "trafficGB": 500,
+      "prices": {
+        "month": 680
+      },
+      "note": "独立带宽、独立公网 IP，需工单咨询"
+    }
+  ],
+  "longCycleNotes": [],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "年付轻量版每 30 天刷新 70 GB",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "不推荐导入 Clash、小火箭等",
+  "thirdParty": "discouraged",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "DAZN"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "unlockNotes": [],
+  "coupon": {
+    "code": "mm88",
+    "discount": "8 折",
+    "applies": "周期套餐",
+    "excludes": "年付轻量版",
+    "limit": null
+  },
+  "support": "工单",
+  "supportHours": "24 小时",
+  "refund": "提供退款，具体条件请先询问客服",
+  "trial": "无免费试用",
+  "payments": [
+    "支付宝",
+    "微信",
+    "USDT"
+  ],
+  "paymentText": "支付宝；微信、USDT 需联系客服",
+  "notFor": [
+    "依赖 Clash、小火箭等第三方客户端的用户",
+    "只能用微信或 USDT 且不愿先联系客服的人",
+    "需要晚高峰实测记录才下单的用户"
+  ],
+  "pros": [
+    "四档周期套餐均有月付至年付价格",
+    "资料载明提供退款、客服 24 小时",
+    "有凌晨时段节点延迟记录"
+  ],
+  "cons": [
+    "官方不推荐导入 Clash、小火箭等第三方客户端",
+    "微信与 USDT 付款需先联系客服",
+    "现有节点记录仅为凌晨低峰，不能外推到晚高峰"
+  ],
+  "take": "价格结构接近“按流量阶梯”：月付 ¥20 到 ¥180 对应 120 GB 到 1500 GB。资料明确不推荐导入第三方客户端，适合接受官方客户端、在意支付宝付款的用户。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

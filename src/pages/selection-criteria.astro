@@ -1,0 +1,21 @@
+---
+import Doc from '../layouts/Doc.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { getAirports } from '../lib/data.ts';
+const airports = await getAirports();
+---
+<Doc path="/selection-criteria/" code="007-CRIT" h1="编辑推荐原则与品牌收录标准" title="编辑推荐原则与品牌收录标准｜机场007" description="机场007收录品牌需要哪些资料、编辑推荐顺序是什么、客观排序与匹配如何独立运作，以及下架与更新条件。">
+  <h2>收录标准</h2>
+  <ul><li>有站长提供的品牌资料，至少包含线路节点、协议、套餐价格与官方或推广链接。</li><li>价格可解析为明确的套餐、周期与金额。</li><li>发布数据不含 IP、订阅密钥、账户等敏感信息。</li></ul>
+  <h2>三种顺序，各自独立</h2>
+  <table><thead><tr><th>顺序</th><th>由什么决定</th><th>用在哪里</th></tr></thead><tbody>
+    <tr><td>编辑推荐顺序</td><td>站方指定</td><td>首页推荐榜、品牌目录默认排列</td></tr>
+    <tr><td><a href="/rankings/">客观排序</a></td><td>用户选择的资料指标</td><td>排序页</td></tr>
+    <tr><td><a href="/finder/">匹配结果</a></td><td>用户条件与套餐数据</td><td>匹配工具</td></tr>
+  </tbody></table>
+  <h2>当前站方编辑推荐顺序</h2>
+  <ol>{airports.map((a) => <li><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></li>)}</ol>
+  <h2>更新与下架</h2>
+  <ul><li>资料有实质变化时更新档案与日期，不为制造新鲜度改日期。</li><li>资料来源无法确认或链接失效时，品牌可转为未发布。</li></ul>
+  <Disclosure />
+</Doc>

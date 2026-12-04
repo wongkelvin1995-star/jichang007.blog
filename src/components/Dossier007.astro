@@ -1,0 +1,41 @@
+---
+// 007核心情报档案：纯文字研究文章，固定按站方编辑推荐顺序展开
+import type { Airport, Benchmark } from '../lib/types.ts';
+import { DOSSIERS } from '../data/dossiers.ts';
+import { BENCHMARK_TYPE } from '../lib/data.ts';
+import { buyUrl } from '../lib/pricing.ts';
+
+interface Props { airports: Airport[]; benchmarks: Benchmark[]; verified: string }
+const { airports, benchmarks, verified } = Astro.props;
+const items = DOSSIERS.flatMap((d) => { const airport = airports.find((a) => a.slug === d.slug); return airport ? [{ ...d, airport }] : []; });
+const code = (i: number) => String(i + 1).padStart(3, '0');
+---
+<section class="section" id="dossier-007" aria-labelledby="dossier-007-title">
+  <div class="wrap">
+    <p class="code mb-2">INTELLIGENCE REPORT 007 — TOP 09 AIRPORT FILES</p>
+    <h2 id="dossier-007-title">007核心情报档案：九大机场品牌深度探索</h2>
+    <p class="lead mt-4">2027机场推荐的调查从核对开始：价格写在哪里、读数在什么时间取得、哪些地方资料互相矛盾。以下九份研究档案按站方编辑推荐顺序排列，不是测速排名。价格与读数依据截至 {verified} 核查的资料和 2026 年的记录。</p>
+    <p class="muted mt-2">商业关系说明：下列官网入口为推广链接，经其注册或下单，本站可能获得返利，但是不影响读者的购买价格。</p>
+    <nav class="mt-4" aria-label="档案索引"><ul class="tags">{items.map((d, i) => <li><a class="tag" href={`#file-${code(i)}`}>{code(i)} {d.heading}</a></li>)}</ul></nav>
+
+    <div class="mt-8 border-t-2 border-black">
+      {items.map((d, i) => (
+        <article class="grid12 border-b border-black py-7" id={`file-${code(i)}`}>
+          <div class="span-4"><h3>档案 {code(i)}｜{d.heading}</h3></div>
+          <div class="span-8 max-w-3xl">
+            {d.paragraphs.map((p) => <p class="mb-3">{p}</p>)}
+            <ul class="flex flex-col gap-1 text-sm">
+              <li><a class="font-semibold underline" href={`/airports/${d.slug}/`}>{d.airport.nameZh}品牌档案</a></li>
+              <li>实测记录：{d.reports.map((slug) => { const b = benchmarks.find((x) => x.slug === slug); return b ? <a class="mr-3 underline" href={`/reports/${slug}/`}>{b.date ?? b.dateText} {BENCHMARK_TYPE[b.type]}</a> : null; })}</li>
+              <li>延伸研究：<a class="underline" href={d.article.href}>{d.article.label}</a></li>
+              <li>
+                {buyUrl(d.airport) && <a class="mr-3 underline" href={buyUrl(d.airport)!} rel="sponsored nofollow noopener" target="_blank">{d.airport.nameZh}指定入口（推广链接）</a>}
+                {d.airport.officialUrl && <a class="underline" href={d.airport.officialUrl} rel="sponsored nofollow noopener" target="_blank">{d.airport.nameZh}官网</a>}
+              </li>
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

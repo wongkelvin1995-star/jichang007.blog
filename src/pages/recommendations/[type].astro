@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Buy from '../../components/Buy.astro';
+import { getAirports, getBenchmarks } from '../../lib/data.ts';
+import { TOPICS, type Topic } from '../../lib/topics.ts';
+import { seoFor } from '../../data/keywords.ts';
+import { itemList } from '../../lib/schema.ts';
+
+export async function getStaticPaths() {
+  const airports = await getAirports(); const benchmarks = await getBenchmarks();
+  // 没有任何符合条件的资料时不生成该专题页
+  return TOPICS.filter((t) => t.rows(airports, benchmarks).length > 0).map((t) => ({ params: { type: t.slug }, props: { slug: t.slug } }));
+}
+interface Props { slug: string }
+const t = TOPICS.find((x) => x.slug === Astro.props.slug) as Topic;
+const path = `/recommendations/${t.slug}/`;
+const seo = seoFor(path);
+const rows = t.rows(await getAirports(), await getBenchmarks());
+const brands = [...new Map(rows.map((r) => [r.airport.slug, r.airport])).values()];
+---
+<Base title={seo.title} description={seo.description} {path} crumbs={[{ href: path, label: t.label }]} schema={[itemList(seo.h1, brands.map((a) => ({ name: a.nameZh, path: `/airports/${a.slug}/` })))]}>
+  <PageHead code={t.code} title={seo.h1}><p>{seo.description}</p></PageHead>
+  <div class="wrap pb-16">
+    <div class="grid12 mb-8">
+      <div class="span-7 panel"><h2 class="!text-xl mb-2">入选与排序规则</h2><p>{t.rule}</p></div>
+      <div class="span-5 notice"><p class="font-bold">解读边界</p><p>{t.caveat}</p></div>
+    </div>
+    <h2 class="mb-4">{t.label}对照表（{brands.length} 个品牌）</h2>
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">{t.label}对照表</caption>
+      <thead><tr><th scope="col">品牌</th>{t.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row"><a href={`/airports/${r.airport.slug}/`}>{r.airport.nameZh}</a></th>{r.cells.map((c, i) => <td data-label={t.columns[i]}>{c}</td>)}</tr>)}</tbody>
+    </table></div>
+    <h2 class="mt-12 mb-4">逐家要点</h2>
+    <ul class="list-lines">
+      {brands.slice(0, 8).map((a) => (
+        <li class="grid gap-3 md:grid-cols-[12rem_minmax(0,1fr)_auto] md:items-center">
+          <h3 class="!text-lg"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></h3>
+          <p>{a.take} <span class="muted block">需要注意：{a.cons[0]}</span></p>
+          <Buy airport={a} alt />
+        </li>
+      ))}
+    </ul>
+    <p class="muted mt-4">购买入口为推广链接。</p>
+    <h2 class="mt-12 mb-3">继续阅读</h2>
+    <ul class="tags"><li><a class="tag" href="/finder/">按个人条件匹配</a></li><li><a class="tag" href="/methodology/">评估标准</a></li><li><a class="tag" href="/guides/how-to-choose/">选购指南</a></li>{TOPICS.filter((x) => x.slug !== t.slug).map((x) => <li><a class="tag" href={`/recommendations/${x.slug}/`}>{x.label}</a></li>)}</ul>
+  </div>
+</Base>

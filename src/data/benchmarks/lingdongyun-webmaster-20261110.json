@@ -1,0 +1,65 @@
+{
+  "slug": "lingdongyun-webmaster-20261110",
+  "airport": "lingdongyun",
+  "airportName": "灵动云",
+  "type": "single",
+  "date": "2026-11-10",
+  "dateEnd": null,
+  "dateText": "2026-11-10",
+  "time": "10:54",
+  "timezone": "北京时间 UTC+8",
+  "location": null,
+  "network": null,
+  "tool": "IPCheck.ing（Cloudflare 测速），测速服务器 NRT 东京",
+  "testNode": "日本5（出口 日本 千叶县 船桥市，Dodo K.K.，AS45691）",
+  "period": null,
+  "providedBy": "webmaster",
+  "sourceText": "站长提供",
+  "protocol": null,
+  "summary": {
+    "total": null,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": 191.43,
+    "up": 2.17,
+    "latency": 107.85,
+    "jitter": 121.6,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "读数",
+      "value": "下载 191.43 Mbps｜上传 2.17 Mbps｜延迟 107.85 ms｜抖动 121.6 ms"
+    },
+    {
+      "label": "满载延迟",
+      "value": "下载 108.7 ms｜上传 106.4 ms"
+    },
+    {
+      "label": "IPCheck 质量评估",
+      "value": "在线视频良好｜在线游戏较差｜视频会议差"
+    },
+    {
+      "label": "YouTube",
+      "value": "720p 播放，连接速度 49,278 Kbps，丢帧 0/752，缓冲 41.93 秒（10:54:10）"
+    },
+    {
+      "label": "YouTube",
+      "value": "720p 播放，连接速度 7,416 Kbps，丢帧 4/1746，缓冲 53.43 秒（10:54:53）"
+    },
+    {
+      "label": "连通性",
+      "value": "IPCheck.ing 测试 23 项服务全部可用，延迟 12–61 ms"
+    },
+    {
+      "label": "ChatGPT",
+      "value": "实际打开确认可正常使用"
+    }
+  ],
+  "image": null
+}

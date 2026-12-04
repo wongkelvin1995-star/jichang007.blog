@@ -1,0 +1,9 @@
+---
+import { render, getEntry } from 'astro:content';
+import Text from '../../layouts/Text.astro';
+import { seoFor } from '../../data/keywords.ts';
+const seo = seoFor('/guides/how-to-choose/');
+const entry = (await getEntry('guides', 'how-to-choose'))!;
+const { Content, headings } = await render(entry);
+---
+<Text code="007-GUIDE" path={seo.url} crumbs={[{ href: seo.url, label: '机场怎么选' }]} title={seo.title} description={seo.description} h1={seo.h1} data={entry.data} {headings}><Content /></Text>

@@ -1,0 +1,111 @@
+{
+  "slug": "flashleap-vendor-speed-20260718",
+  "airport": "flashleap",
+  "airportName": "闪跃",
+  "type": "vendor-speed",
+  "date": "2026-07-18",
+  "dateEnd": null,
+  "dateText": "2026-07-18",
+  "time": "21:18",
+  "timezone": "资料未注明时区",
+  "location": null,
+  "network": "珠海联通 9 Gbps 测试线路",
+  "tool": "MiaoKo 测速机器人（32 线程），VLESS 协议",
+  "testNode": null,
+  "period": null,
+  "providedBy": "vendor",
+  "sourceText": "品牌方提供",
+  "protocol": "VLESS",
+  "summary": {
+    "total": 50,
+    "responded": null,
+    "avg": null,
+    "min": null,
+    "max": null,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 4322,
+      "tlsMs": 108,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 619,
+      "tlsMs": 193,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 1028,
+      "tlsMs": 136,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 2547,
+      "tlsMs": 109,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": null,
+      "avg": null,
+      "min": null,
+      "max": null,
+      "speedMbps": 89,
+      "tlsMs": 245,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [],
+  "facts": [
+    {
+      "label": "异常节点",
+      "value": "新加坡 Singapore08 节点平均速度只有 9.60 KB/s"
+    },
+    {
+      "label": "说明",
+      "value": "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+    }
+  ],
+  "image": null
+}

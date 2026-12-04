@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import RangeChart from '../components/RangeChart.astro';
+import Faq from '../components/Faq.astro';
+import Disclosure from '../components/Disclosure.astro';
+import About007 from '../components/About007.astro';
+import Dossier007 from '../components/Dossier007.astro';
+import AnnualCost from '../components/AnnualCost.tsx';
+import { getAirports, getBenchmarks, getTexts, reportTitle, isoDate } from '../lib/data.ts';
+import { entryMonthly, entryAnnual, bestPerGB, maxCycleTraffic, yuan, buyUrl, THIRD_PARTY_LABEL } from '../lib/pricing.ts';
+import { billingPeriods, refundDenied } from '../lib/brand.ts';
+import { seoFor } from '../data/keywords.ts';
+import { HOME_FAQ } from '../data/faq.ts';
+import { RESEARCH } from '../data/research.ts';
+import { CHANGELOG } from '../data/changelog.ts';
+import { TOOLS, CLIENT_PAGES, PROTOCOL_PAGES } from '../data/tools.ts';
+import { TOPICS } from '../lib/topics.ts';
+import { faqSchema, itemList } from '../lib/schema.ts';
+import type { Airport } from '../lib/types.ts';
+
+const seo = seoFor('/');
+const airports = await getAirports();
+const benchmarks = await getBenchmarks();
+const intel = await getTexts('intelligence');
+const articles = await getTexts('articles');
+const latency = benchmarks.filter((b) => b.type === 'latency').sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
+const planCount = airports.reduce((n, a) => n + a.plans.length, 0);
+const verified = airports.map((a) => a.verifiedAt).sort().at(-1);
+const chart = latency.find((b) => b.airport === airports[0]?.slug) ?? latency[0];
+const top = airports.slice(0, 15);
+const testsOf = (a: Airport) => benchmarks.filter((b) => b.airport === a.slug);
+const price = (a: Airport) => { const m = entryMonthly(a); return m ? `${yuan(m.prices.month!)}/月 · ${m.trafficGB} GB` : '—'; };
+const policy = (['supported', 'conditional', 'discouraged', 'unsupported', 'unknown'] as const).map((k) => ({ k, list: airports.filter((a) => a.thirdParty === k) })).filter((g) => g.list.length);
+
+const budgets = [[0, 20, '月付 ¥20 以内'], [20, 50, '月付 ¥21–50'], [50, 100, '月付 ¥51–100'], [100, Infinity, '月付 ¥100 以上']].map(([lo, hi, label]) => {
+  const rows = airports.flatMap((a) => { const p = a.plans.filter((x) => x.kind === 'cycle' && x.prices.month !== undefined && x.prices.month > (lo as number) && x.prices.month <= (hi as number)).sort((x, y) => (y.trafficGB ?? 0) - (x.trafficGB ?? 0))[0]; return p ? [{ a, p }] : []; })
+    .sort((x, y) => (y.p.trafficGB ?? 0) / y.p.prices.month! - (x.p.trafficGB ?? 0) / x.p.prices.month!);
+  return { label: label as string, hi: hi as number, total: rows.length, rows: rows.slice(0, 4) };
+});
+const traffics = [[0, 150, 100, '轻度 ≤150 GB', '网页、聊天、偶尔看视频'], [150, 400, 200, '中度 151–400 GB', '经常看高清视频、两三台设备'], [400, 900, 500, '重度 401–900 GB', '长时间流媒体、家庭共用'], [900, Infinity, 1000, '超大 900 GB 以上', '大文件、团队或多人']].map(([lo, hi, q, label, who]) => ({ label: label as string, who: who as string, q: q as number, brands: airports.filter((a) => a.plans.some((p) => p.kind === 'cycle' && (p.trafficGB ?? 0) > (lo as number) && (p.trafficGB ?? 0) <= (hi as number))) }));
+// 新手：月付 ≤¥25、资料写有可申请退款或咨询的渠道、客服信息可查
+const newbie = airports.filter((a) => (entryMonthly(a)?.prices.month ?? 99) <= 25 && a.refund && !refundDenied(a) && (a.support || a.supportHours));
+// 长期：有年付价、有测试记录、退款条款未写明否定
+const longTerm = airports.filter((a) => a.plans.some((p) => p.kind === 'cycle' && p.prices.year) && testsOf(a).length > 0 && !refundDenied(a));
+const multi = airports.filter((a) => /不限/.test(a.devices ?? '') && a.platforms.length >= 4).sort((a, b) => b.platforms.length - a.platforms.length || maxCycleTraffic(b) - maxCycleTraffic(a));
+const lines = ['IEPL', 'IPLC', 'BGP', '中转', '直连'].map((k) => ({ k, list: airports.filter((a) => a.lineTypes.includes(k)) }));
+const lineAbout: Record<string, string> = { IEPL: '资料常用的专线表述，指以太网专线类跨境段。', IPLC: '国际专用租用线路的表述，市场用法并不统一。', BGP: '多运营商路由调度，常见于入口优化。', 中转: '经中转服务器转发到出口。', 直连: '客户端直接连接境外节点。' };
+const schema = [faqSchema(HOME_FAQ), itemList('机场007站方编辑推荐顺序', top.map((a) => ({ name: a.nameZh, path: `/airports/${a.slug}/` })))];
+const finderClients = ['Clash', 'Clash Verge', 'Shadowrocket', 'sing-box'];
+---
+<Base title={seo.title} description={seo.description} path="/" {schema}>
+  <!-- 1 年度推荐总览 -->
+  <section class="inverse">
+    <div class="wrap grid12 py-10 lg:py-14">
+      <div class="span-7">
+        <p class="code mb-3">AIRPORT 007 / INTELLIGENCE FILE 2027</p>
+        <h1 class="!text-white !text-[clamp(1.75rem,1.1rem+2.9vw,3.25rem)]">{seo.h1.split(/(?<=：)/).map((s) => <span class="inline-block">{s}</span>)}</h1>
+        <p class="mt-4 text-lg font-semibold">每一次网络连接，都是一条值得探索的线索。</p>
+        <p class="lead mt-3">欢迎进入机场007情报研究中心。我们以侦探式探索、数据分析与逻辑推理为核心，从品牌背景、节点测速、网络线路、连接稳定性、套餐价格及客户端兼容性等多个维度，深入研究不同机场的服务特色与实际表现。</p>
+        <p class="lead mt-3">不盲目追随排名，不单凭价格作出判断。通过品牌档案、套餐研究、带日期的测试记录以及深度研究文章，逐步揭开不同机场背后的网络情报，帮助你找到属于自己的网络解决方案。</p>
+        <div class="actions"><a class="btn" href="#match">开启我的机场探索</a><a class="btn alt" href="#ranking">查看核心品牌情报</a></div>
+        <form role="search" action="/search/" method="get" class="mt-6 flex flex-col gap-2 sm:flex-row">
+          <label for="q" class="sr-only">搜索机场品牌、网络情报、套餐与研究档案</label>
+          <input class="input" id="q" name="q" type="search" required placeholder="搜索机场品牌、网络情报、套餐与研究档案" />
+          <button class="btn shrink-0 whitespace-nowrap" type="submit">搜索</button>
+        </form>
+      </div>
+      <div class="span-5">
+        <dl class="grid grid-cols-2 gap-px bg-white">
+          {[['品牌情报档案', airports.length], ['套餐研究样本', planCount], ['网络实测记录', benchmarks.length], ['深度研究报告', articles.length]].map(([k, v]) => <div class="bg-black p-4"><dt class="code">{k}</dt><dd class="mt-1 text-4xl font-bold">{v}</dd></div>)}
+        </dl>
+        <div class="mt-4 border-t border-white pt-3 text-sm">
+          <p class="font-semibold">第三方客户端导入说明：若您希望使用第三方客户端导入订阅，须通过对应机场的官方客服渠道咨询具体支持情况、套餐条件及获取方式。</p>
+          <p class="muted mt-1">不同机场的订阅政策、客户端兼容性及套餐权限可能存在差异，请以对应品牌官方客服提供的信息为准。需要咨询不代表一定支持，部分品牌资料写明不支持或不推荐，见<a class="underline" href="/clients/">各品牌客户端政策</a>。</p>
+        </div>
+        <div class="mt-3 border-t border-white pt-3 text-sm">
+          <p class="font-semibold">2027年度机场研究专题｜当前资料核查日期：<time datetime={verified}>{verified}</time></p>
+          <p class="muted mt-1">本专题包含2026年已记录的品牌资料与网络实测，后续将根据实际测试情况持续更新2027年度研究记录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Dossier007 airports={airports} benchmarks={benchmarks} verified={verified!} />
+
+  <About007 airports={airports} plans={planCount} tests={benchmarks.length} articles={articles.length} />
+
+  <!-- 2 匹配工具 -->
+  <Section code="02 / MATCH" title="007 个性化机场匹配" id="match" href="/finder/" more="完整条件">
+    <form action="/finder/" method="get" class="form-grid items-end">
+      <div class="field"><label for="m-budget">每月预算（元）</label><input class="input" id="m-budget" name="budget" type="number" min="1" placeholder="如 50" /></div>
+      <div class="field"><label for="m-traffic">每月流量（GB）</label><input class="input" id="m-traffic" name="traffic" type="number" min="1" placeholder="如 200" /></div>
+      <div class="field"><label for="m-client">必须支持的客户端</label><select class="input" id="m-client" name="client"><option value="">不限</option>{finderClients.map((c) => <option>{c}</option>)}</select></div>
+      <button class="btn" type="submit">开始匹配</button>
+    </form>
+    <p class="muted mt-3">还可在完整页面设定付款周期、设备系统、订阅需求、线路偏好、地区和用途。规则匹配，编辑推荐顺序不参与计算。</p>
+  </Section>
+
+  <!-- 3 年度核心品牌推荐榜 -->
+  <Section code="03 / EDITORIAL RANK" title="2027 年度核心品牌推荐榜" id="ranking" href="/rankings/" more="改看客观排序">
+    <p class="notice mb-4">这是<strong>站方编辑推荐顺序</strong>，不是独立实测排名。购买入口为推广链接。</p>
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">站方编辑推荐顺序前十五名</caption>
+      <thead><tr><th scope="col">推荐位 / 品牌</th><th scope="col">入门月付</th><th scope="col">最大流量</th><th scope="col">第三方客户端</th><th scope="col">测试记录</th></tr></thead>
+      <tbody>{top.map((a, i) => <tr><th scope="row"><span class="font-mono">{String(i + 1).padStart(2, '0')}</span> <a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="入门月付">{price(a)}</td><td data-label="最大流量">{maxCycleTraffic(a)} GB/月</td><td data-label="第三方客户端">{THIRD_PARTY_LABEL[a.thirdParty]}</td><td data-label="测试记录">{testsOf(a).length ? `${testsOf(a).length} 条` : '暂无'}</td></tr>)}</tbody>
+    </table></div>
+  </Section>
+
+  <!-- 4 品牌研究档案 -->
+  <Section code="04 / DOSSIERS" title="机场品牌研究档案" tone="wash" href="/airports/">
+    <ul class="grid grid-cols-2 gap-px border border-black bg-black sm:grid-cols-4 lg:grid-cols-5">
+      {airports.map((a) => <li class="flex flex-col bg-white"><a class="block flex-1 p-3 no-underline hover:bg-black hover:text-white" href={`/airports/${a.slug}/`}><span class="block font-mono text-xs">{a.id}</span><span class="font-semibold">{a.nameZh}</span><span class="block text-sm">{a.lineTypes.join(' / ')}</span></a>{buyUrl(a) && <a class="px-3 pb-2 text-sm underline" href={buyUrl(a)!} rel="sponsored nofollow noopener" target="_blank" aria-label={`${a.nameZh}官网入口（推广链接）`}>官网入口（推广）</a>}</li>)}
+    </ul>
+    <p class="muted mt-3">每份档案含套餐价格、年度成本、兼容性、使用限制、购买前注意、测试记录、品牌问答与资料来源。</p>
+  </Section>
+
+  <!-- 5 推荐品牌与理由 -->
+  <Section code="05 / REASONS" title="推荐品牌与推荐理由">
+    <div class="border-t-2 border-black">
+      {top.slice(0, 5).map((a) => (
+        <article class="grid gap-3 border-b-2 border-black py-5 md:grid-cols-[13rem_minmax(0,1fr)]">
+          <div><h3><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></h3><p class="muted">{price(a)}</p></div>
+          <div><p>{a.take}</p><p class="mt-2"><strong>推荐理由：</strong>{a.pros.slice(0, 2).join('；')}。</p><p class="mt-1"><strong>先确认：</strong>{a.cons[0]}。</p></div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 6 优势及限制 -->
+  <Section code="06 / TRADE-OFFS" title="机场优势及使用限制分析" tone="wash" href="/compare/" more="并排对比">
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">推荐位第六至第十五的优势与限制</caption>
+      <thead><tr><th scope="col">品牌</th><th scope="col">主要优势</th><th scope="col">主要限制</th><th scope="col">不适合</th></tr></thead>
+      <tbody>{top.slice(5, 15).map((a) => <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="主要优势">{a.pros[0]}</td><td data-label="主要限制">{a.cons[0]}</td><td data-label="不适合">{a.notFor[0]}</td></tr>)}</tbody>
+    </table></div>
+  </Section>
+
+  <!-- 7 预算专区 -->
+  <Section code="07 / BUDGET" title="不同预算推荐专区" href="/recommendations/budget/">
+    <p class="muted mb-4">每个价位内按“该价位档的每元流量”从高到低取前四，仅看资料标价。</p>
+    <div class="grid gap-6 md:grid-cols-2">{budgets.map((b) => <div><h3 class="border-b-2 border-black pb-1">{b.label}<span class="muted font-normal">（{b.total} 家有此价位）</span></h3><ul>{b.rows.map(({ a, p }) => <li class="flex flex-wrap justify-between gap-2 border-b border-line py-2"><a class="font-semibold underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a><span>{p.name} · {yuan(p.prices.month!)} · {p.trafficGB} GB</span></li>)}</ul></div>)}</div>
+  </Section>
+
+  <!-- 8 流量专区 -->
+  <Section code="08 / TRAFFIC" title="不同流量需求推荐专区" tone="inverse" href="/tools/traffic-calculator/" more="估算我的流量">
+    <div class="grid gap-px bg-white md:grid-cols-4">{traffics.map((t) => <div class="bg-black p-4"><h3>{t.label}</h3><p class="muted mb-3">{t.who}</p><ul class="text-sm">{t.brands.slice(0, 6).map((a) => <li><a class="inline-block py-1 underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a></li>)}</ul><a class="mt-3 inline-block font-semibold underline" href={`/finder/?traffic=${t.q}`}>按 {t.q} GB 匹配全部 {t.brands.length} 家 →</a></div>)}</div>
+  </Section>
+
+  <!-- 9 新手 -->
+  <Section code="09 / BEGINNER" title="新手机场选择专区" href="/guides/how-to-choose/" more="七步指南">
+    <div class="grid12">
+      <div class="span-5"><p>入选条件：周期月付最低价不超过 ¥25、资料写有退款或订单咨询渠道、客服信息可查。满足条件不等于保证可退款或服务稳定。</p><ol class="bullets mt-3"><li>第一单买月付或最小套餐。</li><li>用官方客户端起步，减少配置变量。</li><li>晚间 20:00–23:00 连续试几天再续费。</li></ol><p class="mt-3"><a class="font-semibold underline" href="/articles/first-purchase-checklist/">第一单操作清单 →</a></p></div>
+      <div class="span-7"><ul>{newbie.map((a) => <li class="border-b border-line py-2"><a class="font-semibold underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a> <span>{price(a)}</span><span class="muted block">退款：{a.refund}</span></li>)}</ul></div>
+    </div>
+  </Section>
+
+  <!-- 10 长期使用 -->
+  <Section code="10 / LONG TERM" title="长期使用机场推荐专区" tone="wash" href="/articles/long-term-suitability/" more="如何判断长期适合">
+    <p class="mb-4">入选条件：周期套餐有年付价、本站有至少一条测试记录、资料未写明拒绝或缺少退款政策。付年费前仍应先月付验证。</p>
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">长期使用候选</caption><thead><tr><th scope="col">品牌</th><th scope="col">付款周期</th><th scope="col">成立时间</th><th scope="col">测试记录</th><th scope="col">先留意</th></tr></thead>
+      <tbody>{longTerm.map((a) => <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="付款周期">{billingPeriods(a).join('、')}</td><td data-label="成立时间">{a.founded ?? '未记载'}</td><td data-label="测试记录">{testsOf(a).length} 条</td><td data-label="先留意">{a.cons.at(-1)}</td></tr>)}</tbody></table></div>
+  </Section>
+
+  <!-- 11 多设备 -->
+  <Section code="11 / MULTI-DEVICE" title="多设备使用推荐专区" href="/articles/multi-device-plans/" more="多设备怎么选">
+    <p class="muted mb-4">入选条件：资料写明不限设备且列出至少四类系统。同一账号流量通常共用。</p>
+    <ul class="grid gap-x-8 md:grid-cols-2">{multi.slice(0, 10).map((a) => <li class="border-t border-black py-2"><a class="font-semibold underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a><span class="block text-sm">{a.platforms.join('、')}</span></li>)}</ul>
+  </Section>
+
+  <!-- 12 价格比较表 -->
+  <Section code="12 / PRICE DESK" title="机场套餐价格比较表" tone="wash" href="/pricing/" more="全部套餐">
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">各品牌价格比较</caption><thead><tr><th scope="col">品牌</th><th scope="col">入门月付</th><th scope="col">年付小包</th><th scope="col">最低月付单价</th><th scope="col">优惠码</th></tr></thead>
+      <tbody>{airports.map((a) => { const y = entryAnnual(a); const b = bestPerGB(a); return <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="入门月付">{price(a)}</td><td data-label="年付小包">{y ? `${yuan(y.prices.year!)}/年 · ${y.trafficGB} GB/月` : '—'}</td><td data-label="最低单价">{b ? `¥${b.value.toFixed(3)}/GB` : '—'}</td><td data-label="优惠码">{a.coupon ? `${a.coupon.code}${a.coupon.discount ? ` ${a.coupon.discount}` : ''}` : '—'}</td></tr>; })}</tbody></table></div>
+  </Section>
+
+  <!-- 13 年度成本计算器 -->
+  <Section code="13 / ANNUAL COST" title="年度使用成本计算器" href="/tools/annual-cost/" more="打开完整页面">
+    <AnnualCost airports={airports.map((a) => ({ slug: a.slug, nameZh: a.nameZh, plans: a.plans, coupon: a.coupon }))} limit={6} client:visible />
+  </Section>
+
+  <!-- 14 测试证据中心 -->
+  <Section code="14 / EVIDENCE" title="机场节点测试证据中心" tone="inverse" href="/reports/">
+    <div class="grid gap-px bg-white md:grid-cols-3">{benchmarks.slice(0, 6).map((b) => <a class="block bg-black p-4 no-underline hover:bg-white hover:text-black" href={`/reports/${b.slug}/`}><span class="block text-sm">{b.providedBy === 'vendor' ? '品牌方提供' : '站长提供'} · {b.dateText}</span><span class="mt-1 block font-semibold">{reportTitle(b)}</span></a>)}</div>
+    <p class="muted mt-4">全部为历史记录。<a class="underline" href="/testing-method/">测试方法与字段完整度</a></p>
+  </Section>
+
+  <!-- 15 历史表现 -->
+  {chart && (
+    <Section code="15 / HISTORY" title="历史网络表现研究" href="/nodes/">
+      <div class="grid12">
+        <div class="span-7"><RangeChart regions={chart.regions} title={`示例：${chart.airportName} · ${chart.dateText} ${chart.time}（北京时间）`} /></div>
+        <div class="span-5"><p>分时段记录按钟点排列如下。每个时段只有一个品牌，不能据此排名或推断全天走势。</p><table class="data mt-3 border border-black"><caption class="sr-only">分时段记录时间表</caption><thead><tr><th scope="col">时段</th><th scope="col">品牌</th><th scope="col">响应</th></tr></thead><tbody>{latency.map((b) => <tr><td>{b.time}</td><td><a class="underline" href={`/reports/${b.slug}/`}>{b.airportName}</a></td><td>{b.summary.responded}/{b.summary.total}</td></tr>)}</tbody></table></div>
+      </div>
+    </Section>
+  )}
+
+  <!-- 16 线路知识 -->
+  <Section code="16 / ROUTES" title="机场线路知识中心" tone="wash" href="/protocols/" more="协议百科">
+    <dl>{lines.map((l) => <div class="grid gap-1 border-t border-black py-3 md:grid-cols-[6rem_minmax(0,1fr)_14rem]"><dt class="font-mono font-bold">{l.k}</dt><dd>{lineAbout[l.k]}</dd><dd class="muted">{l.list.length} 个品牌资料提及</dd></div>)}</dl>
+    <p class="mt-3">协议：{PROTOCOL_PAGES.map((p) => <a class="mr-4 font-semibold underline" href={`/protocols/${p.slug}/`}>{p.name}</a>)}<a class="font-semibold underline" href="/articles/dedicated-vs-normal-line/">专线与普通线路的区别</a></p>
+  </Section>
+
+  <!-- 17 客户端兼容性 -->
+  <Section code="17 / CLIENTS" title="客户端兼容性中心" href="/clients/">
+    <div class="border-t-2 border-black">{policy.map((g) => <div class="grid gap-2 border-b border-black py-3 md:grid-cols-[12rem_minmax(0,1fr)]"><h3 class="!text-lg">{THIRD_PARTY_LABEL[g.k]}（{g.list.length}）</h3><ul class="tags">{g.list.map((a) => <li><a class="tag" href={`/airports/${a.slug}/#compat`}>{a.nameZh}{a.namedClients.length ? `：${a.namedClients.join('、')}` : ''}</a></li>)}</ul></div>)}</div>
+    <p class="mt-3 text-sm">指南：{CLIENT_PAGES.map((c) => <a class="mr-4 underline" href={`/clients/${c.slug}/`}>{c.name}</a>)}</p>
+  </Section>
+
+  <!-- 18 避坑指南 -->
+  <Section code="18 / PITFALLS" title="机场购买避坑指南" tone="inverse" href="/articles/common-buying-mistakes/" more="常见错误详解">
+    <ol class="grid gap-x-8 md:grid-cols-2">
+      {[['没确认客户端就付款', '先看第三方客户端政策与设备系统。'], ['首单直接买年付', '先短周期验证，再谈长周期折扣。'], ['只比月费不比流量', '换算每 GB，并按实际用量复算。'], ['以为优惠码通用', '看适用范围、排除项和首单限制。'], ['默认可以退款', '有的资料写明不支持，有的完全没写。'], ['把节点延迟当网速', '延迟不等于下载速度或稳定性。'], ['从非官方渠道买订阅', '只通过官网注册支付。'], ['忽略流量不结转', '用不完的月流量通常作废。']].map(([h, t], i) => <li class="border-t border-white py-3"><p class="font-semibold">{i + 1}. {h}</p><p class="muted">{t}</p></li>)}
+    </ol>
+  </Section>
+
+  <!-- 19 优惠及情报 -->
+  <Section code="19 / UPDATES" title="优惠及套餐更新情报" href="/intelligence/">
+    <div class="grid12">
+      <ul class="span-7">{intel.slice(0, 3).map((e) => <li class="border-b border-black py-3"><span class="code">{isoDate(e.data.pubDate)}</span><h3 class="!text-lg"><a href={`/intelligence/${e.id}/`}>{e.data.title}</a></h3><p class="muted">{e.data.description}</p></li>)}</ul>
+      <div class="span-5 panel"><h3 class="!text-lg mb-2">使用限制较多的优惠码</h3><ul class="text-sm">{airports.filter((a) => a.coupon?.limit).map((a) => <li class="border-t border-line py-1.5"><a class="font-semibold underline" href={`/airports/${a.slug}/`}>{a.nameZh}</a> <code class="font-mono">{a.coupon!.code}</code>：{a.coupon!.limit}</li>)}</ul></div>
+    </div>
+  </Section>
+
+  <!-- 20 服务与售后 -->
+  <Section code="20 / SERVICE" title="服务与售后政策比较" tone="wash" href="/compare/">
+    <div class="table-wrap"><table class="data stack"><caption class="sr-only">各品牌服务与售后政策</caption><thead><tr><th scope="col">品牌</th><th scope="col">付款方式</th><th scope="col">退款（资料原文）</th><th scope="col">客服</th></tr></thead>
+      <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.nameZh}</a></th><td data-label="付款方式">{a.paymentText ?? '资料未列'}</td><td data-label="退款">{a.refund ?? '资料未载明'}</td><td data-label="客服">{[a.support, a.supportHours].filter(Boolean).join('；') || '资料未载明'}</td></tr>)}</tbody></table></div>
+    <p class="muted mt-3">支持退款的品牌，可联系官方客服提交退款申请；是否受理以官方答复为准。</p>
+  </Section>
+
+  <!-- 21 研究中心 -->
+  <Section code="21 / RESEARCH" title="007 原创研究文章中心" href="/articles/" more={`全部 ${articles.length} 篇`}>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">{RESEARCH.map((g) => <div><h3 class="!text-lg border-b-2 border-black pb-1">{g.name}</h3><ul>{articles.filter((a) => a.data.category === g.name).sort((a, b) => b.data.order - a.data.order).slice(0, 4).map((a) => <li class="border-b border-line py-2"><a class="underline" href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul></div>)}
+      <div><h3 class="!text-lg border-b-2 border-black pb-1">工具与专题</h3><ul>{[...TOOLS.slice(0, 5).map((t) => [t.href, t.name]), ...TOPICS.map((t) => [`/recommendations/${t.slug}/`, `${t.label}专题`])].map(([h, n]) => <li class="inline-block mr-3"><a class="inline-block py-1 underline" href={h}>{n}</a></li>)}</ul></div>
+    </div>
+  </Section>
+
+  <!-- 22 更新日志 -->
+  <Section code="22 / CHANGELOG" title="网站资料更新日志" tone="wash" href="/changelog/">
+    <ol>{CHANGELOG.map((c) => <li class="grid gap-1 border-t border-black py-3 md:grid-cols-[9rem_minmax(0,1fr)]"><time class="font-mono font-bold" datetime={c.date}>{c.date}</time><div><p class="font-semibold">{c.title}</p><p class="muted">{c.items.join('；')}</p></div></li>)}</ol>
+  </Section>
+
+  <!-- 23 FAQ -->
+  <Section code="23 / FAQ" title="机场选择常见问题" href="/faq/" more="全部问题"><Faq items={HOME_FAQ} /></Section>
+
+  <!-- 24 方法、作者与披露 -->
+  <Section code="24 / TRUST" title="推荐方法、作者介绍与商业关系披露" tone="inverse" href="/methodology/" more="评估标准">
+    <div class="grid gap-6 md:grid-cols-3">
+      <div><h3 class="!text-lg">推荐方法</h3><p>编辑推荐顺序、客观排序、条件匹配三者分开。<a class="underline" href="/selection-criteria/">编辑推荐原则</a></p></div>
+      <div><h3 class="!text-lg">作者与制作</h3><p>作者编辑：凯文。内容制作中使用 AI 辅助撰写。<a class="underline" href="/author/">作者与内容制作说明</a></p></div>
+      <div><h3 class="!text-lg">资料与纠错</h3><p>逐品牌列出来源与核查日期。<a class="underline" href="/sources/">资料来源</a> · <a class="underline" href="/contact/">联系与纠错</a></p></div>
+    </div>
+    <div class="mt-6"><Disclosure /></div>
+  </Section>
+</Base>

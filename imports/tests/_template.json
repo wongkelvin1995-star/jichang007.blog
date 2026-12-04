@@ -1,0 +1,14 @@
+{
+  "airport": "品牌 slug，例如 lingdongyun",
+  "type": "single",
+  "date": "YYYY-MM-DD",
+  "time": "HH:MM",
+  "providedBy": "webmaster",
+  "tool": "测试工具名称",
+  "sourceText": "数据来源说明",
+  "network": "测试网络环境",
+  "testNode": "节点名称与地区",
+  "summary": { "down": null, "up": null, "latency": null, "jitter": null, "loss": null, "samples": null },
+  "regions": [],
+  "facts": []
+}

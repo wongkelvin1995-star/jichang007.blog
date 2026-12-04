@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="全站搜索｜机场007" description="搜索机场007的品牌档案、实测记录、情报、文章与工具。" path="/search/" noindex crumbs={[{ href: '/search/', label: '搜索' }]}>
+  <PageHead code="007-SEARCH" title="全站搜索"><p>在浏览器内检索本站索引。</p></PageHead>
+  <div class="wrap pb-16">
+    <form role="search" action="/search/" method="get" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div class="field flex-1"><label for="q">关键词</label><input class="input" id="q" name="q" type="search" required /></div>
+      <button class="btn" type="submit">搜索</button>
+    </form>
+    <p class="mt-4" id="status" role="status">输入关键词开始搜索。</p>
+    <ul class="list-lines mt-2" id="results"></ul>
+    <noscript><p class="notice">搜索需要 JavaScript，可改用<a class="underline" href="/airports/">品牌目录</a>与<a class="underline" href="/articles/">文章列表</a>。</p></noscript>
+  </div>
+</Base>
+<script>
+  const input = document.getElementById('q') as HTMLInputElement;
+  const status = document.getElementById('status')!;
+  const list = document.getElementById('results')!;
+  type Item = { t: string; u: string; k: string; s: string };
+  let cache: Item[] | null = null;
+  async function run(query: string) {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    list.replaceChildren();
+    if (!words.length) { status.textContent = '输入关键词开始搜索。'; return; }
+    try { cache ??= (await (await fetch('/search-index.json')).json()) as Item[]; }
+    catch { status.textContent = '搜索索引加载失败，请刷新重试。'; return; }
+    if (input.value.toLowerCase().trim() !== query.toLowerCase().trim()) return;
+    list.replaceChildren();
+    const hits = cache.map((i) => ({ i, score: words.every((w) => `${i.t} ${i.s}`.toLowerCase().includes(w)) ? (words.every((w) => i.t.toLowerCase().includes(w)) ? 2 : 1) : 0 })).filter((x) => x.score).sort((a, b) => b.score - a.score);
+    status.textContent = hits.length ? `找到 ${hits.length} 条结果` : '没有匹配结果，请换一个词。';
+    for (const { i } of hits.slice(0, 40)) {
+      const li = document.createElement('li');
+      const tag = document.createElement('span'); tag.className = 'tag mr-2'; tag.textContent = i.k;
+      const a = document.createElement('a'); a.className = 'font-bold underline'; a.href = i.u; a.textContent = i.t;
+      li.append(tag, a); list.append(li);
+    }
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', () => run(input.value));
+  run(input.value);
+</script>

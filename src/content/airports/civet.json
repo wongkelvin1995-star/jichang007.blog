@@ -1,0 +1,156 @@
+{
+  "id": "A007-13",
+  "slug": "civet",
+  "status": "published",
+  "nameZh": "灵猫网络",
+  "nameEn": null,
+  "alias": "灵猫",
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "灵猫网络：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 Shadowsocks、VLESS，周期套餐月付 ¥25 起（每月 150 GB）。",
+  "positioning": "全 IPLC 专线、不限设备的机场，年付性价比高",
+  "highlight": "年付 Big ¥295 含每月 300 GB，每 GB 约 ¥0.082",
+  "audiences": [
+    "愿意年付的长期用户",
+    "多设备用户",
+    "需要直播电商定制线路的人"
+  ],
+  "affiliateUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 15,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 10
+  },
+  "lineText": "全 IPLC 专线",
+  "lineTypes": [
+    "IPLC"
+  ],
+  "nodeCount": 50,
+  "nodeCountApprox": false,
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "Small",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 25,
+        "quarter": 65,
+        "year": 195
+      },
+      "note": null
+    },
+    {
+      "name": "Big",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 45,
+        "quarter": 125,
+        "year": 295
+      },
+      "note": null
+    },
+    {
+      "name": "年付小包",
+      "kind": "annual",
+      "trafficGB": 45,
+      "prices": {
+        "year": 85
+      },
+      "note": null
+    },
+    {
+      "name": "大流量定制（直播、电商专线）",
+      "kind": "custom",
+      "trafficGB": null,
+      "prices": {
+        "month": 999
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "按订单日每月自动重置流量",
+    "流量用完可购买加油包补充",
+    "不限速，最大带宽 1000Mbps"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "thirdParty": "unsupported",
+  "namedClients": [],
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "HUGO"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "unlockNotes": [
+    "品牌方检测（2026-07-19 18:18，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+  ],
+  "coupon": {
+    "code": "lingmao",
+    "discount": "8 折",
+    "applies": "Small、Big",
+    "excludes": "年付小包",
+    "limit": null
+  },
+  "support": "在线客服、工单（增加节点需提交工单）",
+  "supportHours": "全天在线",
+  "refund": "未公布正式退款条款，需咨询客服",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "微信"
+  ],
+  "paymentText": "支付宝、微信",
+  "notFor": [
+    "需要订阅链接的新订单用户",
+    "想在多档位间细分选择的人",
+    "要求公开退款条款的用户"
+  ],
+  "pros": [
+    "年付单价低",
+    "流量用完可购加油包",
+    "资料载明最大带宽 1000 Mbps"
+  ],
+  "cons": [
+    "周期档位只有两个",
+    "新订单仅官方客户端",
+    "未公布正式退款条款"
+  ],
+  "take": "周期套餐只有 Small 与 Big 两档，决策简单。年付 Big ¥295、每月 300 GB，是本批资料里年付流量单价很低的组合。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}

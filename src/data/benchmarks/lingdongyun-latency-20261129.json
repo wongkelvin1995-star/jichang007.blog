@@ -1,0 +1,429 @@
+{
+  "slug": "lingdongyun-latency-20261129",
+  "airport": "lingdongyun",
+  "airportName": "灵动云",
+  "type": "latency",
+  "date": "2026-11-29",
+  "dateEnd": null,
+  "dateText": "2026-11-29",
+  "time": "20:00–21:00",
+  "timezone": "北京时间 UTC+8",
+  "location": "中国（未注明具体地区）",
+  "network": null,
+  "tool": "客户端节点延迟测试",
+  "testNode": null,
+  "period": "晚间网络核心高峰期（黄金拥堵档）",
+  "providedBy": "webmaster",
+  "sourceText": "站长提供（灵动云官方客户端截图）",
+  "protocol": null,
+  "summary": {
+    "total": 60,
+    "responded": 60,
+    "avg": 41.8,
+    "min": 10,
+    "max": 103,
+    "down": null,
+    "up": null,
+    "latency": null,
+    "jitter": null,
+    "loss": null,
+    "samples": null
+  },
+  "regions": [
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 11.7,
+      "min": 10,
+      "max": 18,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "香港",
+      "nodes": 20,
+      "responded": 20,
+      "avg": 27.1,
+      "min": 26,
+      "max": 29,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 36.6,
+      "min": 34,
+      "max": 39,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 48.8,
+      "min": 46,
+      "max": 52,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 99.5,
+      "min": 96,
+      "max": 103,
+      "speedMbps": null,
+      "tlsMs": null,
+      "down": null,
+      "up": null,
+      "jitter": null
+    }
+  ],
+  "nodes": [
+    {
+      "region": "新加坡",
+      "name": "新加坡01",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡02",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡03",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡04",
+      "ms": 10
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡05",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡06",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡07",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡08",
+      "ms": 12
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡09",
+      "ms": 11
+    },
+    {
+      "region": "新加坡",
+      "name": "新加坡10",
+      "ms": 18
+    },
+    {
+      "region": "香港",
+      "name": "香港01",
+      "ms": 26
+    },
+    {
+      "region": "香港",
+      "name": "香港02",
+      "ms": 26
+    },
+    {
+      "region": "香港",
+      "name": "香港03",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港04",
+      "ms": 26
+    },
+    {
+      "region": "香港",
+      "name": "香港05",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港06",
+      "ms": 29
+    },
+    {
+      "region": "香港",
+      "name": "香港07",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港08",
+      "ms": 28
+    },
+    {
+      "region": "香港",
+      "name": "香港09",
+      "ms": 26
+    },
+    {
+      "region": "香港",
+      "name": "香港10",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港11",
+      "ms": 26
+    },
+    {
+      "region": "香港",
+      "name": "香港12",
+      "ms": 29
+    },
+    {
+      "region": "香港",
+      "name": "香港13",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港14",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港15",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港16",
+      "ms": 27
+    },
+    {
+      "region": "香港",
+      "name": "香港17",
+      "ms": 28
+    },
+    {
+      "region": "香港",
+      "name": "香港18",
+      "ms": 28
+    },
+    {
+      "region": "香港",
+      "name": "香港19",
+      "ms": 28
+    },
+    {
+      "region": "香港",
+      "name": "香港20",
+      "ms": 26
+    },
+    {
+      "region": "台湾",
+      "name": "台湾01",
+      "ms": 34
+    },
+    {
+      "region": "台湾",
+      "name": "台湾02",
+      "ms": 38
+    },
+    {
+      "region": "台湾",
+      "name": "台湾03",
+      "ms": 35
+    },
+    {
+      "region": "台湾",
+      "name": "台湾04",
+      "ms": 34
+    },
+    {
+      "region": "台湾",
+      "name": "台湾05",
+      "ms": 39
+    },
+    {
+      "region": "台湾",
+      "name": "台湾06",
+      "ms": 35
+    },
+    {
+      "region": "台湾",
+      "name": "台湾07",
+      "ms": 37
+    },
+    {
+      "region": "台湾",
+      "name": "台湾08",
+      "ms": 38
+    },
+    {
+      "region": "台湾",
+      "name": "台湾09",
+      "ms": 37
+    },
+    {
+      "region": "台湾",
+      "name": "台湾10",
+      "ms": 39
+    },
+    {
+      "region": "日本",
+      "name": "日本01",
+      "ms": 51
+    },
+    {
+      "region": "日本",
+      "name": "日本02",
+      "ms": 46
+    },
+    {
+      "region": "日本",
+      "name": "日本03",
+      "ms": 48
+    },
+    {
+      "region": "日本",
+      "name": "日本04",
+      "ms": 47
+    },
+    {
+      "region": "日本",
+      "name": "日本05",
+      "ms": 51
+    },
+    {
+      "region": "日本",
+      "name": "日本06",
+      "ms": 52
+    },
+    {
+      "region": "日本",
+      "name": "日本07",
+      "ms": 49
+    },
+    {
+      "region": "日本",
+      "name": "日本08",
+      "ms": 47
+    },
+    {
+      "region": "日本",
+      "name": "日本09",
+      "ms": 46
+    },
+    {
+      "region": "日本",
+      "name": "日本10",
+      "ms": 51
+    },
+    {
+      "region": "美国",
+      "name": "美国01",
+      "ms": 100
+    },
+    {
+      "region": "美国",
+      "name": "美国02",
+      "ms": 98
+    },
+    {
+      "region": "美国",
+      "name": "美国03",
+      "ms": 100
+    },
+    {
+      "region": "美国",
+      "name": "美国04",
+      "ms": 101
+    },
+    {
+      "region": "美国",
+      "name": "美国05",
+      "ms": 98
+    },
+    {
+      "region": "美国",
+      "name": "美国06",
+      "ms": 100
+    },
+    {
+      "region": "美国",
+      "name": "美国07",
+      "ms": 103
+    },
+    {
+      "region": "美国",
+      "name": "美国08",
+      "ms": 100
+    },
+    {
+      "region": "美国",
+      "name": "美国09",
+      "ms": 96
+    },
+    {
+      "region": "美国",
+      "name": "美国10",
+      "ms": 99
+    }
+  ],
+  "facts": [
+    {
+      "label": "统计口径",
+      "value": "已去除重复截图、自动选择、故障转移和 DIRECT，只统计可读延迟的实际节点"
+    },
+    {
+      "label": "推荐主力时段",
+      "value": "19:30–22:30 晚间黄金核心高峰档，以及全天候全时段主力场景"
+    },
+    {
+      "label": "适合人群",
+      "value": "黄金晚高峰重度刚需族、家庭 4K / 8K 高清流媒体党、TikTok 跨境晚间直播团队、零容忍掉线的主力机场买家"
+    },
+    {
+      "label": "使用建议",
+      "value": "强烈适合每天晚上 8–10 点黄金时段重度冲浪、看 4K 高码率视频、开跨国视频会议或做海外直播运营的核心用户；白天没空上网、只有晚上黄金档重度使用，且对晚高峰卡顿零容忍的人，可把这组通过核心晚高峰考验的节点作为主力。"
+    },
+    {
+      "label": "说明",
+      "value": "数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+    }
+  ],
+  "image": {
+    "src": "/images/benchmarks/lingdongyun-latency.webp",
+    "width": 1200,
+    "height": 1280,
+    "alt": "灵动云节点延迟实测整理图：2026-11-29 北京时间 20:00–21:00，60 个节点全部响应"
+  }
+}

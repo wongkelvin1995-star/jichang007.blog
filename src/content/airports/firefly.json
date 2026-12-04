@@ -1,0 +1,178 @@
+{
+  "id": "A007-11",
+  "slug": "firefly",
+  "status": "published",
+  "nameZh": "Firefly",
+  "nameEn": null,
+  "alias": null,
+  "logo": null,
+  "founded": "2026 年",
+  "intro": "Firefly：节点覆盖香港、台湾、日本、新加坡、美国等地区，协议为 VLESS，周期套餐月付 ¥25 起（每月 150 GB）。",
+  "positioning": "IPLC 专线入门机场，月付 ¥25 含 150 GB，主打低延迟与晚高峰稳定",
+  "highlight": "IPLC 专线，不限设备、不限速，原生 IP",
+  "audiences": [
+    "常用 AI 办公或深夜追剧的人",
+    "多设备用户",
+    "用量不大想年付的人"
+  ],
+  "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=xoDD1QBg",
+  "officialUrl": null,
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "regionNodes": {
+    "香港": 15,
+    "台湾": 5,
+    "日本": 10,
+    "新加坡": 10,
+    "美国": 9
+  },
+  "lineText": "IPLC 专线",
+  "lineTypes": [
+    "IPLC"
+  ],
+  "nodeCount": 49,
+  "nodeCountApprox": false,
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "Lite",
+      "kind": "cycle",
+      "trafficGB": 150,
+      "prices": {
+        "month": 25,
+        "quarter": 67,
+        "year": 240
+      },
+      "note": null
+    },
+    {
+      "name": "Plus",
+      "kind": "cycle",
+      "trafficGB": 300,
+      "prices": {
+        "month": 45,
+        "quarter": 121,
+        "year": 432
+      },
+      "note": null
+    },
+    {
+      "name": "Blaze",
+      "kind": "cycle",
+      "trafficGB": 600,
+      "prices": {
+        "month": 85,
+        "quarter": 229,
+        "year": 816
+      },
+      "note": null
+    },
+    {
+      "name": "Nova",
+      "kind": "cycle",
+      "trafficGB": 1000,
+      "prices": {
+        "month": 150,
+        "quarter": 400,
+        "year": 1360
+      },
+      "note": null
+    },
+    {
+      "name": "年付版",
+      "kind": "annual",
+      "trafficGB": 60,
+      "prices": {
+        "year": 96
+      },
+      "note": null
+    },
+    {
+      "name": "不限时套餐",
+      "kind": "data",
+      "trafficGB": 100,
+      "prices": {
+        "once": 100
+      },
+      "note": null
+    }
+  ],
+  "longCycleNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "platforms": [
+    "Windows 10 及以上",
+    "macOS 10.15 及以上",
+    "Android 5.0 及以上",
+    "iOS 12.0 及以上"
+  ],
+  "usage": "官方客户端，账号登录即可连接",
+  "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "thirdParty": "unsupported",
+  "namedClients": [],
+  "streaming": [
+    "YouTube",
+    "Netflix",
+    "Disney+",
+    "HBO"
+  ],
+  "aiTools": [
+    "ChatGPT",
+    "Gemini",
+    "Meta AI"
+  ],
+  "unlockNotes": [
+    "品牌方检测（2026-07-17 11:48，MiaoKo，49 个节点）：OpenAI 31/49 解锁，Copilot 0/49 解锁，Gemini 34/49 解锁，Meta AI 49/49 解锁",
+    "图中 Claude 一列全部没有给出结果，这里不列；香港 15 个节点的 OpenAI、Copilot、Gemini 均为失败；Copilot 在全部 49 个节点上均为失败",
+    "品牌方检测（2026-07-17 12:11，MiaoKo，49 个节点）：YouTube 48/49 解锁，Netflix 49/49 解锁，Disney+ 49/49 解锁",
+    "香港0001 节点的 YouTube 结果为“送中(CN)”，即被识别为中国大陆地区"
+  ],
+  "coupon": {
+    "code": "firefly",
+    "discount": "8 折",
+    "applies": "Lite、Plus、Blaze、Nova",
+    "excludes": "年付版",
+    "limit": "新用户专享"
+  },
+  "support": "在线客服",
+  "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+  "refund": "通过工单申请，以客服答复为准",
+  "trial": null,
+  "payments": [
+    "支付宝",
+    "USDT"
+  ],
+  "paymentText": "支付宝、USDT",
+  "notFor": [
+    "依赖香港节点访问 OpenAI 类服务的用户",
+    "需要第三方客户端的用户"
+  ],
+  "pros": [
+    "品牌方公开了未通过项目的检测细节",
+    "不限设备、不限速",
+    "支持支付宝与 USDT"
+  ],
+  "cons": [
+    "香港节点在品牌方检测中 OpenAI / Gemini 失败",
+    "新订单不支持第三方客户端",
+    "没有半年付"
+  ],
+  "take": "Lite 档 150 GB 月付 ¥25。品牌方解锁检测里 OpenAI 与 Gemini 并非全节点通过、Copilot 全部失败，重度 AI 用户应逐节点验证。",
+  "dataNotes": [],
+  "source": "站长提供的品牌资料（推荐机场资料库_19家_2026-12-03.md）",
+  "verifiedAt": "2026-12-03"
+}
