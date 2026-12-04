@@ -1,0 +1,57 @@
+---
+// 给访客看的网站地图。列表由数据生成，新增品牌、文章或报告后自动出现。
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getAirports, getBenchmarks, getTexts, reportTitle } from '../lib/data.ts';
+import { RESEARCH } from '../data/research.ts';
+import { TOOLS, CLIENT_PAGES, PROTOCOL_PAGES } from '../data/tools.ts';
+import { TOPICS } from '../lib/topics.ts';
+
+const airports = await getAirports();
+const benchmarks = await getBenchmarks();
+const articles = await getTexts('articles');
+const intel = await getTexts('intelligence');
+const topics = TOPICS.filter((t) => t.rows(airports, benchmarks).length > 0);
+
+type Link = [string, string];
+interface Group { id: string; title: string; links: Link[] }
+
+const groups: Group[] = [
+  { id: 'main', title: '主要栏目', links: [['/', '首页'], ['/airports/', '机场品牌目录'], ['/finder/', '007 智能匹配'], ['/compare/', '套餐对比'], ['/rankings/', '客观数据排序'], ['/pricing/', '套餐价格查询'], ['/guides/how-to-choose/', '机场怎么选'], ['/faq/', '常见问题'], ['/search/', '全站搜索']] },
+  { id: 'brands', title: '品牌档案', links: airports.map((a): Link => [`/airports/${a.slug}/`, `${a.nameZh}品牌档案`]) },
+  { id: 'topics', title: '专题推荐', links: topics.map((t): Link => [`/recommendations/${t.slug}/`, `${t.label}专题`]) },
+  { id: 'reports', title: '实测与节点数据', links: [['/reports/', '网络实测中心'], ['/nodes/', '节点延迟数据中心'], ...benchmarks.map((b): Link => [`/reports/${b.slug}/`, reportTitle(b)])] },
+  { id: 'intel', title: '机场情报', links: [['/intelligence/', '情报中心'], ...intel.map((e): Link => [`/intelligence/${e.id}/`, e.data.title])] },
+  { id: 'clients', title: '客户端与协议', links: [['/clients/', '客户端中心'], ...CLIENT_PAGES.map((c): Link => [`/clients/${c.slug}/`, c.name]), ['/protocols/', '协议百科'], ...PROTOCOL_PAGES.map((p): Link => [`/protocols/${p.slug}/`, `${p.name} 说明`])] },
+  { id: 'tools', title: '网络工具', links: [['/tools/', '工具箱首页'], ...TOOLS.filter((t) => t.href.startsWith('/tools/')).map((t): Link => [t.href, t.name])] },
+  { id: 'about', title: '本站说明', links: [['/about/', '关于机场007'], ['/author/', '作者编辑：凯文'], ['/selection-criteria/', '编辑推荐原则'], ['/methodology/', '推荐与实测评估标准'], ['/testing-method/', '测试方法'], ['/sources/', '资料来源'], ['/editorial-policy/', '编辑与商业合作说明'], ['/changelog/', '更新日志'], ['/contact/', '联系与纠错'], ['/privacy/', '隐私政策'], ['/terms/', '使用条款']] },
+];
+const research = RESEARCH.map((g) => ({ ...g, links: articles.filter((a) => a.data.category === g.name).map((a): Link => [`/articles/${a.id}/`, a.data.title]) })).filter((g) => g.links.length);
+const total = groups.reduce((n, g) => n + g.links.length, 0) + research.reduce((n, g) => n + g.links.length, 0) + 1;
+---
+<Base title="网站地图：全部栏目、品牌档案与研究文章｜机场007" description="机场007网站地图：按栏目列出品牌档案、专题推荐、实测报告、机场情报、客户端与协议、网络工具、研究文章和本站说明页面。" path="/sitemap/" crumbs={[{ href: '/sitemap/', label: '网站地图' }]}>
+  <PageHead code="007-MAP" title="机场007网站地图"><p>共 {total} 个页面入口，按栏目分组。新增的品牌、文章和报告会自动列入。</p></PageHead>
+  <div class="wrap pb-16">
+    <nav aria-label="分组索引" class="mb-8"><ul class="tags">{[...groups.map((g) => [g.id, g.title, g.links.length]), ['research', '研究文章', research.reduce((n, g) => n + g.links.length, 0) + 1]].map(([id, title, n]) => <li><a class="tag" href={`#${id}`}>{title}（{n}）</a></li>)}</ul></nav>
+
+    {groups.map((g) => (
+      <section id={g.id} class="grid12 border-t-2 border-black py-6">
+        <h2 class="span-3 !text-xl">{g.title}</h2>
+        <ul class="span-9 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">{g.links.map(([href, label]) => <li class="border-b border-line"><a class="block py-2 underline" href={href}>{label}</a></li>)}</ul>
+      </section>
+    ))}
+
+    <section id="research" class="grid12 border-t-2 border-black py-6">
+      <h2 class="span-3 !text-xl">研究文章</h2>
+      <div class="span-9">
+        <p class="mb-4"><a class="font-semibold underline" href="/articles/">研究中心首页</a></p>
+        {research.map((g) => (
+          <div class="mb-6">
+            <h3 class="!text-lg mb-1">{g.name}</h3>
+            <ul class="grid gap-x-8 md:grid-cols-2">{g.links.map(([href, label]) => <li class="border-b border-line"><a class="block py-2 underline" href={href}>{label}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
