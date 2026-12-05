@@ -1,10 +1,10 @@
 ---
-interface Props { items: { q: string; a: string }[] }
-const { items } = Astro.props;
+interface Props { items: { q: string; a: string }[]; open?: boolean }
+const { items, open = false } = Astro.props;
 ---
 <div class="border-t border-black">
   {items.map((f) => (
-    <details class="border-b border-black py-3">
+    <details class="border-b border-black py-3" open={open}>
       <summary class="font-bold">{f.q}</summary>
       <p class="mt-2 max-w-3xl">{f.a}</p>
     </details>
