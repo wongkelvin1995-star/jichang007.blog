@@ -17,7 +17,7 @@
 | 变量 | Production | Preview |
 | --- | --- | --- |
 | `SITE_URL` | `https://jichang007.blog`（代码已设为默认值） | 留空 |
-| `ALLOW_INDEXING` | 审核通过后设 `true` | 不设置 |
+| `ALLOW_INDEXING` | 不设置即开放收录；设 `false` 关闭 | 非 main 分支默认关闭 |
 | `BING_SITE_VERIFICATION` | 可选 | — |
 | `GOOGLE_SITE_VERIFICATION` | 可选 | — |
 | `INDEXNOW_KEY` | 8–128 位字母数字 | — |
