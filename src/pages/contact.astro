@@ -5,8 +5,11 @@ import { SITE } from '../lib/site.ts';
 <Doc path="/contact/" code="007-CONTACT" h1="联系与纠错" title="联系与纠错｜机场007" description="向机场007反馈价格、条款、测试数据错误或版权问题的方式，以及提交纠错时需要提供的信息。" noindex={!SITE.contactEmail}>
   <h2>联系方式</h2>
   {SITE.contactEmail ? <p>邮箱：<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p> : <p>本站联系邮箱尚未公布。</p>}
+  <p>适用于内容纠错、资料更新、版权问题与合作咨询。来信请在标题中写明涉及的页面或品牌，便于核对。</p>
   <h2>纠错时请提供</h2>
   <ul><li>出现问题的页面地址</li><li>你认为正确的内容</li><li>可核对的来源（如结算页截图，请遮盖账号与订阅链接）</li></ul>
+  <h2>收到反馈后怎么处理</h2>
+  <p>能够核对来源的纠错会在资料更新时修订对应页面，实质变化记入<a href="/changelog/">更新日志</a>。资料口径见<a href="/sources/">资料来源说明</a>。</p>
   <h2>请注意</h2>
   <p>本站不是任何品牌的客服。订单、账号、退款问题请联系对应品牌的官方客服。请勿向任何人发送密码或订阅链接。</p>
 </Doc>

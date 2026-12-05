@@ -104,7 +104,7 @@ function inspect(dir: string, mode: 'preview' | 'production') {
       for (const u of expected) if (!locs.includes(u)) fail('/sitemap.xml', `缺少 ${u}`);
       for (const u of locs) if (!expected.includes(u)) fail('/sitemap.xml', `包含不应收录的 ${u}`);
     }
-    for (const must of ['/404/', '/search/', '/contact/']) if (byPath.get(must) && !byPath.get(must)!.robots.includes('noindex')) fail(must, '应为 noindex');
+    for (const must of ['/404/', '/search/']) if (byPath.get(must) && !byPath.get(must)!.robots.includes('noindex')) fail(must, '应为 noindex');
   }
   return pages;
 }

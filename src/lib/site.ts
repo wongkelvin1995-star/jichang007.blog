@@ -10,7 +10,7 @@ export const SITE = {
   bingVerification: env('BING_SITE_VERIFICATION'),
   googleVerification: env('GOOGLE_SITE_VERIFICATION'),
   indexNowKey: env('INDEXNOW_KEY'),
-  contactEmail: env('PUBLIC_CONTACT_EMAIL'),
+  contactEmail: env('PUBLIC_CONTACT_EMAIL') || 'wongkelvin1995@proton.me',
   ipApi: env('PUBLIC_IP_API'),
 };
 
